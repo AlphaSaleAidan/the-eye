@@ -408,9 +408,20 @@ class AnswerBack(unittest.TestCase):
             for e in o['examples']:
                 self.assertIn(e['quote'].rstrip('.'), msgs[e['id']]['said'])
                 self.assertEqual(e['t'], msgs[e['id']]['t'][:10])
+        shown = [e['id'] for o in diagnose.view(home.load('observations.json'), msgs) if o['state'] == 'kept' for e in o['examples']]
+        self.assertEqual(len(shown), len(set(shown)), 'no quote is shown twice')
+        clear = next(o for o in home.load('observations.json') if o['clear'] and o['state'] == 'kept')
+        self.assertLessEqual({e['id'] for o in diagnose.view([clear], msgs) for e in o['examples']}, set(clear['clear']), 'only clear ones are shown when there are enough')
         text = (home.HOME / 'diagnosis.md').read_text()
         self.assertIn(f"**{len(self.obs['approves']['shows'])} time", text)
         self.assertTrue(self.obs['approves']['history'], 'a changed wording is remembered')
+
+    def test_lines_a_program_typed_are_left_out(self):
+        fake.fresh([fake.chat(i, f'#{i} lead: close the ticket' if i % 4 == 0 else f'yes step{i:03}') for i in range(100)])
+        run.learn(quiet)
+        msgs = diagnose.messages(home.rows('chats.jsonl'))
+        self.assertEqual((len(home.load('programs.json')), len(msgs)), (25, 75))
+        self.assertNotIn('lead:', (home.HOME / 'diagnosis.md').read_text() + json.dumps(page.data()['observations']))
 
     def test_wrong_and_right(self):
         o = self.obs['rejects']

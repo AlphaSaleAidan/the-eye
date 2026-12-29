@@ -10,7 +10,7 @@
   },
   "same_rows": {
    "eye": {
-    "right": 49,
+    "right": 50,
     "n": 63
    },
    "no_memory": {
@@ -22,15 +22,15 @@
  "named": {
   "eye": {
    "right": 82,
-   "n": 119
+   "n": 118
   },
   "always_yes": {
-   "right": 68,
-   "n": 119
+   "right": 67,
+   "n": 118
   },
   "same_rows": {
    "eye": {
-    "right": 47,
+    "right": 48,
     "n": 61
    },
    "no_memory": {
@@ -42,11 +42,11 @@
  "other": {
   "eye": {
    "right": 6,
-   "n": 6
+   "n": 7
   },
   "always_yes": {
-   "right": 0,
-   "n": 6
+   "right": 1,
+   "n": 7
   },
   "same_rows": {
    "eye": {
@@ -71,7 +71,7 @@
    },
    "same_rows": {
     "eye": {
-     "right": 42,
+     "right": 43,
      "n": 50
     },
     "no_memory": {
@@ -187,21 +187,21 @@
   "build": {
    "history": {
     "eye": {
-     "right": 14,
-     "n": 18
+     "right": 18,
+     "n": 20
     },
     "always_yes": {
-     "right": 9,
-     "n": 18
+     "right": 10,
+     "n": 20
     },
     "same_rows": {
      "eye": {
-      "right": 10,
-      "n": 11
+      "right": 12,
+      "n": 13
      },
      "no_memory": {
-      "right": 8,
-      "n": 11
+      "right": 9,
+      "n": 13
      }
     }
    },
@@ -216,12 +216,12 @@
     },
     "same_rows": {
      "eye": {
-      "right": 2,
-      "n": 4
+      "right": 1,
+      "n": 3
      },
      "no_memory": {
-      "right": 1,
-      "n": 4
+      "right": 0,
+      "n": 3
      }
     }
    },
@@ -312,11 +312,11 @@
    "history": {
     "eye": {
      "right": 2,
-     "n": 4
+     "n": 5
     },
     "always_yes": {
      "right": 2,
-     "n": 4
+     "n": 5
     },
     "same_rows": {
      "eye": {
@@ -374,40 +374,40 @@
    "history": {
     "eye": {
      "right": 13,
-     "n": 15
+     "n": 16
     },
     "always_yes": {
-     "right": 11,
-     "n": 15
+     "right": 12,
+     "n": 16
     },
     "same_rows": {
      "eye": {
-      "right": 4,
-      "n": 5
+      "right": 5,
+      "n": 6
      },
      "no_memory": {
-      "right": 4,
-      "n": 5
+      "right": 5,
+      "n": 6
      }
     }
    },
    "held": {
     "eye": {
-     "right": 0,
-     "n": 1
+     "right": 1,
+     "n": 2
     },
     "always_yes": {
-     "right": 0,
-     "n": 1
+     "right": 1,
+     "n": 2
     },
     "same_rows": {
      "eye": {
-      "right": 0,
-      "n": 0
+      "right": 1,
+      "n": 1
      },
      "no_memory": {
-      "right": 0,
-      "n": 0
+      "right": 1,
+      "n": 1
      }
     }
    },
@@ -497,7 +497,7 @@
   "money": {
    "history": {
     "eye": {
-     "right": 4,
+     "right": 3,
      "n": 8
     },
     "always_yes": {
@@ -560,31 +560,31 @@
    "history": {
     "eye": {
      "right": 12,
-     "n": 18
+     "n": 17
     },
     "always_yes": {
      "right": 8,
-     "n": 18
+     "n": 17
     },
     "same_rows": {
      "eye": {
-      "right": 8,
-      "n": 9
+      "right": 7,
+      "n": 8
      },
      "no_memory": {
-      "right": 7,
-      "n": 9
+      "right": 6,
+      "n": 8
      }
     }
    },
    "held": {
     "eye": {
      "right": 5,
-     "n": 7
+     "n": 8
     },
     "always_yes": {
      "right": 5,
-     "n": 7
+     "n": 8
     },
     "same_rows": {
      "eye": {
@@ -621,32 +621,32 @@
   "process": {
    "history": {
     "eye": {
-     "right": 8,
-     "n": 9
+     "right": 6,
+     "n": 6
     },
     "always_yes": {
-     "right": 6,
-     "n": 9
+     "right": 5,
+     "n": 6
     },
     "same_rows": {
      "eye": {
-      "right": 5,
-      "n": 6
+      "right": 4,
+      "n": 4
      },
      "no_memory": {
-      "right": 4,
-      "n": 6
+      "right": 3,
+      "n": 4
      }
     }
    },
    "held": {
     "eye": {
      "right": 0,
-     "n": 2
+     "n": 1
     },
     "always_yes": {
      "right": 0,
-     "n": 2
+     "n": 1
     },
     "same_rows": {
      "eye": {
@@ -683,11 +683,11 @@
   "wording": {
    "history": {
     "eye": {
-     "right": 14,
+     "right": 13,
      "n": 18
     },
     "always_yes": {
-     "right": 11,
+     "right": 10,
      "n": 18
     },
     "same_rows": {
@@ -703,12 +703,12 @@
    },
    "held": {
     "eye": {
-     "right": 3,
-     "n": 4
+     "right": 2,
+     "n": 3
     },
     "always_yes": {
-     "right": 3,
-     "n": 4
+     "right": 2,
+     "n": 3
     },
     "same_rows": {
      "eye": {
@@ -745,21 +745,21 @@
  },
  "sureness": [
   {
-   "says": 0.87,
+   "says": 0.905,
    "right": 11,
-   "n": 15
+   "n": 14
   },
   {
-   "says": 0.603,
+   "says": 0.597,
    "right": 4,
-   "n": 10
+   "n": 11
   }
  ],
  "curve": [
   {
    "to": 50,
    "eye": {
-    "right": 35,
+    "right": 37,
     "n": 50
    },
    "always_yes": {
@@ -768,7 +768,7 @@
    },
    "same_rows": {
     "eye": {
-     "right": 22,
+     "right": 23,
      "n": 25
     },
     "no_memory": {
@@ -780,7 +780,7 @@
   {
    "to": 100,
    "eye": {
-    "right": 38,
+    "right": 36,
     "n": 50
    },
    "always_yes": {

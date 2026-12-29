@@ -44,15 +44,24 @@ To look first without an account, on made-up chats, with nothing sent:
 
 ## How good is it?
 
-Honest answer: useful as a warning, not yet as a stand-in. On its first real user, with an earlier version of this code:
+Honest answer: it knows when it is sure, but it is not yet a stand-in for you. On its first real user, over 1,209 blind guesses:
 
-| Blind test | The Eye | Always saying yes |
-|---|---|---|
-| 22 newest decisions | 16 right | 11 right |
-| 250 decisions before that | 155 right (62%) | 134 right (54%) |
-| the 206 of those where it named an answer | 129 right | 129 right |
+| Decisions | The Eye | Always saying yes | Same model, no history |
+|---|---|---|---|
+| All 1,209 | 751 (62%) | 725 (60%) | |
+| The newest fifth, kept aside: 242 | 159 (66%, likely 60 to 71) | 138 (57%, likely 51 to 63) | |
+| Every other one of those: 121 | 80 (66%) | | 80 (66%) |
 
-So its lead comes from saying "you'll want something else here", which it got right 26 of 44 times. When it names your answer, it only ties with always saying yes. When it said it was 90% sure, it was right 85% of the time, so that promise is not proven yet. No type of choice has earned the right to act for anyone.
+- **Your history hardly helps yet.** The same model without it did just as well. That is the next thing to fix.
+- When it named an answer, it tied with always saying yes: 674 against 677 of 1,052.
+- **When it was sure, it was right.** On the decisions kept aside, at 87% sure or more it got 33 of 34.
+- As a judge of finished work it called 16 of 20 pieces right. Always guessing "push back" would have got 17.
+- No kind of decision has earned the right to act for anyone.
+
+![Learning curve on the first real user](docs/img/first-user-curve.svg)
+![Right answers by kind of decision on the first real user](docs/img/first-user-types.svg)
+
+Getting there took 90 minutes and 14 million tokens, two to six questions at a time.
 
 `eye score` does this for you: by kind of decision, on all your history and on its newest fifth, beside always saying yes and beside the same model without your history.
 

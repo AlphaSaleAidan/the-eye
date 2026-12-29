@@ -37,7 +37,8 @@ def answer(system, user, schema, model):
         got = dict(chances=[dict(n=0, p=.95), dict(n=1, p=.05)], reason='They usually say yes.', past=[0] if '<past_answers' in user else [])
     elif system == diagnose.NOTES:
         got = dict(notes=[dict(part='approves', text='They say yes to small steps.', shows=[n for n in numbers(r'^(\d+)\. ') if n % 3], against=[]),
-                          dict(part='rejects', text='They turn down anything pushy.', shows=[n for n in numbers(r'^(\d+)\. ') if n % 3 == 0], against=[])])
+                          dict(part='rejects', text='They turn down anything pushy.', shows=[n for n in numbers(r'^(\d+)\. ') if n % 3 == 0], against=[])],
+                   program=[int(n) for n in re.findall(r"^(\d+)\. .*They said: '#\d+ lead", user, re.M)])
     elif system == diagnose.FOLD:
         old = dict((p, i) for i, p in re.findall(r'^(\w{8}) \[(\w+)\]', user, re.M))
         new = re.findall(r'^(n[\d.]+) \[(\w+)\] (.*) \(\d+ messages\)$', user, re.M)
@@ -45,7 +46,7 @@ def answer(system, user, schema, model):
         got = dict(observations=[dict(was=old.get(p, ''), part=p, text=next(t for _, q, t in new if q == p) + (' Still true.' if p in old else ''), **{'from': [i for i, q, _ in new if q == p]}, against=[]) for p in parts],
                    change=[dict(text='Show one small step at a time.', because=[new[0][0]])])
     elif system == diagnose.CHECK:
-        got = dict(m=[dict(n=n, side='shows') for n in numbers(r'^(\d+)\. ')])
+        got = dict(m=[dict(n=n, side='shows') for n in numbers(r'^(\d+)\. ')], clearest=numbers(r'^(\d+)\. ')[:2])
     elif system == gate.SYSTEM:
         got = dict(touches=[])
     elif system == judge.SYSTEM:

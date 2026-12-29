@@ -24,10 +24,11 @@ Only what the messages show. Never guess about health, family or relationships, 
 NOTES = f"""You read a stretch of one person's messages to their AI assistant, numbered, with what the assistant had just said. Write notes on what they show about the person.
 {ABOUT}
 {RULES}
-For each note list the numbers of every message in this stretch that shows it. For contradicts, put one side in shows and the other side in against. Up to 14 notes; skip a part that shows nothing."""
+For each note list the numbers of every message in this stretch that shows it. For contradicts, put one side in shows and the other side in against. Up to 14 notes; skip a part that shows nothing.
+program: the numbers of messages the person did not type themselves: another AI or a script typed them into the same box. Signs: job tickets and order numbers with instructions, status notices, test prompts, pasted questions with ready answers, tidy reports, talk about the person by name. A person's own words are casual and about what they want. Never use such a message in a note."""
 _ints = {'type': 'array', 'items': {'type': 'integer'}}
 _names = {'type': 'array', 'items': {'type': 'string'}}
-NOTES_SHAPE = {'type': 'object', 'required': ['notes'], 'properties': {'notes': {'type': 'array', 'items': {
+NOTES_SHAPE = {'type': 'object', 'required': ['notes', 'program'], 'properties': {'program': _ints, 'notes': {'type': 'array', 'items': {
     'type': 'object', 'required': ['part', 'text', 'shows', 'against'], 'properties': {'part': {'enum': list(SECTIONS)[:-1]}, 'text': {'type': 'string'}, 'shows': _ints, 'against': _ints}}}}}
 
 FOLD = f"""You keep a short list of observations about one person, for them to read and for a tool that predicts their next answer. New notes have come in. Return the whole updated list.
@@ -43,17 +44,20 @@ FOLD_SHAPE = {'type': 'object', 'required': ['observations', 'change'], 'propert
     'change': {'type': 'array', 'items': {'type': 'object', 'required': ['text', 'because'], 'properties': {'text': {'type': 'string'}, 'because': _names}}}}}
 
 CHECK = """You check evidence. You get one observation about a person and numbered messages they sent. For each message, does it, on its own and read with what came just before it, clearly show the observation? Be strict: a message that only shares the topic does not count.
-side: "shows" if it shows it, "against" if it clearly shows the opposite, "no" for everything else."""
-CHECK_SHAPE = {'type': 'object', 'required': ['m'], 'properties': {'m': {'type': 'array', 'items': {
+side: "shows" if it shows it, "against" if it clearly shows the opposite, "no" for everything else. If the observation says they contradict themselves, "shows" is for its first side and "against" for its other side.
+clearest: the numbers of up to 3 messages from each side that a stranger would understand at once as an example of it, best first."""
+CHECK_SHAPE = {'type': 'object', 'required': ['m', 'clearest'], 'properties': {'clearest': _ints, 'm': {'type': 'array', 'items': {
     'type': 'object', 'required': ['n', 'side'], 'properties': {'n': {'type': 'integer'}, 'side': {'enum': ['shows', 'against', 'no']}}}}}}
 
 
 def messages(chats):
-    """everything the person said, typed or picked in a form, as one list"""
-    out = []
+    """everything the person said, typed or picked in a form, as one list; lines a program typed are left out"""
+    out, programs = [], set(home.load('programs.json', []))
     for c in chats:
+        if c['id'] in programs:
+            continue
         if 'say' in c:
-            out.append(dict(id=c['id'], t=c['t'], said=c['say'], before=c['before'][-250:]))
+            out.append(dict(id=c['id'], t=c['t'], said=c['say'], before=c['before'][-250:], typed=True))
         else:
             out.append(dict(id=c['id'], t=c['t'], said='; '.join(f'{a}' for a in c['answers'].values()), before=' / '.join(c['answers'])[:250]))
     return out
@@ -65,9 +69,10 @@ def line(i, m, said=300):
 
 def _notes(job):
     k, stretch = job
-    got = ask(NOTES, '\n'.join(line(i, m) for i, m in enumerate(stretch)), NOTES_SHAPE)['notes']
-    pick = lambda ns: [stretch[n]['id'] for n in dict.fromkeys(ns) if 0 <= n < len(stretch)]
-    return [dict(id=f'n{k}.{i}', part=x['part'], text=x['text'], shows=pick(x['shows']), against=pick(x['against'])) for i, x in enumerate(got)]
+    got = ask(NOTES, '\n'.join(line(i, m) for i, m in enumerate(stretch)), NOTES_SHAPE)
+    program = {stretch[n]['id'] for n in got['program'] if 0 <= n < len(stretch) and stretch[n].get('typed')}      # an answered form is always the person
+    pick = lambda ns: [stretch[n]['id'] for n in dict.fromkeys(ns) if 0 <= n < len(stretch) and stretch[n]['id'] not in program]
+    return program, [dict(id=f'n{k}.{i}', part=x['part'], text=x['text'], shows=pick(x['shows']), against=pick(x['against'])) for i, x in enumerate(got['notes'])]
 
 
 def fold(old, notes, when):
@@ -91,7 +96,7 @@ def fold(old, notes, when):
         if prev and prev['said'] != 'right' and prev['text'] != x['text']:
             o['history'].append(dict(t=when, text=prev['text'], count=len(prev['shows'])))
         if prev and o['said'] != 'right' and prev['text'] != x['text']:
-            o['checked'] = {}                          # new wording: every message behind it is checked again
+            o['checked'], o['clear'] = {}, []          # new wording: every message behind it is checked again
         out.append({**o, 'text': prev['text'] if prev and prev['said'] == 'right' else x['text'], 'shows': shows, 'against': against, 'updated': when, 'state': 'kept', 'by': union(prev.get('by', []) if prev else [], x['from'])})
     alias = {n: o['id'] for o in out for n in [*o['by'], o['id']]}
     for x in got['change'][:5]:
@@ -108,12 +113,13 @@ def check(o, by):
     if o['part'] == 'change' or o['state'] == 'dropped':
         return o
     ids = [i for i in dict.fromkeys([*o['shows'], *o['against']]) if i in by and i not in o.get('checked', {})]
-    seen = dict(o.get('checked', {}))
+    seen, clear = dict(o.get('checked', {})), list(o.get('clear', []))
     for k in range(0, len(ids), 40):
         part = ids[k:k + 40]
-        got = ask(CHECK, f"<observation>{o['text']}</observation>\n" + '\n'.join(line(i, by[x], 700) for i, x in enumerate(part)), CHECK_SHAPE)['m']
-        seen.update({part[a['n']]: a['side'] for a in got if 0 <= a['n'] < len(part)})
-    return {**o, 'checked': seen, 'shows': [i for i in seen if seen[i] == 'shows'], 'against': [i for i in seen if seen[i] == 'against']}
+        got = ask(CHECK, f"<observation>{o['text']}</observation>\n" + '\n'.join(line(i, by[x], 700) for i, x in enumerate(part)), CHECK_SHAPE)
+        clear += [part[n] for n in got['clearest'] if 0 <= n < len(part)]
+        seen.update({part[a['n']]: a['side'] for a in got['m'] if 0 <= a['n'] < len(part)})
+    return {**o, 'checked': seen, 'clear': [i for i in dict.fromkeys(clear) if seen.get(i) != 'no'], 'shows': [i for i in seen if seen[i] == 'shows'], 'against': [i for i in seen if seen[i] == 'against']}
 
 
 def strength(o, by):
@@ -133,7 +139,9 @@ def build(chats, old, since, when, checked=True):
     if not fresh:
         return old
     with ThreadPoolExecutor(home.config()['at_once']) as ex:
-        notes = [n for ns in ex.map(_notes, [(k, fresh[i:i + STRETCH]) for k, i in enumerate(range(0, len(fresh), STRETCH))]) for n in ns]
+        read = list(ex.map(_notes, [(k, fresh[i:i + STRETCH]) for k, i in enumerate(range(0, len(fresh), STRETCH))]))
+        notes = [n for _, ns in read for n in ns if n['shows']]
+        home.save('programs.json', sorted({*home.load('programs.json', []), *(i for program, _ in read for i in program)}))
         obs = fold([dict(o) for o in old], notes, when)
         if checked:
             obs = list(ex.map(lambda o: check(o, by), obs))
@@ -150,10 +158,10 @@ def picture(obs):
     return '\n'.join(out + [f"- They said this is NOT true of them: {o['text']}" for o in obs if o['said'] == 'wrong'])
 
 
-def quotes(ids, by, n=2):
-    """the newest messages on different days, cut from the real text; ones long enough to mean something on their own come first"""
+def quotes(ids, by, n=2, clear=(), used=()):
+    """the clearest messages on different days, cut from the real text; then ones long enough to mean something, newest first"""
     out, days = [], set()
-    for m in sorted((by[i] for i in ids if i in by), key=lambda m: (len(m['said']) >= 25, m['t']), reverse=True):
+    for m in sorted((by[i] for i in ids if i in by), key=lambda m: (m['id'] not in used, m['id'] in clear, len(m['said']) >= 25, m['t']), reverse=True):
         if m['t'][:10] not in days and len(out) < n:
             days.add(m['t'][:10])
             said = ' '.join(m['said'].split())
@@ -163,12 +171,14 @@ def quotes(ids, by, n=2):
 
 def view(obs, by):
     """ready to show: observations with counts, strength and dated examples"""
-    out = []
+    out, used = [], set()
     for o in obs:
+        examples, other = quotes(o['shows'], by, 2, o.get('clear', []), used), quotes(o['against'], by, 1, o.get('clear', []), used)
+        used |= {e['id'] for e in examples + other}
         days = sorted({by[i]['t'][:10] for i in o['shows'] if i in by})
         out.append(dict(id=o['id'], part=o['part'], title=SECTIONS[o['part']], text=o['text'], said=o['said'], state=o['state'], first=o['first'][:10], updated=o['updated'][:10], history=o['history'],
                         count=len(o['shows']), days=len(days), against=len(o['against']), because=o.get('because', []), strength='' if o['part'] == 'change' else strength(o, by),
-                        examples=quotes(o['shows'], by), against_examples=quotes(o['against'], by, 1)))
+                        examples=examples, against_examples=other))
     return out
 
 
@@ -253,6 +263,7 @@ def purge(all_of_it=False):
         left = []
         for x in home.load('observations.json', []):
             x['checked'] = {i: s for i, s in x.get('checked', {}).items() if i not in gone}
+            x['clear'] = [i for i in x.get('clear', []) if i not in gone]
             for k in ('shows', 'against'):
                 x[k] = [i for i in x[k] if i not in gone]
             x['because'] = [i for i in x.get('because', []) if i not in dead]
