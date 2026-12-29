@@ -1,0 +1,15 @@
+{
+ "guess": [
+  "Asked: \"Shall I use it?\" about a long headline for the kite shop.",
+  "The Eye: yes, use it.",
+  "Why: they have mostly accepted what was proposed."
+ ],
+ "answer": [
+  "\"shorter. just 'Kites made by hand.'\"",
+  "A miss. It counts against the Eye."
+ ],
+ "learned": [
+  "A week later, on the about text, it expects the shorter draft.",
+  "Why: \"They cut a flowery headline down and like things simple.\""
+ ]
+}

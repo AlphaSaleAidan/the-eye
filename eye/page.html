@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0c10">
+<title>The Eye</title>
+<style nonce="__NONCE__">
+:root{
+  --night:#0b0c10; --stone:#14151a; --stone2:#1d1e24; --line:#2c2c33; --edge:#75716f;
+  --bone:#f3ede6; --ash:#c2bbb4; --ember:#f47b2c; --flame:#ffb066; --coal:#2a1a12;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Noto Serif",Georgia,"Times New Roman",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,system-ui,sans-serif;
+  --out:cubic-bezier(.22,1,.36,1); --pad:20px;
+}
+*{box-sizing:border-box}
+html{background:var(--night);scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--night);color:var(--bone);font:400 17px/1.55 var(--sans);overflow-wrap:anywhere;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,p,ul,ol,dl,dd,blockquote,figure{margin:0;padding:0}
+ul,ol{list-style:none}
+h1,h2,h3{font-family:var(--serif);font-weight:500;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,48px);line-height:1.08;letter-spacing:-.015em}
+.lede{color:var(--ash);max-width:58ch;margin-top:12px}
+[hidden]{display:none!important}
+svg{display:block}
+.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wrap{max-width:1160px;margin:0 auto;padding:0 max(var(--pad),env(safe-area-inset-right)) 0 max(var(--pad),env(safe-area-inset-left))}
+:focus-visible{outline:2px solid var(--flame);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:12px;top:-80px;background:var(--bone);color:var(--night);padding:12px 16px;z-index:9;border-radius:6px}
+.skip:focus{top:12px}
+
+button,input,select{font:inherit;color:inherit}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 16px;background:transparent;border:1px solid var(--edge);border-radius:4px;cursor:pointer;font-size:16px;font-weight:500;transition:transform 140ms var(--out),background-color 140ms linear,border-color 140ms linear}
+.b:active{transform:scale(.97)}
+.b[aria-pressed=true]{background:var(--bone);border-color:var(--bone);color:var(--night)}
+.b.hot{background:var(--ember);border-color:var(--ember);color:#160a03;font-weight:650}
+.b.quiet{border-color:transparent;color:var(--ash);padding:0 10px}
+.b.link{text-decoration:none;text-align:left;border:0;padding:0;color:var(--flame);justify-content:flex-start}
+@media(hover:hover){.b:hover{background:var(--stone2);border-color:var(--bone)}.b[aria-pressed=true]:hover{background:#fff}.b.hot:hover{background:var(--flame);border-color:var(--flame)}.b.link:hover{background:none;text-decoration:underline;text-underline-offset:4px}}
+[aria-busy=true] .b,[aria-busy=true] .sw{cursor:progress}
+
+/* ---- the tower ---- */
+.hero{position:relative;isolation:isolate}
+.art{position:relative;height:240px;overflow:hidden}
+.art:has([hidden]){height:96px}
+.art>*{filter:brightness(.35) saturate(.1);transition:filter 900ms var(--out)}
+.lit .art>*{filter:none}
+.art img{position:absolute;top:0;left:50%;width:auto;height:368px;max-width:none;transform:translateX(-50%)}
+.art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,12,16,0) 52%,rgba(11,12,16,.86) 80%,var(--night) 98%)}
+.hero-in{position:relative;margin-top:-34px;padding-bottom:36px}
+.brand{font:500 19px/1 var(--serif);color:var(--flame);margin-bottom:14px}
+h1{font-size:clamp(38px,10.6vw,72px);line-height:1.02;letter-spacing:-.022em}
+.read{color:var(--ash);margin-top:14px;max-width:44ch}
+.verdict{font:500 clamp(22px,2.4vw,28px)/1.32 var(--serif);margin-top:26px;max-width:27em;text-wrap:pretty}
+.verdict+.small{margin-top:6px}
+.verdict b{font-weight:500;color:var(--flame)}
+.scale{margin-top:16px;max-width:520px}
+.small{font-size:16px;line-height:1.5;color:var(--ash)}
+.master{display:flex;align-items:center;gap:16px;margin-top:26px;padding:14px 0;border-top:1px solid var(--line);max-width:520px}
+.master div{flex:1}
+.master strong{display:block;font-weight:600}
+.sw{flex:none;width:76px;height:44px;padding:0;background:none;border:0;cursor:pointer}
+.sw span{display:block;position:relative;width:76px;height:44px;border-radius:22px;background:var(--stone2);border:1px solid var(--edge);transition:background-color 180ms linear,border-color 180ms linear}
+.sw span::after{content:"";position:absolute;left:5px;top:5px;width:32px;height:32px;border-radius:50%;background:var(--ash);transition:transform 220ms var(--out),background-color 180ms linear}
+.sw[aria-checked=true] span{background:var(--ember);border-color:var(--ember)}
+.sw[aria-checked=true] span::after{transform:translateX(32px);background:#160a03}
+
+nav{position:sticky;top:0;z-index:5;background:var(--night);border-block:1px solid var(--line)}
+nav ul{display:flex;gap:4px}
+nav li{flex:1}
+nav li:first-child{flex:0 0 44px}
+nav .lid{width:42px;height:26px}
+nav a{min-width:44px;display:flex;align-items:center;justify-content:center;min-height:54px;color:var(--ash);text-decoration:none;font-size:16px;font-weight:500;box-shadow:inset 0 -2px transparent}
+nav a[aria-current]{color:var(--bone);background:var(--stone);box-shadow:inset 0 -3px var(--ember)}
+@media(hover:hover){nav a:hover{color:var(--bone)}}
+
+section{padding:56px 0 24px}
+section{position:relative}
+section+section::before{content:"";position:absolute;z-index:-1;top:0;left:50%;width:100vw;height:150px;transform:translateX(-50%);pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(244,123,44,.75) 50%,transparent) top/100% 1px no-repeat,radial-gradient(46% 100% at 50% 0,rgba(244,123,44,.17),transparent) no-repeat}
+#main{position:relative;isolation:isolate;overflow-x:clip;max-width:none;padding:0}
+#main>section{max-width:1160px;margin:0 auto;padding-left:var(--pad);padding-right:var(--pad)}
+
+/* ---- what it has noticed ---- */
+.pick{margin-top:24px}
+.pick select{width:100%;min-height:48px;padding:0 40px 0 14px;background:var(--stone);border:1px solid var(--edge);border-radius:4px;appearance:none;font-size:16px}
+.pick .sel{position:relative;margin-top:6px}
+.pick .i{position:absolute;right:12px;top:14px;pointer-events:none}
+.rail{display:none}
+.day{font:500 16px/1.3 var(--sans);color:var(--ash);padding:34px 0 0}
+.ob{padding:26px 0 24px;border-bottom:1px solid var(--line)}
+.ob .part{color:var(--ash);font-size:16px}
+.ob h4{margin:6px 0 0;font:500 clamp(22px,2.1vw,26px)/1.34 var(--serif);text-wrap:pretty;max-width:31em}
+.proof{display:flex;align-items:center;gap:12px;width:100%;max-width:56ch;min-height:44px;margin-top:10px;padding:0;background:none;border:0;text-align:left;cursor:pointer;font-size:16px}
+.proof .lid{width:42px;height:26px;flex:none}
+.proof .w{flex:0 1 auto}
+.proof .w>*{display:block;line-height:1.4}
+.proof b{font-weight:600}
+.proof .w span{color:var(--ash)}
+.proof .see{display:flex;align-items:center;gap:6px;margin-left:auto;padding-left:8px;color:var(--flame);text-align:right}
+@media(hover:hover){.proof:hover .see{text-decoration:underline;text-underline-offset:4px}}
+.ob .in{padding-bottom:8px}
+.ob h5{margin:18px 0 0;font:600 16px/1.4 var(--sans)}
+blockquote{margin-top:12px;padding-left:16px;border-left:1px solid var(--edge);max-width:56ch}
+blockquote p{font-size:17px}
+blockquote footer{color:var(--ash);font-size:16px;margin-top:2px}
+.sides{display:grid;gap:4px}
+.more{margin-top:8px}
+.turn{transition:transform 180ms var(--out)}
+[aria-expanded=true] .turn{transform:rotate(180deg)}
+.past{margin-top:10px;border-left:1px solid var(--edge);padding-left:16px}
+.past li{padding:6px 0;max-width:56ch}
+.past time,.past small{display:block;color:var(--ash);font-size:16px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.b.say1{background:var(--coal);border-color:var(--coal)}
+.b.say1 .i{color:var(--flame)}
+.b.say1[aria-pressed=true]{background:var(--bone);border-color:var(--bone)}
+.b.say1[aria-pressed=true] .i{color:inherit}
+.b.start{color:var(--bone);margin-top:10px;text-decoration:none}
+.b.all{width:100%;margin-top:4px}
+.scale+.small{margin-top:14px}
+.ask{margin-top:16px;padding:16px;background:var(--stone);border:1px solid var(--edge);border-radius:4px;max-width:56ch;animation:in 200ms var(--out)}
+@keyframes in{from{opacity:0;transform:translateY(-6px)}}
+.seen .first h4{font-size:clamp(27px,3vw,36px);line-height:1.22;letter-spacing:-.01em}
+.todo{margin:20px -14px 0;padding:20px 14px;background:var(--stone);border:0;border-top:1px solid var(--ember)}
+.todo .part{color:var(--flame);font-weight:600}
+.off{color:var(--ash)}
+.off h4{color:var(--ash)}
+.told{margin-top:12px;color:var(--bone)}
+.gone-h{margin-top:48px;font-size:26px}
+
+/* ---- score ---- */
+.charts{display:grid;gap:44px;margin-top:28px}
+.seg{display:grid;grid-template-columns:1fr 1fr;margin-top:24px;border:1px solid var(--edge);border-radius:4px}
+.also{margin-top:12px}
+.seg button{min-height:50px;padding:0 8px;background:none;border:0;color:var(--ash);font-size:16px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--coal);color:var(--bone);font-weight:600;box-shadow:inset 0 -3px var(--ember)}
+@media(max-width:899px){.charts.yes>:nth-child(2),.charts.mem>:nth-child(1){display:none}}
+.chart h3,.sub{font-size:24px;line-height:1.2}
+.chart .small,.sub+.small{margin-top:6px;max-width:52ch}
+.key{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:14px;font-size:16px}
+.key span{display:inline-flex;align-items:center;gap:8px}
+.key svg{width:26px;height:10px}
+.plot{margin-top:8px;touch-action:pan-y;height:262px}
+.plot svg{width:100%;height:100%;overflow:visible}
+svg text{font-family:var(--sans);font-size:16px;fill:var(--ash)}
+svg .v{fill:var(--bone);font-weight:600;font-size:16px}
+.say{min-height:48px;margin-top:8px}
+.bars{margin-top:20px}
+.bars li{padding:13px 0;border-bottom:1px solid var(--line)}
+.bars .small{margin-top:6px}
+.bars .top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:8px}
+.bars .top span:last-child{color:var(--ash);text-align:right;font-size:16px;flex:none}
+.bars .top b{font-weight:600;color:var(--bone);font-size:17px}
+.bar{height:16px}
+.bar svg{width:100%;height:100%;overflow:visible}
+.two{display:grid;gap:48px;margin-top:52px}
+.tablebox{margin-top:24px}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:9px 8px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:500;color:var(--ash)}
+
+/* ---- what it may choose ---- */
+.may{margin-top:28px}
+.may>li{padding:22px 0;border-bottom:1px solid var(--line);display:grid;gap:12px}
+.may h3{font-size:24px;line-height:1.2}
+.state{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:16px}
+.state.yes{color:var(--flame)}
+.state.no{color:var(--ash)}
+@media(max-width:899px){.may>li{padding:20px 0;gap:8px}.may .locked .small{display:none}}
+.why li{color:var(--ash);max-width:52ch}
+.why li+li{margin-top:4px}
+.why li:first-child{color:var(--bone)}
+.why .bar{margin:10px 0 12px;max-width:340px}
+.may .nm{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.turnon{display:flex;gap:16px;align-items:center}
+.turnon span.t{flex:1;max-width:44ch}
+.yours{margin-top:44px;padding:26px 0 8px}
+.yours ul{margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:0 20px}
+.yours li{display:flex;gap:10px;padding:8px 0;font-size:16px;line-height:1.3;align-items:center;min-height:44px;border-bottom:1px solid var(--line)}
+.yours .i{color:var(--ash)}
+
+/* ---- latest choices ---- */
+.ch{padding:28px 0;border-bottom:1px solid var(--line);display:grid;gap:14px}
+.ch .when{color:var(--ash);font-size:15px}
+.ch h3{font-size:22px;line-height:1.32;margin-top:4px;max-width:30em;text-wrap:pretty}
+.guess{position:relative;padding:16px 18px 18px;background:linear-gradient(180deg,#261914,var(--stone));border-radius:4px}
+.guess .lid{position:absolute;right:16px;top:16px;width:52px;height:32px}
+.guess .who,.guess .pick1{padding-right:64px}
+.guess .who{color:var(--ash);font-size:15px}
+.guess .pick1{font:500 24px/1.25 var(--serif)}
+.guess .sure{color:var(--flame);font-weight:600;font-size:16px}
+.guess p+p{margin-top:6px}
+.did{display:flex;gap:10px}
+.did .i{margin-top:3px;color:var(--ash)}
+.over label{display:block;margin-bottom:6px;color:var(--ash);font-size:16px}
+.over div{display:flex;gap:8px}
+.over input{flex:1;min-width:0;min-height:50px;padding:0 12px;background:var(--night);border:1px solid var(--edge);border-radius:4px;font-size:16px}
+.over input::placeholder{color:var(--ash);opacity:1}
+
+.empty{margin-top:24px;padding:22px 0 8px;border-top:1px solid var(--line);font:500 22px/1.4 var(--serif);max-width:32em;color:var(--bone)}
+.toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translate(-50%,12px);opacity:0;pointer-events:none;width:max-content;max-width:calc(100vw - 32px);background:var(--bone);color:var(--night);padding:12px 18px;border-radius:10px;font-weight:500;transition:opacity 180ms linear,transform 220ms var(--out);z-index:8}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.toast.bad{background:var(--flame)}
+.foot{padding:36px 0 56px;color:var(--ash);font-size:15px;border-top:1px solid var(--line);margin-top:40px}
+
+@media(min-width:900px){
+  body{font-size:18px}
+  nav ul{gap:36px}
+  nav li{flex:none}
+  nav li:first-child{flex:none}
+  section{padding:88px 0 48px}
+  .seen{display:grid;grid-template-columns:230px minmax(0,1fr);gap:72px;margin-top:20px}
+  .pick,.seg,.also{display:none}
+  .proof .see{margin-left:12px}
+  .rail{display:block;position:sticky;top:84px;align-self:start;margin-top:30px}
+  .rail button{display:flex;justify-content:space-between;gap:12px;align-items:center;width:100%;min-height:44px;padding:0 12px;background:none;border:0;border-left:2px solid var(--line);color:var(--ash);text-align:left;cursor:pointer;font-size:16px}
+  .rail button[aria-pressed=true]{color:var(--bone);border-color:var(--ember);font-weight:600}
+  .rail button:hover{color:var(--bone)}
+  .sides{grid-template-columns:1fr 1fr;gap:28px}
+  .charts,.two{grid-template-columns:1fr 1fr;gap:64px}
+  .plot{height:340px}
+  .may>li{grid-template-columns:260px minmax(0,1fr) 300px;gap:40px;align-items:start}
+  .may .nm{display:block}.may .state{margin-top:6px}
+  .yours ul{grid-template-columns:repeat(3,1fr);gap:0 40px}
+  .ch{grid-template:"q g" auto "d g" 1fr "d o" auto/minmax(0,1fr) minmax(0,1fr);gap:14px 64px}
+  .ch .guess{grid-area:g}.ch .q{grid-area:q}.ch .after{grid-area:d}.ch .over{grid-area:o}
+}
+@media(min-width:600px) and (max-width:1199px){
+  .art{height:430px}
+  .art img{height:600px;mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
+}
+@media(min-width:1200px){
+  .hero{min-height:700px;display:flex;align-items:center;overflow:hidden}
+  .art,.art:has([hidden]){position:absolute;inset:0;height:auto;z-index:-1}
+  .art img{left:calc(50% + 320px);height:700px;mask-image:linear-gradient(90deg,transparent 2%,#000 30%,#000 74%,transparent 97%)}
+  .art::after{background:linear-gradient(90deg,var(--night) calc(50% - 240px),rgba(11,12,16,.84) calc(50% - 60px),rgba(11,12,16,0) calc(50% + 40px)),linear-gradient(180deg,rgba(11,12,16,0) 84%,var(--night) 100%)}
+  .hero-in{margin:0 auto;width:100%;padding-top:48px;padding-bottom:48px}
+  .hero-in>*{max-width:540px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+@media(forced-colors:active){.sw span,.sw span::after{forced-color-adjust:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#sees">Skip to what it has noticed</a>
+<header class="hero" id="hero">
+  <div class="art" aria-hidden="true">
+    <img id="cover" src="cover.jpg" alt="" hidden>
+  </div>
+  <div class="wrap hero-in" id="top"><p class="brand">The Eye</p><h1>Opening the Eye</h1></div>
+</header>
+<nav aria-label="On this page" id="nav" hidden><div class="wrap"><ul>
+  <li><a href="#hero" id="home" aria-label="Back to the top"></a></li><li><a href="#sees">Noticed</a></li><li><a href="#score">Score</a></li><li><a href="#may">Allowed</a></li><li><a href="#choices">Choices</a></li>
+</ul></div></nav>
+<main id="main" class="wrap" hidden></main>
+<footer class="wrap" id="foot" hidden><p class="foot">Private to you. This page runs on your own machine and loads nothing from outside.</p></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script nonce="__NONCE__">
+'use strict'
+if (!location.pathname.endsWith('/')) location.replace(location.pathname + '/')   // `data` and `do` are looked up next to the page
+
+// ---- words ----
+const PART = {decides: 'How you decide', approves: 'What you approve', rejects: 'What you reject', repeats: 'What you keep repeating', frustrates: 'What frustrates you', ai_fails: 'Where the AI fails you', contradicts: 'Where you contradict yourself', change: 'What to change'}
+const TYPE = {wording: 'Wording', look: 'Look and design', build: 'What to build', plan: 'What comes first', process: 'How work gets done', message: 'Messages to people', live: 'Putting things live', money: 'Money', delete: 'Deleting things', legal: 'Contracts and legal', access: 'Logins and access', health: 'Health and safety', fact: 'Facts only you know', limits: 'The Eye’s own limits'}
+const ABOUT = {wording: 'How a text, title or message is worded', look: 'Layouts, colours, photos and style', build: 'What a product should do or contain', plan: 'Order, timing and next steps', process: 'Which helper or tool does the work'}
+const YOURS = {message: 'Messages', money: 'Money', live: 'Going live', delete: 'Deleting', legal: 'Contracts', access: 'Logins', health: 'Health', fact: 'Private facts', limits: 'Its own limits'}
+const typeName = t => TYPE[t] || t
+const STRENGTH = {strong: 'Strong evidence', fair: 'Fair evidence', weak: 'Weak evidence', 'you confirmed it': 'You confirmed it'}
+const num = n => n.toLocaleString('en')
+const some = (n, one, many = one + 's') => `${num(n)} ${n === 1 ? one : many}`
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1)
+const dot = s => /[.!?]$/.test(s) ? s : s + '.'
+const pct = x => x.n ? x.right / x.n * 100 : 0
+function date(t) {
+  const d = new Date(String(t).slice(0, 10) + 'T00:00:00Z')
+  return isNaN(d) ? String(t) : d.toLocaleDateString('en-GB', {day: 'numeric', month: 'short', timeZone: 'UTC', ...(d.getUTCFullYear() !== new Date().getUTCFullYear() && {year: 'numeric'})})
+}
+
+// ---- building blocks: every word from the data goes in as text ----
+const $ = id => document.getElementById(id)
+function put(el, props, kids) {
+  for (const [k, v] of Object.entries(props || {})) {
+    if (v == null || v === false) continue
+    if (k.startsWith('on')) el.addEventListener(k.slice(2), v)
+    else el.setAttribute(k, v === true ? '' : v)
+  }
+  el.append(...kids.flat(9).filter(k => k != null && k !== false && k !== ''))
+  return el
+}
+const h = (tag, props, ...kids) => put(document.createElement(tag), props, kids)
+const s = (tag, props, ...kids) => put(document.createElementNS('http://www.w3.org/2000/svg', tag), props, kids)
+const ICON = {
+  yes: 'M4.5 12.5l5 5 10-11', no: 'M6 6l12 12M18 6L6 18', forget: 'M4 7h16M9 7V4.5h6V7M6.5 7l1 12.5h9l1-12.5M10 11v5M14 11v5', down: 'M6 9.5l6 6 6-6',
+  lock: 'M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 017 0v3', asked: 'M4 5h16v11h-9l-4.5 3.5V16H4z', watch: 'M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12zM12 9a3 3 0 100 6 3 3 0 000-6z', went: 'M5 12h13M13 6.500l5.500 5.500-5.500 5.500'}
+const icon = (name, cls = '') => s('svg', {class: 'i ' + cls, viewBox: '0 0 24 24', 'aria-hidden': 'true'}, s('path', {d: ICON[name]}))
+// how sure it is, drawn as how far the eye is open
+function lid(level) {
+  if (level === 'weak') return s('svg', {class: 'lid', viewBox: '0 0 42 26', 'aria-hidden': 'true'}, s('path', {d: 'M3 9Q21 24 39 9M10 15l-3 5M21 17v6M32 15l3 5', fill: 'none', stroke: '#c2bbb4', 'stroke-width': 2, 'stroke-linecap': 'round'}))
+  const o = {strong: 11, 'you confirmed it': 11, fair: 6}[level] || 6
+  return s('svg', {class: 'lid', viewBox: '0 0 42 26', 'aria-hidden': 'true'},
+    s('path', {d: `M2 13Q21 ${13 - o * 2} 40 13Q21 ${13 + o * 2} 2 13z`, fill: '#f47b2c', stroke: '#f47b2c', 'stroke-width': 1.500, 'stroke-linejoin': 'round', 'fill-opacity': level === 'fair' ? .55 : 1}),
+    s('circle', {cx: 21, cy: 13, r: o > 8 ? 5 : 3.500, fill: '#0b0c10'}))
+}
+
+// ---- talking to the Eye ----
+let D = null, busy = false, filter = 'all', view = 'yes', toastTimer
+const open = new Set()                       // what is unfolded, kept across re-renders
+const typed = {}                             // half-written overrule notes, kept across re-renders
+function toast(text, bad) {
+  const t = $('toast')
+  t.textContent = text
+  t.className = 'toast on' + (bad ? ' bad' : '')
+  clearTimeout(toastTimer)
+  toastTimer = setTimeout(() => { t.className = 'toast' }, bad ? 9000 : 4000)
+}
+async function send(body, done) {
+  if (busy) return
+  busy = true
+  $('main').setAttribute('aria-busy', 'true')
+  try {
+    const r = await fetch('do', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)})
+    const reply = await r.json().catch(() => ({}))
+    if (!r.ok) throw new Error(reply.error ? 'Not saved: ' + reply.error : 'Not saved. The Eye gave no reason.')
+    D = reply
+    render()
+    toast(done)
+    return true
+  } catch (e) {
+    toast(e instanceof TypeError ? 'Not saved. The Eye isn’t answering: check it’s still running.' : dot(e.message), true)
+  } finally {
+    busy = false
+    $('main').removeAttribute('aria-busy')
+  }
+}
+function toggle(key) { open.has(key) ? open.delete(key) : open.add(key); render() }
+const fold = (key, closed, opened) => h('button', {class: 'b link', type: 'button', 'aria-expanded': String(open.has(key)), 'data-k': key, onclick: () => toggle(key)}, open.has(key) ? opened : closed, icon('down', 'turn'))
+const flip = (on, name, key, go) => h('button', {class: 'sw', type: 'button', role: 'switch', 'aria-checked': String(on), 'aria-label': name, 'data-k': key, onclick: go}, h('span'))
+
+// ---- top ----
+function top_() {
+  const all = D.score?.all, known = D.choices ?? D.decisions, left = D.min_choices - known
+  const lead = all ? all.eye.right - all.always_yes.right : 0
+  return [
+    h('p', {class: 'brand'}, 'The Eye'),
+    h('h1', null, `What it has learned about ${D.name}`),
+    h('p', {class: 'read'}, `From ${some(D.messages, 'message')} and ${some(D.decisions, 'decision')} in past AI chats.`),
+    all ? [
+      h('p', {class: 'verdict'}, h('b', null, `Right on ${num(all.eye.right)} of ${num(all.eye.n)} blind guesses.`), ` Always saying yes gets ${num(all.always_yes.right)}.${lead > 0 ? '' : ' So far it is no better than that.'}`),
+      h('p', {class: 'small'}, 'Blind means it guessed before it saw your answer.'),
+      h('div', {class: 'scale'}, bar(all, 'All blind guesses', true))]
+    : h('p', {class: 'verdict'}, left > 0 ? [h('b', null, `${some(left, 'more decision')} to go.`), ` It has found ${num(known)} and needs ${D.min_choices} before it starts guessing.`] : `It has not made a scored guess yet. It starts once it has ${D.min_choices} real choices; plain facts don’t count.`),
+    h('div', {class: 'master'}, h('div', null, h('strong', null, D.off ? 'The Eye is off' : 'The Eye is on'), h('span', {class: 'small'}, D.off ? 'Nothing is read, sent or answered. What it learned is kept.' : 'Turn it off and nothing is read, sent or answered.')),
+      flip(!D.off, 'The Eye', 'master', () => send({do: 'off', off: !D.off}, D.off ? 'The Eye is on.' : 'The Eye is off.'))),
+    D.observations.length > 0 && h('a', {class: 'b say1 start', href: '#sees'}, 'Start here: check what it noticed', icon('down'))]
+}
+
+// ---- what it has noticed ----
+const quote = q => h('blockquote', null, h('p', null, `“${q.quote}”`), h('footer', null, h('time', {datetime: q.t}, date(q.t))))
+function observation(o) {
+  const live = o.state === 'kept' && o.said !== 'wrong', change = o.part === 'change', two = o.part === 'contradicts' && o.against_examples.length > 0
+  const say = word => send({do: 'say', id: o.id, word}, word === 'right' ? 'Marked right. It counts from the next guess.' : 'Marked wrong. It won’t use this again.')
+  const behind = o.count + o.against, key = 'more-' + o.id, ask = 'forget-' + o.id
+  const because = o.because.map(id => D.observations.find(x => x.id === id)).filter(Boolean)
+  const changed = o.history.length > 0
+  const label = change ? 'What this rests on' : [live && h('b', null, STRENGTH[o.strength] || o.strength), h('span', null, `${some(o.count, 'time')} on ${some(o.days, 'day')}`)]
+  return h('li', {class: 'ob' + (live ? '' : ' off') + (change ? ' todo' : '') + (o === D.observations[0] ? ' first' : ''), id: 'ob-' + o.id},
+    h('p', {class: 'part'}, PART[o.part] || o.title),
+    h('h4', null, o.text),
+    o.state === 'dropped' && h('p', {class: 'told'}, `No longer believed since ${date(o.updated)}. Newer messages pointed elsewhere.`),
+    o.said === 'wrong' && h('p', {class: 'told'}, 'You said this is wrong, so it is not used.'),
+    (!change || because.length > 0) && h('button', {class: 'proof', type: 'button', 'aria-expanded': String(open.has(key)), 'data-k': key, onclick: () => toggle(key)}, !change && live && lid(o.strength), h('span', {class: 'w'}, label), h('span', {class: 'see'}, open.has(key) ? 'Hide' : change ? '' : 'Quotes', icon('down', 'turn'))),
+    open.has(key) && h('div', {class: 'in'},
+      two ? h('div', {class: 'sides'}, h('div', null, h('p', {class: 'small'}, `One side, ${some(o.count, 'time')}`), o.examples.map(quote)), h('div', null, h('p', {class: 'small'}, `The other side, ${some(o.against, 'time')}`), o.against_examples.map(quote)))
+        : [o.examples.map(quote), o.against > 0 && [h('h5', null, `Pointing the other way, ${some(o.against, 'time')}`), o.against_examples.map(quote)]],
+      changed && [fold('hist-' + o.id, 'How it changed its mind', 'Hide how it changed its mind'), open.has('hist-' + o.id) && h('ol', {class: 'past'}, o.history.map(x => h('li', null, h('time', {datetime: x.t}, `Until ${date(x.t)}`), x.text, h('small', null, `seen ${some(x.count, 'time')} by then`))), h('li', null, h('time', null, 'Now'), o.text))],
+      because.length > 0 && h('ul', {class: 'past'}, because.map(x => h('li', null, x.text, h('small', null, `seen ${some(x.count, 'time')}`))))),
+    open.has(ask)
+      ? h('div', {class: 'ask', role: 'group', 'aria-label': 'Forget this?', onkeydown: e => { if (e.key === 'Escape') { toggle(ask); focusKey(ask) } }},
+        h('p', null, behind ? `Forget this for good? It also removes the ${some(behind, 'message')} behind it, and what was said in ${behind === 1 ? 'it' : 'them'}. Old hits and misses still count in the score. This can’t be undone.` : 'Forget this for good? No messages are removed with it. This can’t be undone.'),
+        h('div', {class: 'acts'}, h('button', {class: 'b hot', type: 'button', 'data-k': 'sure-' + o.id, onclick: async () => { if (await send({do: 'say', id: o.id, word: 'forget'}, behind ? `Forgotten, with ${some(behind, 'message')}.` : 'Forgotten.')) { open.delete(ask); focusKey('sees-h') } }}, 'Forget for good'),
+          h('button', {class: 'b', type: 'button', 'data-k': 'keep-' + o.id, onclick: () => { toggle(ask); focusKey(ask) }}, 'Keep it')))
+      : h('div', {class: 'acts', role: 'group', 'aria-label': 'Is this true of you?'},
+        o.state !== 'dropped' && h('button', {class: 'b say1', type: 'button', 'aria-pressed': String(o.said === 'right'), 'data-k': 'right-' + o.id, onclick: () => say('right')}, icon('yes'), 'Right'),
+        h('button', {class: 'b say1', type: 'button', 'aria-pressed': String(o.said === 'wrong'), 'data-k': 'wrong-' + o.id, onclick: () => say('wrong')}, icon('no'), 'Wrong'),
+        h('button', {class: 'b quiet', type: 'button', 'data-k': ask, onclick: () => { toggle(ask); focusKey('keep-' + o.id) }}, icon('forget'), 'Forget this')))
+}
+function sees() {
+  const kept = D.observations.filter(o => o.state !== 'dropped'), dropped = D.observations.filter(o => o.state === 'dropped')
+  const picks = [['all', 'Everything', D.observations.length], ...Object.keys(PART).map(p => [p, PART[p], kept.filter(o => o.part === p).length]), ['dropped', 'No longer believed', dropped.length]].filter(p => p[2] || p[0] === 'all')
+  if (!picks.some(p => p[0] === filter)) filter = 'all'
+  const list = filter === 'dropped' ? dropped : filter === 'all' ? kept : kept.filter(o => o.part === filter)
+  const long = filter === 'all' && list.length > 6 && !open.has('all-obs'), shown = long ? list.slice(0, 3) : list
+  const days = [...new Set(shown.map(o => o.updated))]
+  return h('section', {id: 'sees', 'aria-labelledby': 'sees-h'}, h('h2', {id: 'sees-h', tabindex: -1, 'data-k': 'sees-h'}, 'What it has noticed'),
+    h('p', {class: 'lede'}, 'Right keeps it. Wrong stops it being used. Forget also removes the messages behind it.'),
+    !D.observations.length ? h('p', {class: 'empty'}, 'Nothing yet. The first observations appear once it has read more of your chats.') : [
+      h('div', {class: 'pick'}, h('label', {for: 'part', class: 'small'}, 'Show'), h('div', {class: 'sel'}, h('select', {id: 'part', 'data-k': 'part', onchange: e => { filter = e.target.value; render() }}, picks.map(([k, name, n]) => h('option', {value: k, selected: k === filter}, `${name} (${n})`))), icon('down'))),
+      h('div', {class: 'seen'},
+        h('div', {class: 'rail', role: 'group', 'aria-label': 'Show one part'}, picks.map(([k, name, n]) => h('button', {type: 'button', 'aria-pressed': String(k === filter), 'data-k': 'rail-' + k, onclick: () => { filter = k; render() }}, name, h('span', null, n)))),
+        h('div', null,
+          days.map(d => [h('h3', {class: 'day'}, `Updated ${date(d)}`), h('ul', null, shown.filter(o => o.updated === d).map(observation))]),
+          long && h('p', {class: 'acts'}, h('button', {class: 'b say1 all', type: 'button', 'data-k': 'all-obs', onclick: () => { open.add('all-obs'); render(); focusKey('right-' + list[3].id) }}, `Show ${D.observations.length - 3} more`)),
+          filter === 'all' && !long && dropped.length > 0 && [h('h3', {class: 'gone-h'}, 'No longer believed'), h('ul', null, dropped.map(observation))]))])
+}
+
+// ---- score ----
+const EYE = '#f47b2c', ASH = '#b9b2ab'
+const FEW = 30
+function bar(x, name, big) {                  // the Eye as a bar, always-yes as a tick, on one 0 to 100% line
+  const e = pct(x.eye), y = pct(x.always_yes), few = x.eye.n < FEW, H = big ? 40 : 16
+  return h('div', {class: 'bar', 'data-h': H}, s('svg', {role: 'img', 'aria-label': `${name}: the Eye ${Math.round(e)}%, always saying yes ${Math.round(y)}%`},
+    s('rect', {x: 0, y: 5, width: '100%', height: 6, rx: 3, fill: '#2c2c33'}),
+    s('rect', {x: few ? .75 : 0, y: few ? 2.750 : 2, width: e + '%', height: few ? 10.500 : 12, rx: 4, fill: few ? '#2a1a12' : EYE, stroke: few ? EYE : 'none', 'stroke-width': 1.500}),
+    s('rect', {x: y + '%', y: -2, width: 3, height: 20, fill: '#f3ede6', stroke: '#0b0c10', 'stroke-width': 1.500, 'paint-order': 'stroke'}),
+    big && [s('text', {x: 0, y: 36}, '0%'), s('text', {x: '100%', y: 36, 'text-anchor': 'end'}, '100%'), s('text', {x: y + '%', y: 36, 'text-anchor': 'middle'}, `Always yes ${Math.round(y)}%`)]))
+}
+const barRow = (name, x, note) => h('li', null, h('div', {class: 'top'}, h('span', null, name), h('span', null, h('b', null, `${x.eye.right} of ${x.eye.n}`), ` · always yes ${x.always_yes.right}`)), bar(x, name),
+  (note || x.eye.n < FEW) && h('p', {class: 'small'}, [note, x.eye.n < FEW && 'Too few to be sure.'].filter(Boolean).join(' ')))
+const keyLine = (dash, name) => h('span', null, s('svg', {viewBox: '0 0 26 10', 'aria-hidden': 'true'}, s('path', {d: 'M0 5H26', stroke: dash ? ASH : EYE, 'stroke-width': dash ? 2 : 3, 'stroke-dasharray': dash ? '5 4' : null})), name)
+const lines = []                              // charts to draw once their width is known
+function chart(title, about, points, a, b, small) {
+  const box = h('div', {class: 'plot'}), say = h('p', {class: 'small say', role: 'note'})
+  const tell = p => `Decisions ${p.from + 1} to ${p.to} (up to ${date(p.t)}): ${a.toLowerCase().replace('eye', 'Eye')} ${p.a.right} of ${p.a.n}, ${b.toLowerCase()} ${p.b.right} of ${p.b.n}.`
+  lines.push(() => draw(box, say, points, tell, `${title}. ${points.length} points, from ${Math.round(pct(points[0].a))}% to ${Math.round(pct(points.at(-1).a))}% for the Eye, and from ${Math.round(pct(points[0].b))}% to ${Math.round(pct(points.at(-1).b))}% for ${b.toLowerCase()}. Every number is in the table below.`, small))
+  return h('div', {class: 'chart'}, h('h3', null, title), h('p', {class: 'small'}, about), h('div', {class: 'key'}, keyLine(false, a), keyLine(true, b)), box, say)
+}
+function draw(box, say, P, tell, label, small) {
+  if (!box.clientWidth) return                // the other chart is the one showing
+  const W = box.clientWidth, H = box.clientHeight, L = 48, R = 50, T = 24, B = 48, last = P.at(-1), sp = D.score.split, end = last.to
+  const X = v => L + (W - L - R) * v / end, Y = v => T + (H - T - B) * (1 - v / 100)
+  const path = k => P.map((p, i) => `${i ? 'L' : 'M'}${X(p.to).toFixed(1)} ${Y(pct(p[k])).toFixed(1)}`).join('')
+  let ya = Y(pct(last.a)), yb = Y(pct(last.b))
+  if (Math.abs(ya - yb) < 18) { const m = (ya + yb) / 2, up = ya <= yb ? -9 : 9; ya = m + up; yb = m - up }
+  const h0 = X(Math.min(sp.trained_on, end)), h1 = X(Math.min(sp.choices, end)), step = end > 1000 ? Math.ceil(end / 4 / 100) * 100 : end > 400 ? 200 : end > 150 ? 100 : 50
+  const cross = s('path', {stroke: '#75716f', 'stroke-width': 1}), ring = s('g')
+  const dots = (k, c) => P.map(p => p[k].n < small && s('circle', {cx: X(p.to), cy: Y(pct(p[k])), r: 4.500, fill: '#0b0c10', stroke: c, 'stroke-width': 2}))
+  const svg = s('svg', {viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': label},
+    h1 > h0 && [s('rect', {x: h0, y: T, width: h1 - h0, height: H - T - B, fill: '#1d1e24'}), s('text', {x: (h0 + h1) / 2, y: T - 8, 'text-anchor': 'middle'}, 'Last test')],
+    [0, 25, 50, 75, 100].map(v => [s('path', {d: `M${L} ${Y(v)}H${W - R}`, stroke: v ? '#2c2c33' : '#75716f', 'stroke-width': 1}), s('text', {x: L - 8, y: Y(v) + 4, 'text-anchor': 'end'}, v + '%')]),
+    Array.from({length: Math.floor(end / step) + 1}, (_, i) => i * step).map(v => s('text', {x: X(v), y: H - 28, 'text-anchor': 'middle'}, num(v))), s('text', {x: (L + W - R) / 2, y: H - 6, 'text-anchor': 'middle'}, 'Decisions so far, oldest to newest'),
+    cross, 
+    s('path', {d: path('a'), fill: 'none', stroke: EYE, 'stroke-width': 3, 'stroke-linejoin': 'round', 'stroke-linecap': 'round'}), s('path', {d: path('b'), fill: 'none', stroke: ASH, 'stroke-width': 2, 'stroke-dasharray': '5 4', 'stroke-linejoin': 'round'}), dots('b', ASH), dots('a', EYE), ring,
+    s('text', {class: 'v', x: W - R + 9, y: ya + 5}, Math.round(pct(last.a)) + '%'), s('text', {x: W - R + 9, y: yb + 5}, Math.round(pct(last.b)) + '%'))
+  const at = p => {
+    say.textContent = tell(p)
+    cross.setAttribute('d', `M${X(p.to)} ${T}V${H - B}`)
+    ring.replaceChildren(...[['b', ASH], ['a', EYE]].map(([k, c]) => s('circle', {cx: X(p.to), cy: Y(pct(p[k])), r: 5.500, fill: c, stroke: '#0b0c10', 'stroke-width': 2})))
+  }
+  const near = e => { const x = (e.clientX - svg.getBoundingClientRect().left); at(P.reduce((m, p) => Math.abs(X(p.to) - x) < Math.abs(X(m.to) - x) ? p : m)) }
+  svg.addEventListener('pointermove', near)
+  svg.addEventListener('pointerdown', near)
+  svg.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { say.textContent = 'Touch or point at the chart to read any spot.'; cross.removeAttribute('d'); ring.replaceChildren() } })
+  say.textContent = 'Touch or point at the chart to read any spot.'
+  box.replaceChildren(svg)
+}
+const add = xs => ({eye: {right: 0, n: 0}, always_yes: {right: 0, n: 0}, ...['eye', 'always_yes'].reduce((o, k) => ({...o, [k]: {right: xs.reduce((n, x) => n + x[k].right, 0), n: xs.reduce((n, x) => n + x[k].n, 0)}}), {})})
+function score() {
+  const S = D.score, head = h('h2', null, 'How often it’s right')
+  if (!S) return h('section', {id: 'score'}, head, h('p', {class: 'empty'}, 'No score yet. Charts appear here after its first blind guesses.'))
+  const pts = S.curve.map((c, i) => ({from: i ? S.curve[i - 1].to : 0, to: c.to, t: c.t, a: c.eye, b: c.always_yes, c: c.same_rows}))
+  const same = pts.filter(p => p.c.no_memory.n).map(p => ({...p, a: p.c.eye, b: p.c.no_memory})), sr = S.all.same_rows
+  const types = Object.entries(S.types).map(([k, v]) => [k, add(Object.values(v))]).sort((a, b) => b[1].eye.n - a[1].eye.n)
+  const first = innerWidth < 900 ? 0 : 4       // a phone starts with the kinds folded away
+  const worse = types.slice(first).filter(([, x]) => x.eye.right < x.always_yes.right).length
+  const held = S.parts.held, gap = S.named.eye.right - S.named.always_yes.right
+  const numbers = h('div', {class: 'tablebox'}, fold('table', 'All the numbers as a table', 'Hide the table'),
+      open.has('table') && h('table', null, h('caption', {class: 'sr'}, 'Right guesses for each stretch of decisions'), h('thead', null, h('tr', null, ['Decisions', 'The Eye', 'Always yes', same.length && 'With / without memory'].filter(Boolean).map(x => h('th', {scope: 'col'}, x)))),
+        h('tbody', null, pts.map(p => h('tr', null, h('td', null, `${p.from + 1} to ${p.to}`), h('td', null, `${p.a.right} of ${p.a.n}`), h('td', null, `${p.b.right} of ${p.b.n}`), same.length > 0 && h('td', null, p.c.no_memory.n ? `${p.c.eye.right} / ${p.c.no_memory.right} of ${p.c.no_memory.n}` : 'not run'))))))
+  return h('section', {id: 'score', 'aria-labelledby': 'score-h'}, put(head, {id: 'score-h'}, []),
+    h('p', {class: 'lede'}, 'Saying yes every time is the score to beat. Most answers are a yes, so it is harder than it sounds.'),
+    S.leaks > 0 && h('p', {class: 'empty'}, `Careful: ${some(S.leaks, 'guess', 'guesses')} may have seen a hint of the answer, so this score may be too kind.`),
+    same.length > 0 && h('div', {class: 'seg', role: 'group', 'aria-label': 'Compare the Eye with'}, [['yes', 'Always yes'], ['mem', 'No memory']].map(([k, name]) => h('button', {type: 'button', 'aria-pressed': String(view === k), 'data-k': 'seg-' + k, onclick: () => { view = k; render() }}, 'Against ' + name.toLowerCase()))),
+    same.length > 0 && view === 'yes' && h('p', {class: 'small also'}, `The AI with no memory got ${num(sr.no_memory.right)} of ${num(sr.no_memory.n)}. On the same ones the Eye got ${num(sr.eye.right)}.`),
+    h('div', {class: 'charts ' + (same.length ? view : '')},
+      chart('Against always saying yes', 'How often it was right, in groups of 50 decisions.', pts, 'The Eye', 'Always yes', 50),
+      same.length > 0 && chart('Against the AI with no memory', `Both answered the same ${num(sr.eye.n)} of the ${num(S.all.eye.n)} decisions. The Eye got ${num(sr.eye.right)}, no memory ${num(sr.no_memory.right)}. Fewer per point, so the lines jump more.`, same, 'The Eye', 'No memory', 20)),
+    h('p', {class: 'small'}, 'Last test: the newest fifth of past decisions, held back. Nothing was tuned on them.', pts.at(-1).a.n < 50 && ` An open circle is a short stretch: the last has only ${pts.at(-1).a.n} decisions.`),
+    h('div', {class: 'two'},
+      h('div', null, h('h3', {class: 'sub'}, 'Two kinds of guess'), h('p', {class: 'small'}, `Of ${num(S.all.eye.n)} guesses, ${num(S.named.eye.n)} named your answer and ${num(S.other.eye.n)} said you’d want something else.`), barKey(),
+        h('ul', {class: 'bars'},           S.named.eye.n > 0 && barRow('When it named your answer', S.named, gap > 0 ? '' : 'No better than always saying yes here.'),
+          S.other.eye.n > 0 && barRow('When it expected a different answer', S.other, 'It can tell you’ll differ, not what you’ll say.'),
+          held.eye.n > 0 && barRow('On the last test', held, 'Decisions held back until the end.')),
+        numbers),
+      h('div', null, h('h3', {class: 'sub'}, 'By kind of decision'), h('p', {class: 'small'}, `The same ${num(S.all.eye.n)} guesses, sorted by what was being decided.`), (first > 0 || open.has('kinds')) && barKey(), h('ul', {class: 'bars'}, (open.has('kinds') ? types : types.slice(0, first)).map(([k, x]) => barRow(typeName(k), x))),
+        types.length > first && h('div', {class: 'more'}, fold('kinds', `${first ? `${types.length - first} more kinds` : `See all ${types.length} kinds`}${worse ? `. Always yes wins ${worse}.` : ''}`, 'Show fewer kinds')))))
+}
+const barKey = () => h('div', {class: 'key'}, h('span', null, s('svg', {viewBox: '0 0 26 10', 'aria-hidden': 'true'}, s('rect', {y: 0, width: 26, height: 10, rx: 3, fill: EYE})), 'The Eye'), h('span', null, s('svg', {viewBox: '0 0 26 10', 'aria-hidden': 'true'}, s('rect', {x: 12, width: 3, height: 10, fill: '#f3ede6'})), 'Always saying yes'), h('span', null, 'Full bar: every guess right'))
+
+// ---- what it may choose ----
+function reasons(x) {
+  const a = x.history, t = x.held, out = [], tenth = Math.round(D.bar * 100)
+  if (a.since_wrong < D.need) out.push(`Right ${some(a.since_wrong, 'time')} in a row. It needs ${D.need} without a miss.`)
+  if (!a.beats_yes) out.push(`Always saying yes does as well or better: ${a.type_always_yes} right against its ${a.type_right}.`)
+  if (x.why.includes('held-back')) out.push(t.beats_yes ? `Last test: right ${t.right} of ${some(t.n, 'time')}. It needs at least 10, and ${tenth}% right.` : `Last test: no better than always saying yes, ${t.type_right} right against ${t.type_always_yes}.`)
+  if (x.why.includes('bad week')) out.push('Two or more misses in the last week, so it is locked again.')
+  return out.length ? out : [`Right ${some(a.since_wrong, 'time')} in a row, and ${t.right} of ${t.n} in the last test.`]
+}
+const run = (n, need) => h('div', {class: 'bar', 'data-h': 10}, s('svg', {'aria-hidden': 'true'}, s('rect', {width: '100%', height: 6, rx: 3, fill: '#2c2c33'}), n > 0 && s('rect', {width: Math.min(100, n / need * 100) + '%', height: 6, rx: 3, fill: n >= need ? EYE : ASH})))
+function may() {
+  const types = Object.entries(D.types).sort((a, b) => b[1].earned - a[1].earned || b[1].history.since_wrong - a[1].history.since_wrong)
+  return h('section', {id: 'may', 'aria-labelledby': 'may-h'}, h('h2', {id: 'may-h'}, 'What it may choose for you'),
+    h('p', {class: 'lede'}, `It earns each kind of choice by being right, and nothing switches on without you. Only guesses it was at least ${Math.round(D.bar * 100)}% sure of count. When it is less sure, it asks you.`),
+    types.length ? h('ul', {class: 'may'}, types.map(([k, x]) => {
+      const on = D.on.includes(k), name = typeName(k)
+      return h('li', {class: x.earned ? null : 'locked'},
+        h('div', null, h('div', {class: 'nm'}, h('h3', null, name), h('p', {class: 'state ' + (x.earned ? 'yes' : 'no')}, icon(x.earned ? 'yes' : 'lock'), x.earned ? 'Earned' : 'Not yet')), h('p', {class: 'small'}, ABOUT[k])),
+        h('ul', {class: 'why'}, reasons(x).map((r, i) => h('li', null, r, !i && x.history.since_wrong < D.need && run(x.history.since_wrong, D.need)))),
+        x.earned && h('div', {class: 'turnon'}, h('span', {class: 't'}, on ? 'On. It may choose these without asking.' : 'Off. It still asks you.'), flip(on, `Let the Eye choose: ${name}`, 'type-' + k, () => send({do: 'switch', type: k, on: !on}, on ? `${name}: it asks you again.` : `${name}: it may now choose for you.`))))
+    })) : h('p', {class: 'empty'}, `Nothing yet. It has to make ${D.min_choices} blind guesses before it can start to earn anything.`),
+    h('div', {class: 'yours'}, h('h3', {class: 'sub'}, 'Always yours'), h('p', {class: 'small'}, 'It never chooses these, whatever its score.'),
+      h('ul', null, [...new Set([...Object.keys(YOURS), ...D.never])].map(k => h('li', null, icon('lock'), YOURS[k] || typeName(k))))))
+}
+
+// ---- its latest choices ----
+const DID = {GO: ['went', 'It chose this for you.'], ASK: ['asked', 'It left this to you.'], SHADOW: ['watch', 'Just practice. The AI helper still asked you.']}
+function because(a) {
+  const w = a.why || ''
+  if (/ is never decided by the Eye$/.test(w)) return typeName(w.replace(/ is never decided by the Eye$/, '').replace('release', 'live').replace('its own limits', 'limits')) + ' always stays with you.'
+  return dot(cap(w.replace(/^(\w+) choices/, (m, t) => typeName(t) + ' choices').replace(/ sure is under the (\d+%) bar/, ' sure is not enough: it needs $1')))
+}
+function choice(a) {
+  const [ic, did] = DID[a.act] || ['asked', ''], gone = a.pick === '(forgotten)', pick = gone ? 'Forgotten, as you asked' : a.pick === 'their own different answer' ? 'You’d want something else' : cap(a.pick), key = 'past-' + a.id
+  const over = e => { e.preventDefault(); send({do: 'overrule', id: a.id, wanted: (typed[a.id] || '').trim()}, 'Overruled. It counts as a miss, and it learns from it.') }
+  return h('li', {class: 'ch', id: 'ch-' + a.id},
+    h('div', {class: 'q'}, h('p', {class: 'when'}, h('time', {datetime: a.t}, date(a.t)), ` · ${typeName(a.type)}${a.by ? ` · asked by ${a.by}` : ''}`), h('h3', null, a.q)),
+    h('div', {class: 'guess'}, lid(a.sure >= D.bar ? 'strong' : a.sure >= .7 ? 'fair' : 'weak'), h('p', {class: 'who'}, a.label), h('p', {class: 'pick1'}, pick), h('p', {class: 'sure'}, a.sure ? `${Math.round(a.sure * 100)}% sure${a.sure < D.bar ? `, needs ${Math.round(D.bar * 100)}% to act` : ''}` : 'Not sure enough to say'), a.reason && h('p', null, a.reason)),
+    h('div', {class: 'after'}, h('div', {class: 'did'}, icon(ic), h('p', null, `${did} `, h('span', {class: 'small'}, because(a)))),
+      a.past?.length > 0 && h('div', {class: 'more'}, fold(key, `Based on ${some(a.past.length, 'past answer')}`, 'Hide past answers'), open.has(key) && h('ul', {class: 'past'}, a.past.map(p => h('li', null, h('time', {datetime: p.t}, date(p.t)), `“${p.answer}”`, h('small', null, `Asked: ${p.q}`)))))),
+    a.overruled ? h('div', {class: 'over did'}, icon('no'), h('p', null, `You overruled this on ${date(a.overruled)}.`, a.wanted && ` You wanted: “${a.wanted}”`))
+      : !gone && h('form', {class: 'over', onsubmit: over}, h('label', {for: 'w-' + a.id}, 'Not what you’d pick? Overrule it.'),
+          h('div', null, h('input', {id: 'w-' + a.id, 'data-k': 'w-' + a.id, maxlength: 500, autocomplete: 'off', placeholder: 'I wanted… (optional)', value: typed[a.id] || '', oninput: e => { typed[a.id] = e.target.value }}), h('button', {class: 'b say1', type: 'submit', 'data-k': 'over-' + a.id}, 'Overrule'))))
+}
+function choices() {
+  const long = D.answers.length > 4 && !open.has('all-ch'), shown = long ? D.answers.slice(0, 3) : D.answers
+  return h('section', {id: 'choices', 'aria-labelledby': 'choices-h'}, h('h2', {id: 'choices-h'}, 'Its latest choices'),
+    h('p', {class: 'lede'}, 'What it thinks you’d pick when an AI helper asks something. These are its guesses, not your words. Overrule one and it learns.'),
+    D.answers.length ? h('ol', null, shown.map(choice)) : h('p', {class: 'empty'}, 'None yet. They appear when an AI helper asks the Eye a question.'),
+    long && h('p', {class: 'acts'}, h('button', {class: 'b say1 all', type: 'button', 'data-k': 'all-ch', onclick: () => { open.add('all-ch'); render(); $('ch-' + D.answers[3].id).querySelector('button').focus({preventScroll: true}) }}, `Show ${D.answers.length - 3} more`)))
+}
+
+// ---- drawing the page ----
+const focusKey = k => [...document.querySelectorAll('[data-k]')].find(e => e.dataset.k === k && e.offsetParent)?.focus({preventScroll: k !== 'sees-h'})
+function drawLines() {
+  for (const el of document.querySelectorAll('[data-h]')) el.style.height = el.dataset.h + 'px'
+  lines.forEach(go => go())
+}
+function render() {
+  const k = document.activeElement?.dataset?.k, y = scrollY
+  lines.length = 0
+  $('hero').classList.toggle('lit', !D.off)
+  $('home').replaceChildren(lid(D.off ? 'weak' : 'strong'))
+  $('top').replaceChildren(...top_().flat(9).filter(Boolean))
+  $('main').replaceChildren(sees(), score(), may(), choices())
+  for (const id of ['main', 'nav', 'foot']) $(id).hidden = false
+  drawLines()
+  scrollTo({top: y, behavior: 'instant'})
+  if (k) focusKey(k)
+}
+function here() {
+  const at = ['sees', 'score', 'may', 'choices'].filter(id => $(id)?.getBoundingClientRect().top < innerHeight * .4).pop()
+  for (const a of document.querySelectorAll('nav a')) a.hash === '#' + at ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')
+}
+async function load() {
+  try {
+    const r = await fetch('data')
+    if (!r.ok) throw 0
+    D = await r.json()
+  } catch {
+    $('top').replaceChildren(h('p', {class: 'brand'}, 'The Eye'), h('h1', null, 'It isn’t answering'), h('p', {class: 'read'}, 'Check the Eye is still running on your machine, then try again.'), h('p', {class: 'acts'}, h('button', {class: 'b hot', type: 'button', onclick: load}, 'Try again')))
+    return
+  }
+  if (D.observations.length) open.add('more-' + D.observations[0].id)      // the newest one starts open
+  document.title = `The Eye: ${D.name}`
+  render()
+  here()
+}
+const cover = $('cover'), showCover = () => { cover.hidden = !cover.naturalWidth }
+cover.complete ? showCover() : cover.addEventListener('load', showCover)
+addEventListener('scroll', here, {passive: true})
+let wide = innerWidth
+addEventListener('resize', () => { if (D && innerWidth !== wide) { wide = innerWidth; render() } })
+load()
+</script>
+</body>
+</html>

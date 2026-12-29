@@ -1,0 +1,5 @@
+#!/bin/sh
+# runs the Eye from this folder; needs python3 (3.10+) and the `claude` command
+here=$(cd "$(dirname "$(readlink -f "$0")")/.." && pwd)
+python3 -c 'import sys; sys.exit(sys.version_info < (3, 10))' || { echo "The Eye needs Python 3.10 or newer; this is $(python3 --version 2>&1)." >&2; exit 1; }
+PYTHONPATH="$here" exec python3 -m eye "$@"

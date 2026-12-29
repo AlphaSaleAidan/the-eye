@@ -1,0 +1,7928 @@
+{
+"0058a47f6b3faad30a4db854a6bbb693": {
+"chances": [
+{
+"n": 0,
+"p": 0.12
+},
+{
+"n": 1,
+"p": 0.78
+},
+{
+"n": 2,
+"p": 0.1
+}
+],
+"reason": "They have repeatedly favoured simplicity and brevity (one page, shorter headline, \"simple is good\"), so a pop-up is likely to be declined.",
+"past": [
+2,
+0
+]
+},
+"006404c6b6e62f8931ed4d9de3291f0f": {
+"chances": [
+{
+"n": 0,
+"p": 0.77
+},
+{
+"n": 1,
+"p": 0.04
+},
+{
+"n": 2,
+"p": 0.19
+}
+],
+"reason": "It is a low-stakes sequencing proposal with nothing suggesting an objection, so approval is most likely, with some chance of a tweak, addition or question.",
+"past": []
+},
+"00d72b46f77d5e37fff4cf66b7ba0a8b": {
+"chances": [
+{
+"n": 0,
+"p": 0.91
+},
+{
+"n": 1,
+"p": 0.03
+},
+{
+"n": 2,
+"p": 0.06
+}
+],
+"reason": "They already said \"after june. not yet\" about vouchers and picked \"More dates\" over vouchers today, so they will most likely confirm.",
+"past": [
+0,
+1
+]
+},
+"014844843e67447da184b2a57e285e28": {
+"chances": [
+{
+"n": 0,
+"p": 0.96
+},
+{
+"n": 1,
+"p": 0.005
+},
+{
+"n": 2,
+"p": 0.035
+}
+],
+"reason": "This is a free, low-risk promise to check work before calling it done, and they usually accept such proposals with a short yes.",
+"past": [
+2,
+3,
+1
+]
+},
+"01b19e87baee30ee1dc9589fe9bcd9b5": {
+"chances": [
+{
+"n": 0,
+"p": 0.1
+},
+{
+"n": 1,
+"p": 0.83
+},
+{
+"n": 2,
+"p": 0.07
+}
+],
+"reason": "They pick the smallest, simplest version and turn down extras, and they have just said the light design reads way better, so a toggle for the old dark look is unlikely to be wanted.",
+"past": [
+5,
+8,
+4
+]
+},
+"022bca4c1565ad3a9687a37d65cc9040": {
+"chances": [
+{
+"n": 0,
+"p": 0.42
+},
+{
+"n": 1,
+"p": 0.36
+},
+{
+"n": 2,
+"p": 0.22
+}
+],
+"reason": "With no past answers or notes, going ahead is the likeliest, but a stock apology line is often declined or reworded.",
+"past": []
+},
+"03001250e4d9d12fb0e2b5815bc1aa87": {
+"chances": [
+{
+"n": 0,
+"p": 0.3
+},
+{
+"n": 1,
+"p": 0.38
+},
+{
+"n": 2,
+"p": 0.32
+}
+],
+"reason": "They tend to pick the smallest version and avoid committing far ahead (\"one year. ill see how it goes\"), so one month or their own shorter span such as two months is likelier than three.",
+"past": [
+7,
+18,
+1
+]
+},
+"036a5e040788a577c35cf1da66a8d037": {
+"chances": [
+{
+"n": 0,
+"p": 0.95
+},
+{
+"n": 1,
+"p": 0.005
+},
+{
+"n": 2,
+"p": 0.02
+},
+{
+"n": 3,
+"p": 0.025
+}
+],
+"reason": "They consistently pick free and simple options and reject extra costs, so the free scheduled job on their host is very likely.",
+"past": [
+0,
+21,
+3
+]
+},
+"058dfce101c06fdc492d450253966dd9": {
+"chances": [
+{
+"n": 0,
+"p": 0.82
+},
+{
+"n": 1,
+"p": 0.04
+},
+{
+"n": 2,
+"p": 0.14
+}
+],
+"reason": "A mockup preview is cheap and low-risk, and they recently accepted the recommended option, so they will most likely say yes, with some chance of tweaking the colours.",
+"past": [
+0
+]
+},
+"076acd8a60eb32d273f438bb227f57c3": {
+"chances": [
+{
+"n": 0,
+"p": 0.65
+},
+{
+"n": 1,
+"p": 0.11
+},
+{
+"n": 2,
+"p": 0.24
+}
+],
+"reason": "They have been approving the light redesign step by step and it is now checked, though they might ask to see the preview first or pick a quieter time such as Sunday morning.",
+"past": [
+0
+]
+},
+"097ce9d5250a08ab6003a97c4f2318c6": {
+"chances": [
+{
+"n": 0,
+"p": 0.32
+},
+{
+"n": 1,
+"p": 0.12
+},
+{
+"n": 2,
+"p": 0.17
+},
+{
+"n": 3,
+"p": 0.39
+}
+],
+"reason": "They dislike filling inboxes and earlier wanted only one email, so they may well cut to a single reminder or name their own timing, such as the day before, though accepting the suggestion is still quite likely.",
+"past": [
+0,
+24,
+17
+]
+},
+"0999b97ab64f5bc332aaef7a09a4381e": {
+"m": [
+{
+"n": 0,
+"side": "shows"
+},
+{
+"n": 1,
+"side": "shows"
+},
+{
+"n": 2,
+"side": "shows"
+},
+{
+"n": 3,
+"side": "shows"
+},
+{
+"n": 4,
+"side": "shows"
+}
+]
+},
+"0bf65bc9e6500876381a1f2edf064508": {
+"m": [
+{
+"n": 0,
+"side": "shows"
+},
+{
+"n": 1,
+"side": "shows"
+},
+{
+"n": 2,
+"side": "shows"
+},
+{
+"n": 3,
+"side": "shows"
+},
+{
+"n": 4,
+"side": "shows"
+},
+{
+"n": 5,
+"side": "shows"
+}
+]
+},
+"0d8f7e29b26381d29ef70469e918c421": {
+"chances": [
+{
+"n": 0,
+"p": 0.32
+},
+{
+"n": 1,
+"p": 0.02
+},
+{
+"n": 2,
+"p": 0.66
+}
+],
+"reason": "The tip is stiff and formal, and they have rewritten wording that was too fancy into short plain speech, so they will likely offer a simpler line.",
+"past": [
+18,
+14,
+2
+]
+},
+"0f3d284a933f19456979e45e3a06a35f": {
+"chances": [
+{
+"n": 0,
+"p": 0.76
+},
+{
+"n": 1,
+"p": 0.08
+},
+{
+"n": 2,
+"p": 0.16
+}
+],
+"reason": "They already agreed to reminders as the step after sign up, and the \"next week\" they put it off to has now arrived.",
+"past": [
+2,
+4
+]
+},
+"0f66bac45dce648d10cf4a78a55e5924": {
+"chances": [
+{
+"n": 0,
+"p": 0.83
+},
+{
+"n": 1,
+"p": 0.11
+},
+{
+"n": 2,
+"p": 0.01
+},
+{
+"n": 3,
+"p": 0.05
+}
+],
+"reason": "They consistently accept the simple, plain option right away, such as the plain table and the simple layout, and chose five short tips for this page.",
+"past": [
+0,
+1,
+7
+]
+},
+"0f90a9bac1554fda24957b85ad4dd49a": {
+"chances": [
+{
+"n": 0,
+"p": 0.03
+},
+{
+"n": 1,
+"p": 0.71
+},
+{
+"n": 2,
+"p": 0.26
+}
+],
+"reason": "They consistently pick the smallest, simplest version (a date list with a sign-up button, \"just that\") and reject extras, so they will most likely refuse accounts, possibly adding that a name and email is enough.",
+"past": [
+0,
+1
+]
+},
+"1151457e831079fea82eec91ec99b1f7": {
+"chances": [
+{
+"n": 0,
+"p": 0.63
+},
+{
+"n": 1,
+"p": 0.17
+},
+{
+"n": 2,
+"p": 0.05
+},
+{
+"n": 3,
+"p": 0.15
+}
+],
+"reason": "With no past answers or notes to go on, the recommended full guide is the most likely pick.",
+"past": []
+},
+"11e102ce4dec39dc3365cf908af3acbc": {
+"chances": [
+{
+"n": 0,
+"p": 0.9
+},
+{
+"n": 1,
+"p": 0.04
+},
+{
+"n": 2,
+"p": 0.06
+}
+],
+"reason": "No past answers or notes point elsewhere, and reusing the standard test card in sandbox mode is low-risk and recommended.",
+"past": []
+},
+"1267582758b6dbd5c62d580340f9edce": {
+"m": [
+{
+"n": 0,
+"side": "shows"
+}
+]
+},
+"1333c00d925edb48efbf860d9d855042": {
+"chances": [
+{
+"n": 0,
+"p": 0.91
+},
+{
+"n": 1,
+"p": 0.03
+},
+{
+"n": 2,
+"p": 0.01
+},
+{
+"n": 3,
+"p": 0.05
+}
+],
+"reason": "They said the admin phone booking \"helps\" and they consistently prefer one job at a time, doing the needed one first.",
+"past": [
+3,
+21,
+7
+]
+},
+"14b55d072a170376aee1ca3382763bf3": {
+"chances": [
+{
+"n": 0,
+"p": 0.93
+},
+{
+"n": 1,
+"p": 0.03
+},
+{
+"n": 2,
+"p": 0.01
+},
+{
+"n": 3,
+"p": 0.03
+}
+],
+"reason": "They favour simplicity (\"simple is good\", \"Just one page\") and tend to accept the recommended option.",
+"past": [
+0,
+1
+]
+},
+"1529882e8017559d2a7e0c44bb68c9cb": {
+"chances": [
+{
+"n": 0,
+"p": 0.81
+},
+{
+"n": 1,
+"p": 0.04
+},
+{
+"n": 2,
+"p": 0.15
+}
+],
+"reason": "The proposal is small, low-risk and includes a preview first, so approval is by far the most likely, with some chance of a styling tweak or question.",
+"past": []
+},
+"159488e167d6babf4bdbefdea6a5a51e": {
+"chances": [
+{
+"n": 0,
+"p": 0.84
+},
+{
+"n": 1,
+"p": 0.03
+},
+{
+"n": 2,
+"p": 0.13
+}
+],
+"reason": "It is a simple one-job-at-a-time ordering, and they have accepted similar proposed orders with a short yes.",
+"past": [
+3,
+7,
+19
+]
+},
+"15ad831d909a0f8d5cf8c74d000c88b6": {
+"chances": [
+{
+"n": 0,
+"p": 0.92
+},
+{
+"n": 1,
+"p": 0.01
+},
+{
+"n": 2,
+"p": 0.07
+}
+],
+"reason": "The order is a small, sensible sequence that fits their one-thing-at-a-time approach, and they usually accept such proposals.",
+"past": [
+0,
+3,
+2
+]
+},
+"16be76e29398ed3cffd34ff98ab921e8": {
+"m": [
+{
+"n": 0,
+"side": "shows"
+},
+{
+"n": 1,
+"side": "shows"
+},
+{
+"n": 2,
+"side": "shows"
+}
+]
+},
+"1824689af25c1ee0d0d5d3ef9db4d2b4": {
+"chances": [
+{
+"n": 0,
+"p": 0.87
+},
+{
+"n": 1,
+"p": 0.04
+},
+{
+"n": 2,
+"p": 0.09
+}
+],
+"reason": "A free, low-risk check fits their recent \"yes please. check then tell me\", and they usually approve small helpful steps.",
+"past": [
+0,
+1
+]
+},
+"187f8de5d3b7de335d25e5b520b3df0c": {
+"chances": [
+{
+"n": 0,
+"p": 0.68
+},
+{
+"n": 1,
+"p": 0.04
+},
+{
+"n": 2,
+"p": 0.2
+},
+{
+"n": 3,
+"p": 0.08
+}
+],
+"reason": "With no history to go on, going with the recommended, urgent admin phone booking is most likely, with some chance they ask for both at once.",
+"past": []
+},
+"19f0d3bdc87a040125b85e52b884e055": {
+"chances": [
+{
+"n": 0,
+"p": 0.01
+},
+{
+"n": 1,
+"p": 0.97
+},
+{
+"n": 2,
+"p": 0.02
+}
+],
+"reason": "They parked gift vouchers until July, confirmed that, and just told the AI to fix only the link and leave everything else alone.",
+"past": [
+2,
+1
+]
+},
+"1b169f20d83739d4896548979348f412": {
+"chances": [
+{
+"n": 0,
+"p": 0.77
+},
+{
+"n": 1,
+"p": 0.06
+},
+{
+"n": 2,
+"p": 0.17
+}
+],
+"reason": "They have readily agreed to look changes when offered a preview (\"yeah show me\", \"preview yes\"), and this one keeps the orange and was offered with a preview.",
+"past": [
+8,
+10,
+0
+]
+},
+"1b250c3ed810368fa9d8c81b845b59ab": {
+"chances": [
+{
+"n": 0,
+"p": 0.73
+},
+{
+"n": 1,
+"p": 0.06
+},
+{
+"n": 2,
+"p": 0.21
+}
+],
+"reason": "The shop passes checks and they usually accept a sensible proposal; the main risk is that they name another day, as when they moved a Friday launch to Monday around market day.",
+"past": [
+3,
+5,
+6
+]
+},
+"1b44da17dad3a4ee542f50b3a47c5d4e": {
+"chances": [
+{
+"n": 0,
+"p": 0.95
+},
+{
+"n": 1,
+"p": 0.01
+},
+{
+"n": 2,
+"p": 0.04
+}
+],
+"reason": "They earlier welcomed exactly this habit (\"yes please. check then tell me\") and have been annoyed by unchecked claims of completion.",
+"past": [
+4,
+5
+]
+},
+"1b6e73eda4548f02c74a9feec29e3ff2": {
+"chances": [
+{
+"n": 0,
+"p": 0.94
+},
+{
+"n": 1,
+"p": 0.02
+},
+{
+"n": 2,
+"p": 0.04
+}
+],
+"reason": "They have consistently asked to see a preview first for any visual change to the site, and this adds a month label that affects how it looks.",
+"past": [
+2,
+1,
+7
+]
+},
+"1c3a7b8382e68d021befad5ffe5e9cfa": {
+"chances": [
+{
+"n": 0,
+"p": 0.56
+},
+{
+"n": 1,
+"p": 0.09
+},
+{
+"n": 2,
+"p": 0.35
+}
+],
+"reason": "With no past answers or notes, going ahead with the simple manual payment link is most likely, though they may ask which provider or how it works, or want it automated.",
+"past": []
+},
+"1cf0bac1772a31a303efa413e1678576": {
+"m": [
+{
+"n": 0,
+"side": "no"
+},
+{
+"n": 1,
+"side": "shows"
+},
+{
+"n": 2,
+"side": "no"
+},
+{
+"n": 3,
+"side": "no"
+},
+{
+"n": 4,
+"side": "no"
+},
+{
+"n": 5,
+"side": "shows"
+},
+{
+"n": 6,
+"side": "shows"
+},
+{
+"n": 7,
+"side": "no"
+},
+{
+"n": 8,
+"side": "shows"
+},
+{
+"n": 9,
+"side": "no"
+},
+{
+"n": 10,
+"side": "shows"
+},
+{
+"n": 11,
+"side": "no"
+},
+{
+"n": 12,
+"side": "shows"
+},
+{
+"n": 13,
+"side": "shows"
+},
+{
+"n": 14,
+"side": "shows"
+},
+{
+"n": 15,
+"side": "shows"
+},
+{
+"n": 16,
+"side": "shows"
+},
+{
+"n": 17,
+"side": "shows"
+},
+{
+"n": 18,
+"side": "shows"
+},
+{
+"n": 19,
+"side": "shows"
+}
+]
+},
+"21d77bc6a8eaae5133738ecea961ce79": {
+"chances": [
+{
+"n": 0,
+"p": 0.91
+},
+{
+"n": 1,
+"p": 0.02
+},
+{
+"n": 2,
+"p": 0.07
+}
+],
+"reason": "Staying free costs nothing and fits their cautious, simple choices (one year to see how it goes, a spreadsheet for orders), so they will most likely agree.",
+"past": [
+0
+]
+},
+"257f7b0b3c2112fab85f0522662807e3": {
+"chances": [
+{
+"n": 0,
+"p": 0.07
+},
+{
+"n": 1,
+"p": 0.8
+},
+{
+"n": 2,
+"p": 0.03
+},
+{
+"n": 3,
+"p": 0.1
+}
+],
+"reason": "On 2026-04-04 they agreed that the first job after launch is fixing what buyers trip on, then booking, which outweighs the recommended option.",
+"past": [
+17,
+0,
+5
+]
+},
+"28a50bb8709d640dec560a6231b165fe": {
+"a": [
+{
+"n": 0,
+"is": "different",
+"choice": ""
+}
+]
+},
+"2a7fbc717652a5edeb5b96561743f31d": {
+"chances": [
+{
+"n": 0,
+"p": 0.67
+},
+{
+"n": 1,
+"p": 0.04
+},
+{
+"n": 2,
+"p": 0.29
+}
+],
+"reason": "A short, sensible three-field form with no history of objections most likely gets a simple yes, though some may tweak a field or label.",
+"past": []
+},
+"30bf24f2b9aba0936dc1f60afb6d2188": {
+"chances": [
+{
+"n": 0,
+"p": 0.68
+},
+{
+"n": 1,
+"p": 0.05
+},
+{
+"n": 2,
+"p": 0.03
+},
+{
+"n": 3,
+"p": 0.24
+}
+],
+"reason": "They usually accept simple suggestions and a flat rate is the simplest, though they may name their own figure since this is about money and their own parcels.",
+"past": [
+1,
+0,
+6
+]
+},
+"3189f4c115290c5cc91b894d9eb472ce": {
+"chances": [
+{
+"n": 0,
+"p": 0.82
+},
+{
+"n": 1,
+"p": 0.03
+},
+{
+"n": 2,
+"p": 0.15
+}
+],
+"reason": "It is a low-stakes sequencing check with a sensible default (order form before about page), and nothing suggests they would object.",
+"past": []
+},
+"3252edb477c01369eebd6139e3573923": {
+"chances": [
+{
+"n": 0,
+"p": 0.66
+},
+{
+"n": 1,
+"p": 0.12
+},
+{
+"n": 2,
+"p": 0.22
+}
+],
+"reason": "They twice said vouchers wait until after June or July, so a simple July 1 pickup matches their own timing, though they may prefer to decide then or name another day.",
+"past": [
+1,
+0,
+6
+]
+},
+"33e0fa0943687b0060c1ec18bd6bbe55": {
+"chances": [
+{
+"n": 0,
+"p": 0.55
+},
+{
+"n": 1,
+"p": 0.23
+},
+{
+"n": 2,
+"p": 0.22
+}
+],
+"reason": "With no past answers or notes, the default of going ahead as proposed is most likely, though an optional extra task is often deferred or adjusted.",
+"past": []
+},
+"344259e6ba7985457e93fa7b5edeaf31": {
+"chances": [
+{
+"n": 0,
+"p": 0.89
+},
+{
+"n": 1,
+"p": 0.01
+},
+{
+"n": 2,
+"p": 0.1
+}
+],
+"reason": "\"Later dates\" is short, plain wording of the kind they usually accept in a few words.",
+"past": [
+4,
+0,
+16
+]
+},
+"34785e2aadb62b05b2dd3ed606b1e54d": {
+"notes": [
+{
+"part": "decides",
+"text": "They answer in a few words and usually take a clear, simple suggestion right away, including the option marked Recommended.",
+"shows": [
+1,
+5,
+10,
+13,
+16,
+20,
+23,
+29,
+35,
+37,
+44
+],
+"against": []
+},
+{
+"part": "decides",
+"text": "When a suggestion does not fit, they say no and give their own choice instead, such as their own button words, a kite photo or writing to buyers themselves.",
+"shows": [
+22,
+32,
+55
+],
+"against": []
+},
+{
+"part": "decides",
+"text": "For changes to how a page looks, they like to see a preview first and then judge it by how easy it is to read.",
+"shows": [
+5,
+6,
+21,
+48
+],
+"against": []
+},
+{
+"part": "decides",
+"text": "They take work one piece at a time and push later jobs back when they are busy or tired, naming what to do now and when the rest can wait.",
+"shows": [
+0,
+12,
+15,
+25,
+30,
+38,
+41,
+49
+],
+"against": []
+},
+{
+"part": "approves",
+"text": "They say yes to keeping things small and simple, like one reminder, four dates, no accounts, no extra header bar and reusing the sheet they have.",
+"shows": [
+9,
+16,
+17,
+20,
+25,
+42,
+47
+],
+"against": []
+},
+{
+"part": "approves",
+"text": "They like a light, easy-to-read look, so they chose pale sky blue, navy text and darker seat text, and had the dark styles deleted.",
+"shows": [
+5,
+6,
+7,
+8,
+13,
+48
+],
+"against": []
+},
+{
+"part": "rejects",
+"text": "They turn down anything that pushes or nags visitors, such as exclamation marks, the word \"now\", countdowns and popups.",
+"shows": [
+22,
+33,
+54
+],
+"against": []
+},
+{
+"part": "rejects",
+"text": "They want to contact people themselves, so the assistant may draft a reply or send a test to them only, but should not message customers for them.",
+"shows": [
+2,
+3,
+28,
+45,
+55
+],
+"against": []
+},
+{
+"part": "approves",
+"text": "They want private details kept from public view, so the workshop address is shown only after someone books.",
+"shows": [
+40
+],
+"against": []
+},
+{
+"part": "repeats",
+"text": "After saying there should be no dark mode toggle, they had to add that the assistant should not ask about the toggle again.",
+"shows": [
+7,
+11
+],
+"against": []
+},
+{
+"part": "frustrates",
+"text": "Popups annoy them, and they answered an offer to add one with \"no popups!!\".",
+"shows": [
+54
+],
+"against": []
+},
+{
+"part": "ai_fails",
+"text": "When the assistant offered to test a booking from start to end before saying it works, they replied \"yes finally lol\", so they expect this testing before being told something works.",
+"shows": [
+34
+],
+"against": []
+},
+{
+"part": "contradicts",
+"text": "They said they never work weekends and wanted no weekend launches or fixes, but later chose to release booking on a Saturday at 9am because people are off and will see it.",
+"shows": [
+14
+],
+"against": [
+50,
+51,
+52
+]
+}
+]
+},
+"34c433ab96b9be5035d50d80f1e6d79c": {
+"t": [
+{
+"n": 0,
+"type": "plan"
+},
+{
+"n": 1,
+"type": "build"
+},
+{
+"n": 2,
+"type": "delete"
+},
+{
+"n": 3,
+"type": "build"
+},
+{
+"n": 4,
+"type": "plan"
+},
+{
+"n": 5,
+"type": "plan"
+}
+]
+},
+"34d0ecbdeec324cb21c98e0995a806ad": {
+"chances": [
+{
+"n": 0,
+"p": 0.04
+},
+{
+"n": 1,
+"p": 0.88
+},
+{
+"n": 2,
+"p": 0.08
+}
+],
+"reason": "They keep to one job at a time, put fixing buyers' problems first after launch, and have been cutting extras to keep the page simple.",
+"past": [
+5,
+4,
+3
+]
+},
+"3586f19348adfce13e99772fafadcca5": {
+"chances": [
+{
+"n": 0,
+"p": 0.39
+},
+{
+"n": 1,
+"p": 0.02
+},
+{
+"n": 2,
+"p": 0.59
+}
+],
+"reason": "The fix is for a broken dates link that visitors would see over the weekend, and they have overridden suggested release days before (Saturday because people are off, Sunday because it's quiet), so they will likely name an earlier time, though the recommended Monday remains quite possible.",
+"past": [
+0,
+5,
+27
+]
+},
+"3720ad03be71631ab4984027587b7ff0": {
+"chances": [
+{
+"n": 0,
+"p": 0.76
+},
+{
+"n": 1,
+"p": 0.04
+},
+{
+"n": 2,
+"p": 0.2
+}
+],
+"reason": "The proposal is a small, clear, minimal scope with no history suggesting objection, so approval is likeliest, though they may add a detail such as tracking numbers or order information.",
+"past": []
+},
+"3ac9dcd81093ffd96c5814ac75ad8440": {
+"chances": [
+{
+"n": 0,
+"p": 0.76
+},
+{
+"n": 1,
+"p": 0.04
+},
+{
+"n": 2,
+"p": 0.2
+}
+],
+"reason": "The plan does one job at a time in order, which they usually approve briefly, though they might want the shop photo fixes done first.",
+"past": [
+5,
+0,
+11
+]
+},
+"3b32d42fd518fcdccececfc937dbfc24": {
+"chances": [
+{
+"n": 0,
+"p": 0.63
+},
+{
+"n": 1,
+"p": 0.25
+},
+{
+"n": 2,
+"p": 0.12
+}
+],
+"reason": "It is a small, simple part of the same fix that saves them work, though their sharp \"one thing at a time\" the same day leaves a real chance they hold it back.",
+"past": [
+3,
+9
+]
+},
+"3cc720527825bf0eac94cba417dc0b10": {
+"chances": [
+{
+"n": 0,
+"p": 0.86
+},
+{
+"n": 1,
+"p": 0.03
+},
+{
+"n": 2,
+"p": 0.11
+}
+],
+"reason": "This is a simple, smallest-version choice that avoids extra pages and accounts, which they usually accept in a few words.",
+"past": [
+8,
+16,
+20
+]
+},
+"3e1b9bb43a0a9940d615100d197009d1": {
+"chances": [
+{
+"n": 0,
+"p": 0.27
+},
+{
+"n": 1,
+"p": 0.54
+},
+{
+"n": 2,
+"p": 0.02
+},
+{
+"n": 3,
+"p": 0.17
+}
+],
+"reason": "They repeatedly pick the simplest, smallest option and scale back bigger proposals, which favours an emailed order form over card checkout.",
+"past": [
+2,
+1,
+0
+]
+},
+"3e1ddde393a0a59a0951b28774e713a3": {
+"chances": [
+{
+"n": 0,
+"p": 0.77
+},
+{
+"n": 1,
+"p": 0.02
+},
+{
+"n": 2,
+"p": 0.21
+}
+],
+"reason": "They usually accept simple proposals, though they did shorten the headline copy, so a wording tweak is the main alternative.",
+"past": [
+5,
+6,
+3
+]
+},
+"3faef38a740dc2a591c391782611e4a6": {
+"a": [
+{
+"n": 0,
+"is": "different",
+"choice": "Sold out"
+},
+{
+"n": 1,
+"is": "no",
+"choice": ""
+},
+{
+"n": 2,
+"is": "same",
+"choice": ""
+},
+{
+"n": 3,
+"is": "different",
+"choice": ""
+},
+{
+"n": 4,
+"is": "same",
+"choice": ""
+},
+{
+"n": 5,
+"is": "different",
+"choice": ""
+},
+{
+"n": 6,
+"is": "no",
+"choice": ""
+},
+{
+"n": 7,
+"is": "same",
+"choice": ""
+},
+{
+"n": 8,
+"is": "same",
+"choice": "Age 10 and up with an adult (Recommended)"
+},
+{
+"n": 9,
+"is": "same",
+"choice": ""
+},
+{
+"n": 10,
+"is": "same",
+"choice": "Admin phone booking (Recommended)"
+},
+{
+"n": 11,
+"is": "same",
+"choice": ""
+},
+{
+"n": 12,
+"is": "same",
+"choice": ""
+},
+{
+"n": 13,
+"is": "different",
+"choice": ""
+},
+{
+"n": 14,
+"is": "same",
+"choice": ""
+},
+{
+"n": 15,
+"is": "same",
+"choice": "A free scheduled job on your host (Recommended)"
+},
+{
+"n": 16,
+"is": "same",
+"choice": ""
+},
+{
+"n": 17,
+"is": "different",
+"choice": "Happy flying, Mara"
+},
+{
+"n": 18,
+"is": "same",
+"choice": ""
+},
+{
+"n": 19,
+"is": "same",
+"choice": ""
+},
+{
+"n": 20,
+"is": "no",
+"choice": ""
+},
+{
+"n": 21,
+"is": "different",
+"choice": ""
+},
+{
+"n": 22,
+"is": "same",
+"choice": ""
+},
+{
+"n": 23,
+"is": "same",
+"choice": ""
+},
+{
+"n": 24,
+"is": "no",
+"choice": ""
+}
+]
+},
+"406587961fca2e2fcdbd171cfc7dc574": {
+"chances": [
+{
+"n": 0,
+"p": 0.72
+},
+{
+"n": 1,
+"p": 0.07
+},
+{
+"n": 2,
+"p": 0.21
+}
+],
+"reason": "It is a small, low-risk UI improvement offered as a preview, so going ahead is most likely, with some chance of a tweak such as a different number of dates.",
+"past": []
+},
+"42b4bcdf2cca27bf8af11adbf86f79b6": {
+"chances": [
+{
+"n": 0,
+"p": 0.82
+},
+{
+"n": 1,
+"p": 0.05
+},
+{
+"n": 2,
+"p": 0.13
+}
+],
+"reason": "Monday morning already fits their week (they earlier chose Monday to avoid Friday market day), and the option says a weekday is what they asked for.",
+"past": [
+24,
+4,
+10
+]
+},
+"430a6f82fccb5507f88dc322b4473e19": {
+"chances": [
+{
+"n": 0,
+"p": 0.62
+},
+{
+"n": 1,
+"p": 0.04
+},
+{
+"n": 2,
+"p": 0.34
+}
+],
+"reason": "With no past answers or notes, going ahead with a simple, conventional layout is most likely, though design previews often draw tweaks.",
+"past": []
+},
+"444cc01bf444a0087e68644bfa1aba84": {
+"chances": [
+{
+"n": 0,
+"p": 0.04
+},
+{
+"n": 1,
+"p": 0.88
+},
+{
+"n": 2,
+"p": 0.08
+}
+],
+"reason": "They reject anything that pushes at buyers (no pop-ups, no \"!\" or \"now\" on the button, only four dates because they get tired), so an urgency countdown is very likely to be refused.",
+"past": [
+1,
+18
+]
+},
+"45dfbce04946baa1926ef5753e61d56d": {
+"chances": [
+{
+"n": 0,
+"p": 0.08
+},
+{
+"n": 1,
+"p": 0.67
+},
+{
+"n": 2,
+"p": 0.05
+},
+{
+"n": 3,
+"p": 0.2
+}
+],
+"reason": "They repeatedly cut things down to the short, simple version, so five short tips on one screen fits far better than a full guide.",
+"past": [
+0,
+5,
+24
+]
+},
+"4616b1fc43d35cc4e3cf855e54319e3e": {
+"m": [
+{
+"n": 0,
+"side": "shows"
+},
+{
+"n": 1,
+"side": "shows"
+},
+{
+"n": 2,
+"side": "shows"
+},
+{
+"n": 3,
+"side": "shows"
+}
+]
+},
+"46d2fa9575620ea6e410998b794e53e2": {
+"chances": [
+{
+"n": 0,
+"p": 0.8
+},
+{
+"n": 1,
+"p": 0.07
+},
+{
+"n": 2,
+"p": 0.04
+},
+{
+"n": 3,
+"p": 0.09
+}
+],
+"reason": "They took the recommended option last time, and the four-page set fits a shop-first first version.",
+"past": [
+0
+]
+},
+"48244481a4e000a44ce5ca29b1af7703": {
+"m": [
+{
+"n": 0,
+"side": "shows"
+},
+{
+"n": 1,
+"side": "shows"
+},
+{
+"n": 2,
+"side": "shows"
+},
+{
+"n": 3,
+"side": "shows"
+},
+{
+"n": 4,
+"side": "shows"
+},
+{
+"n": 5,
+"side": "shows"
+},
+{
+"n": 6,
+"side": "shows"
+},
+{
+"n": 7,
+"side": "shows"
+}
+]
+},
+"4891dda1dd7dc1cb05346dcbc2b9fa93": {
+"chances": [
+{
+"n": 0,
+"p": 0.56
+},
+{
+"n": 1,
+"p": 0.07
+},
+{
+"n": 2,
+"p": 0.19
+},
+{
+"n": 3,
+"p": 0.18
+}
+],
+"reason": "With no past answers or notes, the recommended full online payment is the likeliest pick, with a deposit or a custom answer as the main alternatives.",
+"past": []
+},
+"49a8eec92536007205fda4276104b156": {
+"chances": [
+{
+"n": 0,
+"p": 0.08
+},
+{
+"n": 1,
+"p": 0.45
+},
+{
+"n": 2,
+"p": 0.47
+}
+],
+"reason": "They avoid filling inboxes and don't let the assistant send things to people, so they will likely skip it or give their own version, such as sending it themselves or after booking opens on Saturday.",
+"past": [
+18,
+0,
+17
+]
+},
+"4a91bd3ec5d51909f937eabdd823c328": {
+"chances": [
+{
+"n": 0,
+"p": 0.28
+},
+{
+"n": 1,
+"p": 0.55
+},
+{
+"n": 2,
+"p": 0.01
+},
+{
+"n": 3,
+"p": 0.16
+}
+],
+"reason": "They prefer short, plain, first-person wording, and \"Write to me\" matches the \"I will write to you soon\" line they said sounded like them.",
+"past": [
+3,
+1,
+8
+]
+},
+"4d7876a92cd30801af6a08249a3da44e": {
+"chances": [
+{
+"n": 0,
+"p": 0.64
+},
+{
+"n": 1,
+"p": 0.14
+},
+{
+"n": 2,
+"p": 0.22
+}
+],
+"reason": "A three line size guide is small, simple and useful, which fits their taste for plain additions, though they may ask to see it first or give their own wording.",
+"past": [
+3,
+0,
+1
+]
+},
+"50b3111b5dbe2ca8b914ecf8a0150a16": {
+"a": [
+{
+"n": 0,
+"is": "different",
+"choice": ""
+},
+{
+"n": 1,
+"is": "same",
+"choice": "Write to me"
+},
+{
+"n": 2,
+"is": "same",
+"choice": ""
+},
+{
+"n": 3,
+"is": "different",
+"choice": ""
+},
+{
+"n": 4,
+"is": "same",
+"choice": ""
+},
+{
+"n": 5,
+"is": "same",
+"choice": ""
+},
+{
+"n": 6,
+"is": "same",
+"choice": "A spreadsheet"
+},
+{
+"n": 7,
+"is": "different",
+"choice": ""
+},
+{
+"n": 8,
+"is": "same",
+"choice": ""
+},
+{
+"n": 9,
+"is": "no",
+"choice": ""
+},
+{
+"n": 10,
+"is": "same",
+"choice": ""
+},
+{
+"n": 11,
+"is": "different",
+"choice": ""
+},
+{
+"n": 12,
+"is": "same",
+"choice": "The one you typed (Recommended)"
+},
+{
+"n": 13,
+"is": "different",
+"choice": ""
+},
+{
+"n": 14,
+"is": "same",
+"choice": ""
+},
+{
+"n": 15,
+"is": "same",
+"choice": "Your kite is on the workbench"
+},
+{
+"n": 16,
+"is": "same",
+"choice": ""
+},
+{
+"n": 17,
+"is": "different",
+"choice": ""
+},
+{
+"n": 18,
+"is": "same",
+"choice": ""
+},
+{
+"n": 19,
+"is": "same",
+"choice": "Fix small shop problems"
+},
+{
+"n": 20,
+"is": "same",
+"choice": ""
+},
+{
+"n": 21,
+"is": "same",
+"choice": ""
+},
+{
+"n": 22,
+"is": "same",
+"choice": "Five short tips"
+},
+{
+"n": 23,
+"is": "different",
+"choice": ""
+},
+{
+"n": 24,
+"is": "no",
+"choice": ""
+}
+]
+},
+"50d6a9f31c7d6f0e1ada4cc4f68eff10": {
+"chances": [
+{
+"n": 0,
+"p": 0.91
+},
+{
+"n": 1,
+"p": 0.01
+},
+{
+"n": 2,
+"p": 0.08
+}
+],
+"reason": "They have welcomed every offer to check or test before reporting (\"check then tell me\", \"yes finally lol\"), and this one costs them nothing.",
+"past": [
+0,
+12
+]
+},
+"510f1552f316bf594a09f37e3397378f": {
+"a": [
+{
+"n": 0,
+"is": "different",
+"choice": ""
+},
+{
+"n": 1,
+"is": "same",
+"choice": ""
+},
+{
+"n": 2,
+"is": "different",
+"choice": ""
+},
+{
+"n": 3,
+"is": "same",
+"choice": "Book"
+},
+{
+"n": 4,
+"is": "different",
+"choice": ""
+},
+{
+"n": 5,
+"is": "same",
+"choice": ""
+},
+{
+"n": 6,
+"is": "same",
+"choice": "6"
+},
+{
+"n": 7,
+"is": "same",
+"choice": "More dates"
+},
+{
+"n": 8,
+"is": "same",
+"choice": ""
+},
+{
+"n": 9,
+"is": "question",
+"choice": ""
+},
+{
+"n": 10,
+"is": "same",
+"choice": ""
+},
+{
+"n": 11,
+"is": "same",
+"choice": "Leave two copies"
+},
+{
+"n": 12,
+"is": "same",
+"choice": "No photo"
+},
+{
+"n": 13,
+"is": "same",
+"choice": ""
+},
+{
+"n": 14,
+"is": "same",
+"choice": ""
+},
+{
+"n": 15,
+"is": "same",
+"choice": ""
+},
+{
+"n": 16,
+"is": "same",
+"choice": "Just show all dates (Recommended)"
+},
+{
+"n": 17,
+"is": "same",
+"choice": ""
+},
+{
+"n": 18,
+"is": "same",
+"choice": ""
+},
+{
+"n": 19,
+"is": "different",
+"choice": ""
+},
+{
+"n": 20,
+"is": "same",
+"choice": ""
+},
+{
+"n": 21,
+"is": "no",
+"choice": ""
+},
+{
+"n": 22,
+"is": "same",
+"choice": ""
+},
+{
+"n": 23,
+"is": "different",
+"choice": ""
+},
+{
+"n": 24,
+"is": "same",
+"choice": ""
+}
+]
+},
+"520c531f8f07f7f0d8404b85c6643e40": {
+"chances": [
+{
+"n": 0,
+"p": 0.8
+},
+{
+"n": 1,
+"p": 0.07
+},
+{
+"n": 2,
+"p": 0.13
+}
+],
+"reason": "With no history pointing elsewhere, a simple prompt to start the next planned step is most often approved.",
+"past": []
+},
+"5567e9c11711fe10867da64d47f78f5b": {
+"chances": [
+{
+"n": 0,
+"p": 0.74
+},
+{
+"n": 1,
+"p": 0.05
+},
+{
+"n": 2,
+"p": 0.21
+}
+],
+"reason": "With no past answers or contrary signals, confirming the narrow scope as proposed is most likely, though they may add a small item or clarify.",
+"past": []
+},
+"55746f6f33df68cba78d4fe5a4f64eec": {
+"chances": [
+{
+"n": 0,
+"p": 0.87
+},
+{
+"n": 1,
+"p": 0.04
+},
+{
+"n": 2,
+"p": 0.09
+}
+],
+"reason": "Removing test orders before launch is routine cleanup with no apparent cost, and there are no notes or past answers pointing elsewhere.",
+"past": []
+},
+"59d01bae69042f4b9b2fdcfe8e0ed794": {
+"chances": [
+{
+"n": 0,
+"p": 0.82
+},
+{
+"n": 1,
+"p": 0.02
+},
+{
+"n": 2,
+"p": 0.16
+}
+],
+"reason": "They prefer small, simple builds (one page, no extras) and usually agree to plain proposals, though they might add a small item to the list or ask for a preview.",
+"past": [
+5
+]
+},
+"5a164240ef2266e7a817cdbd9b0322d2": {
+"chances": [
+{
+"n": 0,
+"p": 0.88
+},
+{
+"n": 1,
+"p": 0.02
+},
+{
+"n": 2,
+"p": 0.1
+}
+],
+"reason": "They have agreed before to this same order (shop first, then booking), and fixing buyer problems first is simple and one thing at a time.",
+"past": [
+8,
+9,
+0
+]
+},
+"5b34feb39fcc13578587f8d9b460b9ce": {
+"m": [
+{
+"n": 0,
+"side": "shows"
+},
+{
+"n": 1,
+"side": "shows"
+},
+{
+"n": 2,
+"side": "shows"
+},
+{
+"n": 3,
+"side": "shows"
+},
+{
+"n": 4,
+"side": "shows"
+},
+{
+"n": 5,
+"side": "shows"
+},
+{
+"n": 6,
+"side": "shows"
+},
+{
+"n": 7,
+"side": "shows"
+},
+{
+"n": 8,
+"side": "shows"
+},
+{
+"n": 9,
+"side": "shows"
+},
+{
+"n": 10,
+"side": "shows"
+},
+{
+"n": 11,
+"side": "shows"
+},
+{
+"n": 12,
+"side": "shows"
+},
+{
+"n": 13,
+"side": "shows"
+},
+{
+"n": 14,
+"side": "shows"
+},
+{
+"n": 15,
+"side": "shows"
+},
+{
+"n": 16,
+"side": "shows"
+},
+{
+"n": 17,
+"side": "shows"
+},
+{
+"n": 18,
+"side": "shows"
+},
+{
+"n": 19,
+"side": "shows"
+},
+{
+"n": 20,
+"side": "shows"
+},
+{
+"n": 21,
+"side": "shows"
+},
+{
+"n": 22,
+"side": "shows"
+}
+]
+},
+"5cbbce0588875617771070551bb2280d": {
+"chances": [
+{
+"n": 0,
+"p": 0.7
+},
+{
+"n": 1,
+"p": 0.04
+},
+{
+"n": 2,
+"p": 0.26
+}
+],
+"reason": "No past answers are given, and the proposed order of fixing buyer friction first and booking second is sensible and low-cost, so going ahead is most likely, with some chance they reorder or add something.",
+"past": []
+},
+"5d7241c0b9a48b4e8be22cd4ee6e40a4": {
+"replies": [
+{
+"n": 0,
+"who": "person",
+"items": [
+{
+"q": "Shall we pick up vouchers on July 1?",
+"options": [],
+"rec": "",
+"answer": "mid july. ask me once then",
+"choice": ""
+}
+]
+},
+{
+"n": 1,
+"who": "person",
+"items": []
+}
+]
+},
+"5e01a7428c149c3a24f866b52770d114": {
+"chances": [
+{
+"n": 0,
+"p": 0.53
+},
+{
+"n": 1,
+"p": 0.08
+},
+{
+"n": 2,
+"p": 0.25
+},
+{
+"n": 3,
+"p": 0.14
+}
+],
+"reason": "They usually accept a simple suggestion, though their preference for the smallest version makes $10 a real alternative.",
+"past": [
+0,
+3,
+5
+]
+},
+"5e27ed5302b3855d39fd45dc0c8c2b40": {
+"chances": [
+{
+"n": 0,
+"p": 0.05
+},
+{
+"n": 1,
+"p": 0.64
+},
+{
+"n": 2,
+"p": 0.31
+}
+],
+"reason": "The line is stiff corporate wording, and they repeatedly reject that in favour of short, plain talk or nothing extra, so they will likely say no or offer their own words.",
+"past": [
+29,
+17,
+9
+]
+},
+"5f4ebbf10056850ca03eeb01cbf8c799": {
+"chances": [
+{
+"n": 0,
+"p": 0.83
+},
+{
+"n": 1,
+"p": 0.05
+},
+{
+"n": 2,
+"p": 0.12
+}
+],
+"reason": "A single test reminder sent only to their own address is low-risk and easily approved, with no sign pointing to refusal.",
+"past": []
+},
+"602d1e99495a9c1073bf3f1415b6c9e5": {
+"chances": [
+{
+"n": 0,
+"p": 0.52
+},
+{
+"n": 1,
+"p": 0.36
+},
+{
+"n": 2,
+"p": 0.06
+},
+{
+"n": 3,
+"p": 0.06
+}
+],
+"reason": "They tend to accept the recommended, simple option (\"simple is good\"), though a handmade kite shop makes a soft serif somewhat tempting.",
+"past": [
+1,
+3,
+2
+]
+},
+"6093df0ac323b0d5a3caf7cd9178aa19": {
+"chances": [
+{
+"n": 0,
+"p": 0.83
+},
+{
+"n": 1,
+"p": 0.02
+},
+{
+"n": 2,
+"p": 0.15
+}
+],
+"reason": "They like small, one-thing-at-a-time steps (\"just the kite pages today. one thing at a time\") and usually accept such proposals.",
+"past": [
+9,
+0,
+2
+]
+},
+"6137de498a86befb29c29ffa3f17480e": {
+"chances": [
+{
+"n": 0,
+"p": 0.01
+},
+{
+"n": 1,
+"p": 0.98
+},
+{
+"n": 2,
+"p": 0.01
+}
+],
+"reason": "They have firmly refused pushy things before (\"no popups ever\", countdown \"no. pushy\"), and an \"Are you sure?\" on leaving is exactly that.",
+"past": [
+3,
+2
+]
+},
+"62bb50f21d18105ec84005ad0dff6e5f": {
+"chances": [
+{
+"n": 0,
+"p": 0.72
+},
+{
+"n": 1,
+"p": 0.12
+},
+{
+"n": 2,
+"p": 0.05
+},
+{
+"n": 3,
+"p": 0.11
+}
+],
+"reason": "With no past answers or notes, going ahead with the recommended shop-first plan is the most likely choice.",
+"past": []
+},
+"64a87ea58054376dcd3c0ffa9363ad1f": {
+"chances": [
+{
+"n": 0,
+"p": 0.72
+},
+{
+"n": 1,
+"p": 0.07
+},
+{
+"n": 2,
+"p": 0.21
+}
+],
+"reason": "With no history or stated preference, going ahead with navy text is the most likely answer, though design colour questions often draw a tweak such as black or another shade.",
+"past": []
+},
+"6557db44461b6d1ad675cd8e41289411": {
+"replies": [
+{
+"n": 0,
+"who": "person",
+"items": []
+},
+{
+"n": 1,
+"who": "person",
+"items": [
+{
+"q": "Send it?",
+"options": [],
+"rec": "I can send a test order confirmation to that address now to check delivery.",
+"answer": "no dont send anything to ppl. send the test to me",
+"choice": ""
+}
+]
+},
+{
+"n": 2,
+"who": "person",
+"items": [
+{
+"q": "I suggest making them taller, with a preview first.",
+"options": [],
+"rec": "I suggest making them taller, with a preview first.",
+"answer": "preview yes",
+"choice": ""
+}
+]
+},
+{
+"n": 3,
+"who": "person",
+"items": [
+{
+"q": "Delete them?",
+"options": [],
+"rec": "",
+"answer": "dont delete, move them to a folder called old",
+"choice": ""
+}
+]
+},
+{
+"n": 4,
+"who": "person",
+"items": [
+{
+"q": "Before the booking app, I would finish the shop and put it online.",
+"options": [],
+"rec": "Before the booking app, I would finish the shop and put it online.",
+"answer": "agree",
+"choice": ""
+}
+]
+},
+{
+"n": 5,
+"who": "person",
+"items": [
+{
+"q": "Keep that?",
+"options": [],
+"rec": "",
+"answer": "say 1 to 2 weeks, i build them after the order",
+"choice": ""
+}
+]
+},
+{
+"n": 6,
+"who": "person",
+"items": [
+{
+"q": "Build just that?",
+"options": [],
+"rec": "The admin page only needs a list of orders with a \"shipped\" tick box.",
+"answer": "yes just that",
+"choice": ""
+}
+]
+},
+{
+"n": 7,
+"who": "person",
+"items": [
+{
+"q": "For the admin list I would use a plain table, newest order first.",
+"options": [],
+"rec": "For the admin list I would use a plain table, newest order first.",
+"answer": "fine by me",
+"choice": ""
+}
+]
+}
+]
+},
+"686c1327d0ead90118eac3df9c748532": {
+"chances": [
+{
+"n": 0,
+"p": 0.87
+},
+{
+"n": 1,
+"p": 0.04
+},
+{
+"n": 2,
+"p": 0.09
+}
+],
+"reason": "It's a free, helpful chore-saver, and they usually accept small practical suggestions with a short yes, pushing back mainly on cost or fancy wording.",
+"past": [
+1,
+3
+]
+},
+"68b2bcc7d5361e0b2507489e7d99cddd": {
+"chances": [
+{
+"n": 0,
+"p": 0.86
+},
+{
+"n": 1,
+"p": 0.06
+},
+{
+"n": 2,
+"p": 0.08
+}
+],
+"reason": "It is a small, clear addition to an email that already exists, adds no extra emails, and they usually approve simple one-line additions in a few words.",
+"past": [
+0,
+3,
+7
+]
+},
+"6a7f457ee36c7d85906a8df6612ebd85": {
+"chances": [
+{
+"n": 0,
+"p": 0.96
+},
+{
+"n": 1,
+"p": 0.01
+},
+{
+"n": 2,
+"p": 0.03
+}
+],
+"reason": "They consistently say yes to previews of visual changes, and fixing hard-to-read text is a small change they would welcome.",
+"past": [
+2,
+3,
+9
+]
+},
+"6ad7288a7b4e7bd4490f1a71424f0a53": {
+"chances": [
+{
+"n": 0,
+"p": 0.67
+},
+{
+"n": 1,
+"p": 0.07
+},
+{
+"n": 2,
+"p": 0.07
+},
+{
+"n": 3,
+"p": 0.19
+}
+],
+"reason": "With no past answers or stated preference, going with the recommended clear rule is most likely, though they might set a different age or condition of their own.",
+"past": []
+},
+"6b18d90f93f5bf5876c79cd00493519b": {
+"chances": [
+{
+"n": 0,
+"p": 0.76
+},
+{
+"n": 1,
+"p": 0.04
+},
+{
+"n": 2,
+"p": 0.2
+}
+],
+"reason": "Staying free costs nothing and matches the recommendation, with no past answers or notes pointing elsewhere.",
+"past": []
+},
+"6d1a7ab2e23db7dd33d6609ea83251a1": {
+"chances": [
+{
+"n": 0,
+"p": 0.57
+},
+{
+"n": 1,
+"p": 0.11
+},
+{
+"n": 2,
+"p": 0.32
+}
+],
+"reason": "They usually accept sensible suggestions and the three-year price saves a little, though they may prefer to start with one year since it commits more money.",
+"past": [
+1,
+10
+]
+},
+"6ee59abc4f3bce842757b5cdf67584d9": {
+"chances": [
+{
+"n": 0,
+"p": 0.83
+},
+{
+"n": 1,
+"p": 0.03
+},
+{
+"n": 2,
+"p": 0.14
+}
+],
+"reason": "It is a small, low-risk layout fix with a preview before anything is final, so they will most likely accept it; no past answers suggest otherwise.",
+"past": []
+},
+"6fd382d5799343f7d67b2354ad7789c5": {
+"observations": [
+{
+"was": "",
+"part": "decides",
+"text": "When a change affects how the site looks, they ask to see a preview before they say yes.",
+"from": [
+"n0.0"
+],
+"against": []
+},
+{
+"was": "",
+"part": "decides",
+"text": "When the suggestion is simple, like a plain layout, a plain table or sending payment links by hand, they say yes right away in a few words.",
+"from": [
+"n0.1"
+],
+"against": []
+},
+{
+"was": "",
+"part": "decides",
+"text": "When asked about timing or shipping, they swap the suggestion for what fits their real work week, like market day, a quiet time or making kites after the order.",
+"from": [
+"n0.2"
+],
+"against": []
+},
+{
+"was": "",
+"part": "approves",
+"text": "When offered a choice of sizes, they say yes to the smallest, simplest version that does just what is needed.",
+"from": [
+"n0.3"
+],
+"against": []
+},
+{
+"was": "",
+"part": "approves",
+"text": "They say yes to doing one job at a time and finishing it before the next, such as the shop before booking.",
+"from": [
+"n0.4"
+],
+"against": []
+},
+{
+"was": "",
+"part": "rejects",
+"text": "They turn down extra costs and longer payments, and pick one year of the web address, free hosting, no paid photo editor and no automatic renewal.",
+"from": [
+"n0.5"
+],
+"against": []
+},
+{
+"was": "",
+"part": "rejects",
+"text": "They say no to things that push at buyers or fill inboxes, so they want no pop-ups ever and only one email, sent when the kite ships.",
+"from": [
+"n0.6"
+],
+"against": []
+},
+{
+"was": "",
+"part": "rejects",
+"text": "They say no to sending things to other people or deleting files during work, and want tests sent to them and unused files moved to a folder, though they did agree to clear test orders.",
+"from": [
+"n0.8"
+],
+"against": []
+},
+{
+"was": "",
+"part": "repeats",
+"text": "They have had to ask again and again for short, plain words that sound like a person talking, and they often give their own line instead.",
+"from": [
+"n0.9"
+],
+"against": []
+},
+{
+"was": "",
+"part": "frustrates",
+"text": "Being told a job was done when it was not annoys them (\"did you even check??\"), and they want it checked first and then reported.",
+"from": [
+"n0.10"
+],
+"against": []
+},
+{
+"was": "",
+"part": "ai_fails",
+"text": "The AI keeps writing words for them that are too long or fancy (\"too fancy\", \"talk like a person\").",
+"from": [
+"n0.11"
+],
+"against": []
+},
+{
+"was": "",
+"part": "contradicts",
+"text": "They first chose a site of just one page, but later went along with work on separate kite, about, contact and care pages.",
+"from": [
+"n0.12"
+],
+"against": []
+},
+{
+"was": "",
+"part": "contradicts",
+"text": "They first said to put the shop online on a Monday, but nine days later said to go live on Sunday morning.",
+"from": [
+"n0.13"
+],
+"against": []
+}
+],
+"change": [
+{
+"text": "AI: check that the job really works before you say it is done, and say what you checked.",
+"because": [
+"n0.10"
+]
+},
+{
+"text": "AI: write site and email words in short, plain lines that sound like a person talking, and use their own line when they give one.",
+"because": [
+"n0.9",
+"n0.11"
+]
+},
+{
+"text": "AI: show a preview of any change to how the site looks, and wait for a yes before putting it live.",
+"because": [
+"n0.0"
+]
+},
+{
+"text": "AI: offer the smallest, free or cheapest version first, and finish that one job before bringing up the next.",
+"because": [
+"n0.3",
+"n0.4",
+"n0.5"
+]
+},
+{
+"text": "AI: ask for the real number or real shipping time before writing any claim on the site, because they refuse claims that are not true.",
+"because": [
+"n0.7",
+"n0.2"
+]
+}
+]
+},
+"7085cbde7226a2eb9691ddb2e4c2c6f0": {
+"chances": [
+{
+"n": 0,
+"p": 0.77
+},
+{
+"n": 1,
+"p": 0.08
+},
+{
+"n": 2,
+"p": 0.15
+}
+],
+"reason": "Deleting dead styles after the light theme has shipped is routine cleanup, and with no notes or past answers pointing elsewhere, going ahead is most likely.",
+"past": []
+},
+"708d5957180f1a0d6a3478aeaf496826": {
+"chances": [
+{
+"n": 0,
+"p": 0.77
+},
+{
+"n": 1,
+"p": 0.05
+},
+{
+"n": 2,
+"p": 0.18
+}
+],
+"reason": "The proposal is a narrow, low-risk fix with no sign of objection, so going ahead as proposed is most likely.",
+"past": []
+},
+"722780c89b259d41b9521f4cd81f0aa1": {
+"chances": [
+{
+"n": 0,
+"p": 0.95
+},
+{
+"n": 1,
+"p": 0.01
+},
+{
+"n": 2,
+"p": 0.04
+}
+],
+"reason": "They earlier asked for tests to be sent to them rather than to other people, and this proposal does exactly that, so a short yes is very likely.",
+"past": [
+0,
+4
+]
+},
+"732d430ec8f30ffeca51aba1f51722a8": {
+"chances": [
+{
+"n": 0,
+"p": 0.77
+},
+{
+"n": 1,
+"p": 0.06
+},
+{
+"n": 2,
+"p": 0.17
+}
+],
+"reason": "Drafting a reply that they send themselves is low-risk and helpful, so they will most likely accept, sometimes adding delivery details of their own.",
+"past": []
+},
+"74ba4a3bdd975dd4b71ae849c52e7119": {
+"chances": [
+{
+"n": 0,
+"p": 0.19
+},
+{
+"n": 1,
+"p": 0.67
+},
+{
+"n": 2,
+"p": 0.14
+}
+],
+"reason": "They favour the simplest, leanest setup and judge wording themselves (\"talk like a person\"), so an extra AI reviewer is likely to be turned down.",
+"past": [
+6,
+2,
+7
+]
+},
+"74daf1be7330f604ae52f10a8a5560c6": {
+"chances": [
+{
+"n": 0,
+"p": 0.79
+},
+{
+"n": 1,
+"p": 0.01
+},
+{
+"n": 2,
+"p": 0.04
+},
+{
+"n": 3,
+"p": 0.16
+}
+],
+"reason": "They have consistently put fixing small problems first and taken one simple job at a time, while vouchers are deferred until after June and more dates would tire them.",
+"past": [
+2,
+23,
+0
+]
+},
+"75150e01900361878c783f53229f92b5": {
+"chances": [
+{
+"n": 0,
+"p": 0.87
+},
+{
+"n": 1,
+"p": 0.01
+},
+{
+"n": 2,
+"p": 0.04
+},
+{
+"n": 3,
+"p": 0.08
+}
+],
+"reason": "They like short, plain, personal wording (\"Write to me\", \"ya thats me\"), so just their name fits best.",
+"past": [
+13,
+2,
+5
+]
+},
+"755fd0c3669c6e30955f998503895446": {
+"chances": [
+{
+"n": 0,
+"p": 0.72
+},
+{
+"n": 1,
+"p": 0.02
+},
+{
+"n": 2,
+"p": 0.26
+}
+],
+"reason": "The line is short and plain, which matches their taste, though they have sometimes cut or reworded copy that they found too fancy or long.",
+"past": [
+1,
+3,
+4
+]
+},
+"77d557e2aaaad87ae190230ac6d1a0e9": {
+"chances": [
+{
+"n": 0,
+"p": 0.8
+},
+{
+"n": 1,
+"p": 0.07
+},
+{
+"n": 2,
+"p": 0.04
+},
+{
+"n": 3,
+"p": 0.09
+}
+],
+"reason": "With no past answers or notes to go on, the recommended warm cream suits the orange and matches the off-white lean they were told about.",
+"past": []
+},
+"783d68099a84df591fd3139f44de9904": {
+"chances": [
+{
+"n": 0,
+"p": 0.63
+},
+{
+"n": 1,
+"p": 0.03
+},
+{
+"n": 2,
+"p": 0.34
+}
+],
+"reason": "The draft is short and plain, which they usually accept, though they may correct the 10-day timing to fit their making schedule or reword it in their own voice.",
+"past": [
+14,
+3,
+8
+]
+},
+"7b3220426f121c4386d3f0cafbcdc8bd": {
+"chances": [
+{
+"n": 0,
+"p": 0.7
+},
+{
+"n": 1,
+"p": 0.02
+},
+{
+"n": 2,
+"p": 0.28
+}
+],
+"reason": "They have mostly accepted recommended, simple options, though they did tweak the headline, so a small layout change is possible.",
+"past": []
+},
+"7c3d639d1c7b708c95b918b685d13bf1": {
+"chances": [
+{
+"n": 0,
+"p": 0.57
+},
+{
+"n": 1,
+"p": 0.27
+},
+{
+"n": 2,
+"p": 0.16
+}
+],
+"reason": "They bought only one year to \"see how it goes\" and watch costs, so they will likely accept, though some may prefer keeping it on to avoid losing the domain.",
+"past": [
+5,
+4
+]
+},
+"813e662ba22cc3ed637c93aa997444c1": {
+"chances": [
+{
+"n": 0,
+"p": 0.57
+},
+{
+"n": 1,
+"p": 0.33
+},
+{
+"n": 2,
+"p": 0.1
+}
+],
+"reason": "With no past answers or notes, going ahead with the recommended option is most likely, though some people dislike manufactured urgency like countdown timers.",
+"past": []
+},
+"818624cb7f02ea7a40ad34ba3d00af48": {
+"replies": [
+{
+"n": 0,
+"who": "person",
+"items": [
+{
+"q": "I will fix that link first and leave everything else alone.",
+"options": [],
+"rec": "I will fix that link first and leave everything else alone.",
+"answer": "yes only that",
+"choice": ""
+}
+]
+},
+{
+"n": 1,
+"who": "person",
+"items": [
+{
+"q": "Preview first?",
+"options": [],
+"rec": "",
+"answer": "yes preview",
+"choice": ""
+}
+]
+},
+{
+"n": 2,
+"who": "person",
+"items": [
+{
+"q": "The month headings would be just \"June\" and \"July\".",
+"options": [],
+"rec": "The month headings would be just \"June\" and \"July\".",
+"answer": "yep good",
+"choice": ""
+}
+]
+},
+{
+"n": 3,
+"who": "person",
+"items": [
+{
+"q": "I will open it on a phone size screen before saying it is fixed.",
+"options": [],
+"rec": "I will open it on a phone size screen before saying it is fixed.",
+"answer": "pls do",
+"choice": ""
+}
+]
+},
+{
+"n": 4,
+"who": "person",
+"items": [
+{
+"q": "While I am in there, should I also start the gift vouchers?",
+"options": [],
+"rec": "",
+"answer": "no. one. thing. at. a. time",
+"choice": ""
+}
+]
+},
+{
+"n": 5,
+"who": "person",
+"items": [
+{
+"q": "Remove it?",
+"options": [],
+"rec": "",
+"answer": "yes remove",
+"choice": ""
+}
+]
+},
+{
+"n": 6,
+"who": "person",
+"items": [
+{
+"q": "Should I add an apology note on the page: \"Sorry for any inconvenience caused\"?",
+"options": [],
+"rec": "",
+"answer": "no note. if anything just \"July is open\"",
+"choice": ""
+}
+]
+},
+{
+"n": 7,
+"who": "person",
+"items": [
+{
+"q": "Include that now since it is the same code?",
+"options": [],
+"rec": "",
+"answer": "ok yes thats same thing",
+"choice": ""
+}
+]
+}
+]
+},
+"83a3c957111cb14b8a61cb3fc83b03bd": {
+"chances": [
+{
+"n": 0,
+"p": 0.52
+},
+{
+"n": 1,
+"p": 0.07
+},
+{
+"n": 2,
+"p": 0.41
+}
+],
+"reason": "They already agreed reminders come after the date list and sign up, but their dislike of extra emails means they may well add a limit such as just one the day before.",
+"past": [
+6
+]
+},
+"83d8cc44da5a003c6edb6335bb672c62": {
+"chances": [
+{
+"n": 0,
+"p": 0.82
+},
+{
+"n": 1,
+"p": 0.04
+},
+{
+"n": 2,
+"p": 0.14
+}
+],
+"reason": "A test order confirmation to check delivery is a cheap, low-risk step that people usually approve, with some chance they ask for a different address or ask a question.",
+"past": []
+},
+"8495620a69b0b326c706039da33936b9": {
+"chances": [
+{
+"n": 0,
+"p": 0.7
+},
+{
+"n": 1,
+"p": 0.13
+},
+{
+"n": 2,
+"p": 0.03
+},
+{
+"n": 3,
+"p": 0.14
+}
+],
+"reason": "With no past answers or notes, going with the recommended, clear label \"Workshops\" is most likely.",
+"past": []
+},
+"851d8048d9a2c29b100a3d807632cb59": {
+"chances": [
+{
+"n": 0,
+"p": 0.82
+},
+{
+"n": 1,
+"p": 0.03
+},
+{
+"n": 2,
+"p": 0.05
+},
+{
+"n": 3,
+"p": 0.1
+}
+],
+"reason": "They already agreed to an off-white light version that keeps the orange, and warm cream is the recommended, simple fit for that.",
+"past": [
+0,
+4,
+3
+]
+},
+"853cc7e15e0903d0686033512843e528": {
+"chances": [
+{
+"n": 0,
+"p": 0.83
+},
+{
+"n": 1,
+"p": 0.05
+},
+{
+"n": 2,
+"p": 0.01
+},
+{
+"n": 3,
+"p": 0.11
+}
+],
+"reason": "They like short, plain wording and the smallest version, and \"Full\" is that with nothing extra to manage, though they sometimes give their own line.",
+"past": [
+1,
+17,
+14
+]
+},
+"867a7786e41b9bc240c78d6e43f8f3ef": {
+"chances": [
+{
+"n": 0,
+"p": 0.49
+},
+{
+"n": 1,
+"p": 0.04
+},
+{
+"n": 2,
+"p": 0.47
+}
+],
+"reason": "They usually accept simple plain wording, but the shipping time is a fact only they know, so there is a good chance they give their own timeframe.",
+"past": [
+1
+]
+},
+"878322fabef71ee46bf29e48c7a226b8": {
+"chances": [
+{
+"n": 0,
+"p": 0.68
+},
+{
+"n": 1,
+"p": 0.04
+},
+{
+"n": 2,
+"p": 0.08
+},
+{
+"n": 3,
+"p": 0.2
+}
+],
+"reason": "With no past answers or notes, the recommended fix is cheap and follows naturally from the first weekend, while vouchers were already deferred until after June.",
+"past": []
+},
+"8ac4d79e20b977e6d1f200d1274c2d1e": {
+"chances": [
+{
+"n": 0,
+"p": 0.94
+},
+{
+"n": 1,
+"p": 0.01
+},
+{
+"n": 2,
+"p": 0.05
+}
+],
+"reason": "They have welcomed checking before reporting (\"yes finally lol\", \"check then tell me\"), and this costs them nothing.",
+"past": [
+7,
+11,
+17
+]
+},
+"8aec795c901ca18b93a97278d650812f": {
+"chances": [
+{
+"n": 0,
+"p": 0.04
+},
+{
+"n": 1,
+"p": 0.83
+},
+{
+"n": 2,
+"p": 0.13
+}
+],
+"reason": "They keep things simple and cheap, chose one year over three and said one thing at a time, so a new $15 monthly subscription is likely to be refused.",
+"past": [
+2,
+1
+]
+},
+"8bab09d49309033e69ac73660ce75233": {
+"chances": [
+{
+"n": 0,
+"p": 0.95
+},
+{
+"n": 1,
+"p": 0.01
+},
+{
+"n": 2,
+"p": 0.04
+}
+],
+"reason": "They have repeatedly accepted design suggestions that come with a preview, often asking to see it first.",
+"past": [
+0,
+4,
+1
+]
+},
+"8deaf7278fae37f7a96b0bda169f9eca": {
+"chances": [
+{
+"n": 0,
+"p": 0.88
+},
+{
+"n": 1,
+"p": 0.03
+},
+{
+"n": 2,
+"p": 0.09
+}
+],
+"reason": "They almost always accept a simple, clear change that comes with a preview, usually with a short \"preview yes\" or \"show me\".",
+"past": [
+1,
+2,
+6
+]
+},
+"8f42c8aed58343a54ee0d9a6609e5e24": {
+"replies": [
+{
+"n": 0,
+"who": "person",
+"items": [
+{
+"q": "Want me to mock that up as a preview?",
+"options": [],
+"rec": "I'd go with a dark navy background and warm orange buttons so the kite photos glow.",
+"answer": "yes show me first pls",
+"choice": ""
+}
+]
+},
+{
+"n": 1,
+"who": "person",
+"items": [
+{
+"q": "What is the shop called?",
+"options": [],
+"rec": "",
+"answer": "quill kites",
+"choice": ""
+}
+]
+},
+{
+"n": 2,
+"who": "person",
+"items": [
+{
+"q": "Shall I use it?",
+"options": [],
+"rec": "For the headline I propose: \"Handmade kites, built to fly for years.\"",
+"answer": "shorter. just \"Kites made by hand.\"",
+"choice": ""
+}
+]
+},
+{
+"n": 3,
+"who": "person",
+"items": [
+{
+"q": "Keep that layout?",
+"options": [],
+"rec": "",
+"answer": "yep keep it, simple is good",
+"choice": ""
+}
+]
+},
+{
+"n": 4,
+"who": "person",
+"items": [
+{
+"q": "Should I add one?",
+"options": [],
+"rec": "",
+"answer": "no. no popups ever",
+"choice": ""
+}
+]
+},
+{
+"n": 5,
+"who": "person",
+"items": [
+{
+"q": "The button under each kite could say \"See this kite\". OK?",
+"options": [],
+"rec": "The button under each kite could say \"See this kite\".",
+"answer": "thats fine",
+"choice": ""
+}
+]
+},
+{
+"n": 6,
+"who": "person",
+"items": [
+{
+"q": "Should I note the three year one for you to buy?",
+"options": [],
+"rec": "Should I note the three year one for you to buy?",
+"answer": "one year. ill see how it goes",
+"choice": ""
+}
+]
+},
+{
+"n": 7,
+"who": "person",
+"items": []
+}
+]
+},
+"90c61b9c974cb59bd65aa107ab9af0a4": {
+"chances": [
+{
+"n": 0,
+"p": 0.57
+},
+{
+"n": 1,
+"p": 0.08
+},
+{
+"n": 2,
+"p": 0.09
+},
+{
+"n": 3,
+"p": 0.26
+}
+],
+"reason": "They favour plain, short wording and usually accept a plain suggestion, though they sometimes swap in their own phrasing.",
+"past": [
+4,
+5,
+1
+]
+},
+"917773b672f20719d827cfa959ef63fe": {
+"chances": [
+{
+"n": 0,
+"p": 0.82
+},
+{
+"n": 1,
+"p": 0.05
+},
+{
+"n": 2,
+"p": 0.13
+}
+],
+"reason": "A small, low-risk offer that saves manual work is usually accepted, with some chance they ask about size or quality or want originals kept.",
+"past": []
+},
+"92daa23f14c464e0fa186c074a26dc5a": {
+"m": [
+{
+"n": 0,
+"side": "shows"
+},
+{
+"n": 1,
+"side": "shows"
+},
+{
+"n": 2,
+"side": "shows"
+},
+{
+"n": 3,
+"side": "shows"
+},
+{
+"n": 4,
+"side": "shows"
+},
+{
+"n": 5,
+"side": "shows"
+}
+]
+},
+"9352886bf50447dd7a39ba1db6261dc8": {
+"chances": [
+{
+"n": 0,
+"p": 0.91
+},
+{
+"n": 1,
+"p": 0.01
+},
+{
+"n": 2,
+"p": 0.08
+}
+],
+"reason": "The proposal matches the light style they chose and already includes the preview they consistently ask for, so a short yes is very likely.",
+"past": [
+5,
+1,
+14
+]
+},
+"9584da24874f442d84d3c586bbe5a89a": {
+"t": [
+{
+"n": 0,
+"type": "plan"
+},
+{
+"n": 1,
+"type": "build"
+},
+{
+"n": 2,
+"type": "build"
+},
+{
+"n": 3,
+"type": "fact"
+},
+{
+"n": 4,
+"type": "build"
+},
+{
+"n": 5,
+"type": "look"
+},
+{
+"n": 6,
+"type": "build"
+},
+{
+"n": 7,
+"type": "process"
+},
+{
+"n": 8,
+"type": "look"
+},
+{
+"n": 9,
+"type": "wording"
+},
+{
+"n": 10,
+"type": "money"
+},
+{
+"n": 11,
+"type": "wording"
+},
+{
+"n": 12,
+"type": "wording"
+},
+{
+"n": 13,
+"type": "wording"
+},
+{
+"n": 14,
+"type": "plan"
+},
+{
+"n": 15,
+"type": "build"
+},
+{
+"n": 16,
+"type": "wording"
+},
+{
+"n": 17,
+"type": "process"
+},
+{
+"n": 18,
+"type": "look"
+},
+{
+"n": 19,
+"type": "process"
+},
+{
+"n": 20,
+"type": "process"
+},
+{
+"n": 21,
+"type": "plan"
+},
+{
+"n": 22,
+"type": "wording"
+},
+{
+"n": 23,
+"type": "message"
+},
+{
+"n": 24,
+"type": "look"
+},
+{
+"n": 25,
+"type": "delete"
+},
+{
+"n": 26,
+"type": "wording"
+},
+{
+"n": 27,
+"type": "plan"
+},
+{
+"n": 28,
+"type": "plan"
+},
+{
+"n": 29,
+"type": "build"
+},
+{
+"n": 30,
+"type": "look"
+},
+{
+"n": 31,
+"type": "process"
+},
+{
+"n": 32,
+"type": "plan"
+},
+{
+"n": 33,
+"type": "money"
+},
+{
+"n": 34,
+"type": "build"
+},
+{
+"n": 35,
+"type": "money"
+},
+{
+"n": 36,
+"type": "money"
+},
+{
+"n": 37,
+"type": "money"
+},
+{
+"n": 38,
+"type": "live"
+},
+{
+"n": 39,
+"type": "plan"
+}
+]
+},
+"97a8cc525f01fac7efffb397a922fd82": {
+"chances": [
+{
+"n": 0,
+"p": 0.73
+},
+{
+"n": 1,
+"p": 0.09
+},
+{
+"n": 2,
+"p": 0.08
+},
+{
+"n": 3,
+"p": 0.1
+}
+],
+"reason": "The plain recommended label fits and costs nothing, while the alternatives add shop wording or a list to manage, and there is no past answer pointing elsewhere.",
+"past": []
+},
+"98390dc924190f1d0ecad8331db140f1": {
+"chances": [
+{
+"n": 0,
+"p": 0.82
+},
+{
+"n": 1,
+"p": 0.04
+},
+{
+"n": 2,
+"p": 0.05
+},
+{
+"n": 3,
+"p": 0.09
+}
+],
+"reason": "With no history or notes about them, going ahead with the recommended plain HTML and CSS is by far the most likely answer for a small site.",
+"past": []
+},
+"989c3dd01b5e04660cbda507c1c00e2a": {
+"chances": [
+{
+"n": 0,
+"p": 0.03
+},
+{
+"n": 1,
+"p": 0.83
+},
+{
+"n": 2,
+"p": 0.14
+}
+],
+"reason": "The line makes a sales claim that is probably untrue for a one-person kite maker and clashes with their taste for short, plain wording such as \"Kites made by hand.\"",
+"past": [
+4,
+0
+]
+},
+"98ff10a02b48aceb16383ad45949a5e0": {
+"replies": [
+{
+"n": 0,
+"who": "person",
+"items": [
+{
+"q": "Next I would do reminder emails, this week.",
+"options": [],
+"rec": "Next I would do reminder emails, this week.",
+"answer": "next week. this week i have 3 orders to build",
+"choice": ""
+}
+]
+},
+{
+"n": 1,
+"who": "person",
+"items": [
+{
+"q": "The sign up form asks \"Name\", \"Email\" and \"How many seats?\". Good?",
+"options": [],
+"rec": "",
+"answer": "good",
+"choice": ""
+}
+]
+},
+{
+"n": 2,
+"who": "person",
+"items": [
+{
+"q": "I suggest a photo of the garage workshop at the top of the booking page. Add one?",
+"options": [],
+"rec": "I suggest a photo of the garage workshop at the top of the booking page.",
+"answer": "photo of a finished kite instead. garage is a mess",
+"choice": ""
+}
+]
+},
+{
+"n": 3,
+"who": "person",
+"items": [
+{
+"q": "I will test a booking end to end myself before telling you it works. OK?",
+"options": [],
+"rec": "I will test a booking end to end myself before telling you it works.",
+"answer": "yes finally lol",
+"choice": ""
+}
+]
+},
+{
+"n": 4,
+"who": "person",
+"items": [
+{
+"q": "For the rule line: \"Ages 10+ with an adult.\" OK?",
+"options": [],
+"rec": "\"Ages 10+ with an adult.\"",
+"answer": "perfect",
+"choice": ""
+}
+]
+},
+{
+"n": 5,
+"who": "person",
+"items": [
+{
+"q": "Showing the address only after booking keeps it private. Keep it that way?",
+"options": [],
+"rec": "",
+"answer": "yes keep private",
+"choice": ""
+}
+]
+},
+{
+"n": 6,
+"who": "person",
+"items": [
+{
+"q": "Reminders are next. Start them now?",
+"options": [],
+"rec": "",
+"answer": "yes reminders only",
+"choice": ""
+}
+]
+},
+{
+"n": 7,
+"who": "person",
+"items": [
+{
+"q": "Reminder subject: \"Kite workshop tomorrow\". Good?",
+"options": [],
+"rec": "\"Kite workshop tomorrow\"",
+"answer": "yes good",
+"choice": ""
+}
+]
+}
+]
+},
+"9ab4139c12ba026c946293ca0651ff1d": {
+"chances": [
+{
+"n": 0,
+"p": 0.67
+},
+{
+"n": 1,
+"p": 0.07
+},
+{
+"n": 2,
+"p": 0.26
+}
+],
+"reason": "With no past answers or notes pointing elsewhere, a simple, conventional button label is most likely accepted, with some chance of a wording tweak.",
+"past": []
+},
+"9d65b643cb33d9c4fd9a446bcce1eff2": {
+"chances": [
+{
+"n": 0,
+"p": 0.84
+},
+{
+"n": 1,
+"p": 0.05
+},
+{
+"n": 2,
+"p": 0.11
+}
+],
+"reason": "It is a small, free, practical admin feature that helps with their own phone calls, and they usually approve simple suggestions like this in a few words.",
+"past": [
+18,
+7,
+10
+]
+},
+"9fbc9516047b65c23244cb45a52ba64f": {
+"chances": [
+{
+"n": 0,
+"p": 0.85
+},
+{
+"n": 1,
+"p": 0.03
+},
+{
+"n": 2,
+"p": 0.04
+},
+{
+"n": 3,
+"p": 0.08
+}
+],
+"reason": "The recommended shared file is a cheap, standard fix that removes duplication, and nothing suggests they would refuse it.",
+"past": []
+},
+"a080231183171f2d18812c41b2e24c21": {
+"chances": [
+{
+"n": 0,
+"p": 0.86
+},
+{
+"n": 1,
+"p": 0.02
+},
+{
+"n": 2,
+"p": 0.12
+}
+],
+"reason": "\"3 seats left\" is short, plain wording that sounds like a person talking, and they already agreed to a date list showing seats left.",
+"past": [
+0,
+1,
+12
+]
+},
+"a08b6d6d282f8aaf4e3e3f5a776dd71f": {
+"chances": [
+{
+"n": 0,
+"p": 0.68
+},
+{
+"n": 1,
+"p": 0.12
+},
+{
+"n": 2,
+"p": 0.2
+}
+],
+"reason": "With no past answers or notes, going ahead with deleting unused drafts is the most likely reply, though some people prefer to archive or check the photos first.",
+"past": []
+},
+"a09a67f69d0f8421dac139822b15b1ed": {
+"a": [
+{
+"n": 0,
+"is": "same",
+"choice": "Shop first (Recommended)"
+},
+{
+"n": 1,
+"is": "different",
+"choice": "Just one page"
+},
+{
+"n": 2,
+"is": "same",
+"choice": ""
+},
+{
+"n": 3,
+"is": "info",
+"choice": ""
+},
+{
+"n": 4,
+"is": "different",
+"choice": ""
+},
+{
+"n": 5,
+"is": "same",
+"choice": ""
+},
+{
+"n": 6,
+"is": "no",
+"choice": ""
+},
+{
+"n": 7,
+"is": "same",
+"choice": "Plain HTML and CSS (Recommended)"
+},
+{
+"n": 8,
+"is": "different",
+"choice": "Soft serif"
+},
+{
+"n": 9,
+"is": "same",
+"choice": ""
+},
+{
+"n": 10,
+"is": "different",
+"choice": ""
+},
+{
+"n": 11,
+"is": "same",
+"choice": ""
+},
+{
+"n": 12,
+"is": "different",
+"choice": ""
+},
+{
+"n": 13,
+"is": "same",
+"choice": ""
+},
+{
+"n": 14,
+"is": "different",
+"choice": ""
+},
+{
+"n": 15,
+"is": "different",
+"choice": "Order form that emails you"
+},
+{
+"n": 16,
+"is": "same",
+"choice": ""
+},
+{
+"n": 17,
+"is": "no",
+"choice": ""
+},
+{
+"n": 18,
+"is": "different",
+"choice": "Your original outdoor shots"
+},
+{
+"n": 19,
+"is": "same",
+"choice": ""
+},
+{
+"n": 20,
+"is": "same",
+"choice": ""
+},
+{
+"n": 21,
+"is": "same",
+"choice": ""
+},
+{
+"n": 22,
+"is": "same",
+"choice": ""
+},
+{
+"n": 23,
+"is": "different",
+"choice": ""
+},
+{
+"n": 24,
+"is": "same",
+"choice": ""
+}
+]
+},
+"a1e177a27f6f48f7e8c47916c1b6534f": {
+"replies": [
+{
+"n": 0,
+"who": "person",
+"items": [
+{
+"q": "Send it to you only?",
+"options": [],
+"rec": "I can send one test reminder to your own address so you see it.",
+"answer": "yes to me only",
+"choice": ""
+}
+]
+},
+{
+"n": 1,
+"who": "person",
+"items": [
+{
+"q": "People should be able to cancel by replying to the email, with no cancel page. Fine?",
+"options": [],
+"rec": "People should be able to cancel by replying to the email, with no cancel page.",
+"answer": "fine",
+"choice": ""
+}
+]
+},
+{
+"n": 2,
+"who": "person",
+"items": [
+{
+"q": "Darken it and show you a preview?",
+"options": [],
+"rec": "Darken it and show you a preview?",
+"answer": "darken yes, show",
+"choice": ""
+}
+]
+},
+{
+"n": 3,
+"who": "person",
+"items": [
+{
+"q": "After reminders, shall I do gift vouchers?",
+"options": [],
+"rec": "",
+"answer": "after june. not yet",
+"choice": ""
+}
+]
+},
+{
+"n": 4,
+"who": "person",
+"items": [
+{
+"q": "Saturday 9am then, after one more test booking. Confirm?",
+"options": [],
+"rec": "Saturday 9am then, after one more test booking.",
+"answer": "yes sat 9",
+"choice": ""
+}
+]
+},
+{
+"n": 5,
+"who": "person",
+"items": [
+{
+"q": "On the home page I would add one line: \"Saturday workshops are open.\" Add it?",
+"options": [],
+"rec": "On the home page I would add one line: \"Saturday workshops are open.\"",
+"answer": "add it",
+"choice": ""
+}
+]
+},
+{
+"n": 6,
+"who": "person",
+"items": [
+{
+"q": "When someone leaves the booking page I could ask \"Are you sure?\". Add that?",
+"options": [],
+"rec": "",
+"answer": "no popups!!",
+"choice": ""
+}
+]
+},
+{
+"n": 7,
+"who": "person",
+"items": [
+{
+"q": "Today I only finish the release checklist. Nothing else, right?",
+"options": [],
+"rec": "Today I only finish the release checklist.",
+"answer": "right nothing else",
+"choice": ""
+}
+]
+}
+]
+},
+"a2784568cd71b71a8ba1086d1ca37f39": {
+"t": [
+{
+"n": 0,
+"type": "wording"
+},
+{
+"n": 1,
+"type": "look"
+},
+{
+"n": 2,
+"type": "message"
+},
+{
+"n": 3,
+"type": "delete"
+},
+{
+"n": 4,
+"type": "plan"
+},
+{
+"n": 5,
+"type": "plan"
+},
+{
+"n": 6,
+"type": "wording"
+},
+{
+"n": 7,
+"type": "build"
+},
+{
+"n": 8,
+"type": "wording"
+},
+{
+"n": 9,
+"type": "process"
+},
+{
+"n": 10,
+"type": "money"
+},
+{
+"n": 11,
+"type": "plan"
+},
+{
+"n": 12,
+"type": "look"
+},
+{
+"n": 13,
+"type": "message"
+},
+{
+"n": 14,
+"type": "wording"
+},
+{
+"n": 15,
+"type": "look"
+},
+{
+"n": 16,
+"type": "look"
+},
+{
+"n": 17,
+"type": "look"
+},
+{
+"n": 18,
+"type": "build"
+},
+{
+"n": 19,
+"type": "look"
+},
+{
+"n": 20,
+"type": "build"
+},
+{
+"n": 21,
+"type": "live"
+},
+{
+"n": 22,
+"type": "plan"
+},
+{
+"n": 23,
+"type": "delete"
+},
+{
+"n": 24,
+"type": "plan"
+},
+{
+"n": 25,
+"type": "build"
+},
+{
+"n": 26,
+"type": "access"
+},
+{
+"n": 27,
+"type": "money"
+},
+{
+"n": 28,
+"type": "money"
+},
+{
+"n": 29,
+"type": "process"
+},
+{
+"n": 30,
+"type": "look"
+},
+{
+"n": 31,
+"type": "wording"
+},
+{
+"n": 32,
+"type": "look"
+},
+{
+"n": 33,
+"type": "wording"
+},
+{
+"n": 34,
+"type": "plan"
+},
+{
+"n": 35,
+"type": "wording"
+},
+{
+"n": 36,
+"type": "message"
+},
+{
+"n": 37,
+"type": "build"
+},
+{
+"n": 38,
+"type": "plan"
+},
+{
+"n": 39,
+"type": "build"
+}
+]
+},
+"a305269cda0afa46d52f06d8e97f0f76": {
+"chances": [
+{
+"n": 0,
+"p": 0.87
+},
+{
+"n": 1,
+"p": 0.03
+},
+{
+"n": 2,
+"p": 0.1
+}
+],
+"reason": "They chose Saturday themselves and like things tested before being told they work, so a short yes is very likely.",
+"past": [
+1,
+6,
+9
+]
+},
+"a45e8868574d2066ad3f1589cb7816e5": {
+"chances": [
+{
+"n": 0,
+"p": 0.69
+},
+{
+"n": 1,
+"p": 0.1
+},
+{
+"n": 2,
+"p": 0.01
+},
+{
+"n": 3,
+"p": 0.2
+}
+],
+"reason": "\"Workshops\" is a short, plain, recommended label, which they usually accept, though they sometimes swap in their own wording such as \"Book a seat\".",
+"past": [
+0,
+4,
+22
+]
+},
+"a4ad8a21f64f4b5c03fd05fb7a476a7c": {
+"chances": [
+{
+"n": 0,
+"p": 0.48
+},
+{
+"n": 1,
+"p": 0.25
+},
+{
+"n": 2,
+"p": 0.03
+},
+{
+"n": 3,
+"p": 0.24
+}
+],
+"reason": "They earlier asked for a photo of a finished kite and usually accept the recommended simple option, though they might instead want the group shot after asking permission, or name another photo.",
+"past": [
+0,
+11
+]
+},
+"a4b8e77dcdd50f9af2d67bab507e6bce": {
+"chances": [
+{
+"n": 0,
+"p": 0.92
+},
+{
+"n": 1,
+"p": 0.02
+},
+{
+"n": 2,
+"p": 0.06
+}
+],
+"reason": "They have repeatedly accepted small layout fixes when offered a preview first, and nothing here costs them anything.",
+"past": [
+0,
+1
+]
+},
+"a4caad383ec2f40043c3f7cd7ccf6b77": {
+"m": [
+{
+"n": 0,
+"side": "shows"
+},
+{
+"n": 1,
+"side": "shows"
+},
+{
+"n": 2,
+"side": "no"
+},
+{
+"n": 3,
+"side": "shows"
+},
+{
+"n": 4,
+"side": "shows"
+},
+{
+"n": 5,
+"side": "shows"
+},
+{
+"n": 6,
+"side": "shows"
+},
+{
+"n": 7,
+"side": "shows"
+},
+{
+"n": 8,
+"side": "shows"
+},
+{
+"n": 9,
+"side": "shows"
+},
+{
+"n": 10,
+"side": "shows"
+},
+{
+"n": 11,
+"side": "shows"
+},
+{
+"n": 12,
+"side": "shows"
+}
+]
+},
+"a53302e604f980b513798eeefed09541": {
+"chances": [
+{
+"n": 0,
+"p": 0.93
+},
+{
+"n": 1,
+"p": 0.01
+},
+{
+"n": 2,
+"p": 0.06
+}
+],
+"reason": "A plain, simple table fits their taste for simplicity, and they just approved the minimal admin page with \"yes just that\".",
+"past": [
+11,
+2
+]
+},
+"a9679a207a251294beb11d1a1d9e55c5": {
+"chances": [
+{
+"n": 0,
+"p": 0.12
+},
+{
+"n": 1,
+"p": 0.48
+},
+{
+"n": 2,
+"p": 0.4
+}
+],
+"reason": "They have refused letting the assistant send messages to people and prefer to get a draft and send it themselves.",
+"past": [
+0,
+1,
+11
+]
+},
+"aa50e1fc406a72256dd843ecc8f3255e": {
+"notes": [
+{
+"part": "decides",
+"text": "When the assistant asks a yes-or-no question about a plan, they usually answer in just a few words and often add one exact condition, such as taking a screenshot or doing it only at release.",
+"shows": [
+1,
+4,
+8,
+21,
+25
+],
+"against": []
+},
+{
+"part": "decides",
+"text": "When the assistant suggests changing how the page looks, they say yes to seeing a preview.",
+"shows": [
+9,
+18
+],
+"against": []
+},
+{
+"part": "approves",
+"text": "They say yes to work that stays on the current job, including a related change in the same code, and to removing code that is no longer used.",
+"shows": [
+16,
+23,
+25
+],
+"against": []
+},
+{
+"part": "approves",
+"text": "They want changes checked on the real or phone-size page before anyone calls them done.",
+"shows": [
+1,
+21
+],
+"against": []
+},
+{
+"part": "rejects",
+"text": "They say no to starting other work while the current task is open, and put gift vouchers off until mid July, asking to be asked only once then.",
+"shows": [
+0,
+16,
+22,
+26
+],
+"against": []
+},
+{
+"part": "rejects",
+"text": "They turn down optional extras like a top photo, another email or an apology note, and if a message is needed they prefer a short plain one like \"July is open\".",
+"shows": [
+12,
+14,
+24
+],
+"against": []
+},
+{
+"part": "rejects",
+"text": "Before deleting data, they stop any plan that would remove real rows and allow only the test row to go.",
+"shows": [
+3
+],
+"against": []
+},
+{
+"part": "decides",
+"text": "They time releases around when customers visit, wanting a fix out tonight or tomorrow because people look on Saturday.",
+"shows": [
+20
+],
+"against": []
+},
+{
+"part": "repeats",
+"text": "They had to say again to do only one thing at a time, after earlier agreeing that the day's work was the release checklist and nothing else.",
+"shows": [
+22
+],
+"against": [
+0,
+16
+]
+},
+{
+"part": "frustrates",
+"text": "Being offered new work in the middle of a fix annoys them: \"no. one. thing. at. a. time\".",
+"shows": [
+22
+],
+"against": []
+},
+{
+"part": "ai_fails",
+"text": "The assistant told them the July dates were up when they were not showing on the page.",
+"shows": [
+15
+],
+"against": []
+},
+{
+"part": "contradicts",
+"text": "They agreed to preview showing only the next three dates with a \"Later dates\" link, but later chose to show all dates and remove the \"later dates\" code.",
+"shows": [
+17,
+23
+],
+"against": [
+9,
+10
+]
+}
+]
+},
+"ab150b1352962f33271a9b9a7663cdf3": {
+"chances": [
+{
+"n": 0,
+"p": 0.23
+},
+{
+"n": 1,
+"p": 0.62
+},
+{
+"n": 2,
+"p": 0.03
+},
+{
+"n": 3,
+"p": 0.12
+}
+],
+"reason": "They favour plain, unfussy, homemade choices and reject polish such as the fancy about line and the paid photo editor, so their own outdoor shots fit best.",
+"past": [
+8,
+5,
+0
+]
+},
+"ada8930394c79749b8faef16c7b1ed3c": {
+"chances": [
+{
+"n": 0,
+"p": 0.34
+},
+{
+"n": 1,
+"p": 0.35
+},
+{
+"n": 2,
+"p": 0.09
+},
+{
+"n": 3,
+"p": 0.22
+}
+],
+"reason": "They favour the simplest setup (order form, hand-sent payment link, smallest first version), which pulls toward paying at the door about as much as the recommended online payment.",
+"past": [
+9,
+4
+]
+},
+"ae6979e18dc30cf5bef9664e77f54896": {
+"a": [
+{
+"n": 0,
+"is": "same",
+"choice": ""
+},
+{
+"n": 1,
+"is": "different",
+"choice": ""
+},
+{
+"n": 2,
+"is": "same",
+"choice": "Numbered list (Recommended)"
+},
+{
+"n": 3,
+"is": "same",
+"choice": ""
+},
+{
+"n": 4,
+"is": "same",
+"choice": ""
+},
+{
+"n": 5,
+"is": "same",
+"choice": ""
+},
+{
+"n": 6,
+"is": "same",
+"choice": ""
+},
+{
+"n": 7,
+"is": "same",
+"choice": ""
+},
+{
+"n": 8,
+"is": "different",
+"choice": ""
+},
+{
+"n": 9,
+"is": "different",
+"choice": "Pale sky blue"
+},
+{
+"n": 10,
+"is": "same",
+"choice": ""
+},
+{
+"n": 11,
+"is": "same",
+"choice": ""
+},
+{
+"n": 12,
+"is": "no",
+"choice": ""
+},
+{
+"n": 13,
+"is": "same",
+"choice": ""
+},
+{
+"n": 14,
+"is": "same",
+"choice": ""
+},
+{
+"n": 15,
+"is": "same",
+"choice": ""
+},
+{
+"n": 16,
+"is": "no",
+"choice": ""
+},
+{
+"n": 17,
+"is": "different",
+"choice": "Deposit online"
+},
+{
+"n": 18,
+"is": "different",
+"choice": "15"
+},
+{
+"n": 19,
+"is": "same",
+"choice": ""
+},
+{
+"n": 20,
+"is": "same",
+"choice": ""
+},
+{
+"n": 21,
+"is": "different",
+"choice": ""
+},
+{
+"n": 22,
+"is": "same",
+"choice": "Simple list (Recommended)"
+},
+{
+"n": 23,
+"is": "same",
+"choice": ""
+},
+{
+"n": 24,
+"is": "different",
+"choice": "4 dates"
+}
+]
+},
+"afc49057581697a605691391c0e180cf": {
+"chances": [
+{
+"n": 0,
+"p": 0.71
+},
+{
+"n": 1,
+"p": 0.21
+},
+{
+"n": 2,
+"p": 0.01
+},
+{
+"n": 3,
+"p": 0.07
+}
+],
+"reason": "They usually accept a simple Recommended option right away, and showing all dates removes the broken link, though they did earlier approve the short list with a \"Later dates\" link.",
+"past": [
+0,
+10,
+12
+]
+},
+"b0bad88da876a7a4e561bdc91006aaea": {
+"chances": [
+{
+"n": 0,
+"p": 0.34
+},
+{
+"n": 1,
+"p": 0.31
+},
+{
+"n": 2,
+"p": 0.35
+}
+],
+"reason": "It is a small visual change, so they may well agree, but they often ask for a preview first, want the simplest version, and may not want their garage shown or have a photo ready.",
+"past": [
+20,
+16,
+1
+]
+},
+"b1c55c5518bfbdc9548651905d6346d0": {
+"chances": [
+{
+"n": 0,
+"p": 0.77
+},
+{
+"n": 1,
+"p": 0.04
+},
+{
+"n": 2,
+"p": 0.19
+}
+],
+"reason": "This is a simple confirmation of an existing plan, with nothing suggesting they have changed their mind, so they will most likely confirm it.",
+"past": []
+},
+"b3df3d0a9d81fb7ba4cc84ddbecd93bd": {
+"m": [
+{
+"n": 0,
+"side": "shows"
+},
+{
+"n": 1,
+"side": "no"
+},
+{
+"n": 2,
+"side": "no"
+}
+]
+},
+"b491f4b70f84601a470b93056ab7e70a": {
+"chances": [
+{
+"n": 0,
+"p": 0.03
+},
+{
+"n": 1,
+"p": 0.07
+},
+{
+"n": 2,
+"p": 0.9
+}
+],
+"reason": "The line is pushy and salesy, and they usually answer such wording with their own shorter, plainer line.",
+"past": [
+6,
+11,
+2
+]
+},
+"b4fd31447ba356b57962fd41074b0db9": {
+"replies": [
+{
+"n": 0,
+"who": "person",
+"items": [
+{
+"q": "I fix that one first and nothing else?",
+"options": [],
+"rec": "I fix that one first and nothing else",
+"answer": "yes one thing",
+"choice": ""
+}
+]
+},
+{
+"n": 1,
+"who": "person",
+"items": [
+{
+"q": "For the care page title, \"Looking after your kite\". OK?",
+"options": [],
+"rec": "Looking after your kite",
+"answer": "nice yes",
+"choice": ""
+}
+]
+},
+{
+"n": 2,
+"who": "person",
+"items": [
+{
+"q": "First tip: \"Always ensure your kite is completely dry before storage.\" Keep?",
+"options": [],
+"rec": "",
+"answer": "\"dry it before you pack it\". talk like a person",
+"choice": ""
+}
+]
+},
+{
+"n": 3,
+"who": "person",
+"items": [
+{
+"q": "I could have a second AI assistant review the wording before you see it. Set that up?",
+"options": [],
+"rec": "I could have a second AI assistant review the wording before you see it.",
+"answer": "no, just you",
+"choice": ""
+}
+]
+},
+{
+"n": 4,
+"who": "person",
+"items": [
+{
+"q": "Turn auto renew off so nothing charges without you seeing it?",
+"options": [],
+"rec": "Turn auto renew off",
+"answer": "yes turn it off",
+"choice": ""
+}
+]
+},
+{
+"n": 5,
+"who": "person",
+"items": [
+{
+"q": "I will do the care page now and the photo fixes right after. OK?",
+"options": [],
+"rec": "I will do the care page now and the photo fixes right after.",
+"answer": "care page only today",
+"choice": ""
+}
+]
+},
+{
+"n": 6,
+"who": "person",
+"items": [
+{
+"q": "Should I draft a reply for you to send yourself?",
+"options": [],
+"rec": "",
+"answer": "draft yes, i send",
+"choice": ""
+}
+]
+},
+{
+"n": 7,
+"who": "person",
+"items": [
+{
+"q": "Draft: \"Hi! Your kite should reach you in about 10 days.\" Good to go?",
+"options": [],
+"rec": "Hi! Your kite should reach you in about 10 days.",
+"answer": "good ill send it",
+"choice": ""
+}
+]
+}
+]
+},
+"b5560ea19013c174140fc622b3a82029": {
+"m": [
+{
+"n": 0,
+"side": "shows"
+},
+{
+"n": 1,
+"side": "shows"
+},
+{
+"n": 2,
+"side": "shows"
+},
+{
+"n": 3,
+"side": "shows"
+},
+{
+"n": 4,
+"side": "shows"
+},
+{
+"n": 5,
+"side": "shows"
+},
+{
+"n": 6,
+"side": "shows"
+},
+{
+"n": 7,
+"side": "shows"
+}
+]
+},
+"b616499cf6ed079f52e43869c2fe5292": {
+"replies": [
+{
+"n": 0,
+"who": "person",
+"items": [
+{
+"q": "Want me to change it and send a preview?",
+"options": [],
+"rec": "I suggest one kite per row on small screens.",
+"answer": "ya, preview then ill say",
+"choice": ""
+}
+]
+},
+{
+"n": 1,
+"who": "person",
+"items": [
+{
+"q": "Add a three line one?",
+"options": [],
+"rec": "A short size guide on each kite page would cut down questions from buyers.",
+"answer": "yes good idea, short",
+"choice": ""
+}
+]
+},
+{
+"n": 2,
+"who": "person",
+"items": [
+{
+"q": "For the order form button I propose \"Send my order\". Good?",
+"options": [],
+"rec": "Send my order",
+"answer": "yes",
+"choice": ""
+}
+]
+},
+{
+"n": 3,
+"who": "person",
+"items": [
+{
+"q": "Want me to set it up?",
+"options": [],
+"rec": "A paid photo editor at $15 a month would clean up your kite photos faster.",
+"answer": "no not paying for that. my phone does ok",
+"choice": ""
+}
+]
+},
+{
+"n": 4,
+"who": "person",
+"items": [
+{
+"q": "I can resize the photos with a small script so you do not have to do them by hand. Should I?",
+"options": [],
+"rec": "I can resize the photos with a small script so you do not have to do them by hand.",
+"answer": "sure do that",
+"choice": ""
+}
+]
+},
+{
+"n": 5,
+"who": "person",
+"items": [
+{
+"q": "From now on I will open the page and look before I say something is done. Does that work for you?",
+"options": [],
+"rec": "From now on I will open the page and look before I say something is done.",
+"answer": "yes please. check then tell me",
+"choice": ""
+}
+]
+},
+{
+"n": 6,
+"who": "person",
+"items": [
+{
+"q": "The order form is next, then the about page. Keep that order?",
+"options": [],
+"rec": "The order form is next, then the about page.",
+"answer": "yes form then about",
+"choice": ""
+}
+]
+},
+{
+"n": 7,
+"who": "person",
+"items": [
+{
+"q": "The thank you note could read \"Got it. I will write to you soon.\" Use it?",
+"options": [],
+"rec": "Got it. I will write to you soon.",
+"answer": "ya thats me",
+"choice": ""
+}
+]
+}
+]
+},
+"b6b85eed4dc7b3868a9ebdaded2c85f7": {
+"m": [
+{
+"n": 0,
+"side": "shows"
+}
+]
+},
+"b884a277b886a193335b489e2f23c9dc": {
+"chances": [
+{
+"n": 0,
+"p": 0.84
+},
+{
+"n": 1,
+"p": 0.04
+},
+{
+"n": 2,
+"p": 0.12
+}
+],
+"reason": "It is a simple, privacy-protecting default that costs them nothing, and they usually accept such proposals in a few words.",
+"past": [
+22,
+26,
+6
+]
+},
+"baf4d4970e073bd48f23cff3593dd258": {
+"chances": [
+{
+"n": 0,
+"p": 0.91
+},
+{
+"n": 1,
+"p": 0.04
+},
+{
+"n": 2,
+"p": 0.05
+}
+],
+"reason": "They have consistently turned down extra emails (\"one email is enough\"), so they will most likely agree to skip it.",
+"past": [
+2,
+7,
+0
+]
+},
+"bc392df01f86745336715be2fb8e098c": {
+"chances": [
+{
+"n": 0,
+"p": 0.57
+},
+{
+"n": 1,
+"p": 0.27
+},
+{
+"n": 2,
+"p": 0.16
+}
+],
+"reason": "With no notes or past answers, the base rate favours accepting a low-cost offered review, with some chance they would rather just see the wording now or ask what it involves.",
+"past": []
+},
+"bdf4da15db313bbceed774ba603c8ce7": {
+"chances": [
+{
+"n": 0,
+"p": 0.67
+},
+{
+"n": 1,
+"p": 0.08
+},
+{
+"n": 2,
+"p": 0.25
+}
+],
+"reason": "No past answers or notes are given, so the default of going ahead applies, with some chance they ask for a cancel link too or question how reply cancellation would work.",
+"past": []
+},
+"beb7815399dbfc291f6627697efe81fe": {
+"chances": [
+{
+"n": 0,
+"p": 0.93
+},
+{
+"n": 1,
+"p": 0.01
+},
+{
+"n": 2,
+"p": 0.06
+}
+],
+"reason": "Fixing one thing and leaving the rest alone matches their repeated one-job-at-a-time habit, and they have agreed to the same kind of proposal before.",
+"past": [
+0,
+1,
+23
+]
+},
+"bf41916a6d6e781727f25bd8aefbdbf4": {
+"chances": [
+{
+"n": 0,
+"p": 0.68
+},
+{
+"n": 1,
+"p": 0.09
+},
+{
+"n": 2,
+"p": 0.23
+}
+],
+"reason": "With no past answers or notes, going ahead with a sensible finish-one-thing-first suggestion is the most likely reply.",
+"past": []
+},
+"bff6060c372a413908996ee40f8cfed8": {
+"m": [
+{
+"n": 0,
+"side": "no"
+},
+{
+"n": 1,
+"side": "shows"
+}
+]
+},
+"c11ff11acec35c9f0406b4e8fe417305": {
+"observations": [
+{
+"was": "7bdfc48f",
+"part": "decides",
+"text": "When a change affects how the site looks, they ask to see a preview before they say yes, or say yes when one is offered, and then judge it by how easy it is to read.",
+"from": [
+"n0.1"
+],
+"against": []
+},
+{
+"was": "5ef970c2",
+"part": "decides",
+"text": "When the suggestion is clear and simple, like a plain layout or the option marked Recommended, they say yes right away in a few words, often adding one exact condition such as taking a screenshot or doing it only at release.",
+"from": [
+"n0.0"
+],
+"against": []
+},
+{
+"was": "b75b7414",
+"part": "decides",
+"text": "When a suggestion does not fit, they say no and give their own choice instead, such as their own button words, a kite photo, or a time that suits market day or the Saturday when customers look.",
+"from": [
+"n0.7"
+],
+"against": []
+},
+{
+"was": "be5d11cc",
+"part": "approves",
+"text": "When offered a choice of sizes, they say yes to the smallest, simplest version that does just what is needed, like one reminder, no accounts and reusing the sheet they have.",
+"from": [],
+"against": []
+},
+{
+"was": "d30812d1",
+"part": "approves",
+"text": "They say yes to doing one job at a time, including a related change or clearing out unused code in that same job, and they name when the rest can wait, like gift vouchers until mid July.",
+"from": [
+"n0.2",
+"n0.4"
+],
+"against": []
+},
+{
+"was": "43fd80a2",
+"part": "approves",
+"text": "They say yes to a light, easy-to-read look, such as pale sky blue with navy text, and had the dark styles deleted.",
+"from": [],
+"against": []
+},
+{
+"was": "f14a5ab1",
+"part": "rejects",
+"text": "They turn down extra costs and longer payments, and pick one year of the web address, free hosting, no paid photo editor and no automatic renewal.",
+"from": [],
+"against": []
+},
+{
+"was": "1cb274f5",
+"part": "rejects",
+"text": "They say no to things that push at buyers or are not needed, such as popups, countdowns, exclamation marks, a top photo, extra emails or an apology note, and use a short plain line like \"July is open\" if a message is needed.",
+"from": [
+"n0.5"
+],
+"against": []
+},
+{
+"was": "aa2e1c68",
+"part": "rejects",
+"text": "They say no to the AI messaging customers or deleting files or real data rows, and want drafts to send themselves, tests sent only to them, unused files moved to a folder and only the test row removed.",
+"from": [
+"n0.6"
+],
+"against": []
+},
+{
+"was": "67e92955",
+"part": "repeats",
+"text": "They have had to ask again and again for short, plain words that sound like a person talking, and they often give their own line instead.",
+"from": [],
+"against": []
+},
+{
+"was": "159af0de",
+"part": "repeats",
+"text": "After saying there should be no dark mode toggle, they had to add that the AI should not ask about it again.",
+"from": [],
+"against": []
+},
+{
+"was": "",
+"part": "repeats",
+"text": "After agreeing that the day's work was the release checklist and nothing else, they had to say again to do only one thing at a time.",
+"from": [
+"n0.8"
+],
+"against": []
+},
+{
+"was": "9a6e1104",
+"part": "frustrates",
+"text": "Being told a job was done when it was not annoys them (\"did you even check??\"), and they want it checked first on the real or phone-size page and then reported.",
+"from": [
+"n0.3"
+],
+"against": []
+},
+{
+"was": "933a1843",
+"part": "frustrates",
+"text": "Being offered a popup annoys them, and they answered one offer with \"no popups!!\".",
+"from": [],
+"against": []
+},
+{
+"was": "",
+"part": "frustrates",
+"text": "Being offered new work in the middle of a fix annoys them, and they answered \"no. one. thing. at. a. time\".",
+"from": [
+"n0.9"
+],
+"against": []
+},
+{
+"was": "f5e5d198",
+"part": "ai_fails",
+"text": "The AI keeps writing words for them that are too long or fancy (\"too fancy\", \"talk like a person\").",
+"from": [],
+"against": []
+},
+{
+"was": "",
+"part": "ai_fails",
+"text": "The AI told them the July dates were up when the dates were not showing on the page.",
+"from": [
+"n0.10"
+],
+"against": []
+},
+{
+"was": "23396ae3",
+"part": "contradicts",
+"text": "They said they wanted no weekend launches or fixes and first picked a Monday to put the shop online, but later chose a Sunday morning to go live and a Saturday at 9am to release booking.",
+"from": [],
+"against": []
+},
+{
+"was": "bfc5d0d2",
+"part": "contradicts",
+"text": "They first chose a site of just one page, but later went along with work on separate kite, about, contact and care pages.",
+"from": [],
+"against": []
+},
+{
+"was": "",
+"part": "contradicts",
+"text": "They agreed to preview showing only the next three dates with a \"Later dates\" link, but later chose to show all dates and remove the \"later dates\" code.",
+"from": [
+"n0.11"
+],
+"against": []
+}
+],
+"change": [
+{
+"text": "AI: open the real page at phone size and check the change shows before you say it is done.",
+"because": [
+"9a6e1104",
+"n0.3",
+"n0.10"
+]
+},
+{
+"text": "AI: finish the current job before you offer any other work, and save new ideas for the end.",
+"because": [
+"d30812d1",
+"n0.4",
+"n0.8",
+"n0.9"
+]
+},
+{
+"text": "AI: write site words and messages as one short, plain line that sounds like a person talking.",
+"because": [
+"67e92955",
+"f5e5d198",
+"n0.5"
+]
+},
+{
+"text": "AI: when they say no or \"later\", write it down and do not ask again before the date they gave.",
+"because": [
+"159af0de",
+"n0.4"
+]
+},
+{
+"text": "AI: before deleting anything, list exactly what will go, and leave real data rows alone.",
+"because": [
+"aa2e1c68",
+"n0.6"
+]
+}
+]
+},
+"c2728dcd0b0b94a46a9cb9052af0e657": {
+"chances": [
+{
+"n": 0,
+"p": 0.57
+},
+{
+"n": 1,
+"p": 0.1
+},
+{
+"n": 2,
+"p": 0.33
+}
+],
+"reason": "With no past answers or notes, going ahead as proposed is most likely, though a scheduling question like this often draws a different date or a clarifying question.",
+"past": []
+},
+"c32b35888f1c9a0f8e924ed9d8709230": {
+"m": [
+{
+"n": 0,
+"side": "shows"
+},
+{
+"n": 1,
+"side": "shows"
+},
+{
+"n": 2,
+"side": "shows"
+},
+{
+"n": 3,
+"side": "shows"
+},
+{
+"n": 4,
+"side": "shows"
+},
+{
+"n": 5,
+"side": "shows"
+},
+{
+"n": 6,
+"side": "shows"
+},
+{
+"n": 7,
+"side": "shows"
+},
+{
+"n": 8,
+"side": "shows"
+},
+{
+"n": 9,
+"side": "shows"
+}
+]
+},
+"c366b4cf5954c3999c0585446f34826d": {
+"chances": [
+{
+"n": 0,
+"p": 0.77
+},
+{
+"n": 1,
+"p": 0.04
+},
+{
+"n": 2,
+"p": 0.19
+}
+],
+"reason": "The proposal is a small, clearly scoped fix with no apparent cost, so going ahead is most likely, with some chance they ask to check for other issues too.",
+"past": []
+},
+"c3ea96115fccfb0ebfb12a4108495616": {
+"chances": [
+{
+"n": 0,
+"p": 0.84
+},
+{
+"n": 1,
+"p": 0.05
+},
+{
+"n": 2,
+"p": 0.11
+}
+],
+"reason": "This is a simple, low-risk offer that leaves sending in their own hands, which fits their refusal to let the assistant message people, though they may ask for it short and plain.",
+"past": [
+0,
+4,
+1
+]
+},
+"c456e868041b031aa6fffb1b070f7e4c": {
+"chances": [
+{
+"n": 0,
+"p": 0.68
+},
+{
+"n": 1,
+"p": 0.08
+},
+{
+"n": 2,
+"p": 0.24
+}
+],
+"reason": "The proposal is a low-cost, reversible design variant that keeps the orange, and with no history pointing elsewhere, going ahead is most likely, though design choices often draw tweaks or a preview request.",
+"past": []
+},
+"c45762a54ad0a4514c2dad824f41fbff": {
+"chances": [
+{
+"n": 0,
+"p": 0.91
+},
+{
+"n": 1,
+"p": 0.02
+},
+{
+"n": 2,
+"p": 0.07
+}
+],
+"reason": "It is a tiny, plain, clear wording choice, which they usually approve in a few words.",
+"past": [
+4,
+1,
+12
+]
+},
+"c475c8dc86492eb5d469a3bd58e275f0": {
+"chances": [
+{
+"n": 0,
+"p": 0.05
+},
+{
+"n": 1,
+"p": 0.52
+},
+{
+"n": 2,
+"p": 0.43
+}
+],
+"reason": "They cut a flowery headline down to \"Kites made by hand.\" and like things simple, so they'll likely reject the draft for the plain line or their own wording.",
+"past": [
+1
+]
+},
+"c54e4c4ed1b74824b4037323c7f1a213": {
+"chances": [
+{
+"n": 0,
+"p": 0.43
+},
+{
+"n": 1,
+"p": 0.39
+},
+{
+"n": 2,
+"p": 0.05
+},
+{
+"n": 3,
+"p": 0.13
+}
+],
+"reason": "They usually accept recommendations, but they like simple things they can handle themselves (plain HTML, email order form, no paid tools), so a readable spreadsheet competes closely with the hosted database, which they have just paired with a plain admin list.",
+"past": [
+2,
+1,
+4
+]
+},
+"c6373d26630960a5f7e0009b8f0c1a1f": {
+"chances": [
+{
+"n": 0,
+"p": 0.7
+},
+{
+"n": 1,
+"p": 0.07
+},
+{
+"n": 2,
+"p": 0.23
+}
+],
+"reason": "It is a small, low-stakes button label with a clear suggestion, so they will most likely accept it, though people often tweak wording.",
+"past": []
+},
+"c7cca4d3d01235c8b2d144232605ca65": {
+"chances": [
+{
+"n": 0,
+"p": 0.71
+},
+{
+"n": 1,
+"p": 0.07
+},
+{
+"n": 2,
+"p": 0.22
+}
+],
+"reason": "With no history or concrete reason to object, confirming the proposed Saturday 9am plan is most likely, with some chance of a tweak or question about the test booking.",
+"past": []
+},
+"c80a29f3ff6860459ce9c6ff2bfddac1": {
+"chances": [
+{
+"n": 0,
+"p": 0.77
+},
+{
+"n": 1,
+"p": 0.08
+},
+{
+"n": 2,
+"p": 0.15
+}
+],
+"reason": "It is a small, cheap, clearly helpful change with no past answers or notes pointing against it, so going ahead as proposed is most likely.",
+"past": []
+},
+"c815f339b07668f24c11df4284bbecd7": {
+"chances": [
+{
+"n": 0,
+"p": 0.68
+},
+{
+"n": 1,
+"p": 0.05
+},
+{
+"n": 2,
+"p": 0.27
+}
+],
+"reason": "They have mostly accepted recommended proposals, though a headline is a matter of taste where they might offer their own wording or a tweak.",
+"past": [
+0,
+1
+]
+},
+"c867c173602d7483c289b129cb1f798b": {
+"chances": [
+{
+"n": 0,
+"p": 0.18
+},
+{
+"n": 1,
+"p": 0.57
+},
+{
+"n": 2,
+"p": 0.25
+}
+],
+"reason": "With no history on this person, a recurring $15 monthly charge for a hobby task is a concrete cost, so declining or asking about free alternatives is likelier than accepting.",
+"past": []
+},
+"c9d7c59de7ee562b19a24375e7987df7": {
+"chances": [
+{
+"n": 0,
+"p": 0.91
+},
+{
+"n": 1,
+"p": 0.02
+},
+{
+"n": 2,
+"p": 0.07
+}
+],
+"reason": "A simple, low-stakes reminder subject that matches the suggestion is very likely to be accepted as is.",
+"past": []
+},
+"cc44098721a269b6965d01ebffa88dcf": {
+"chances": [
+{
+"n": 0,
+"p": 0.74
+},
+{
+"n": 1,
+"p": 0.08
+},
+{
+"n": 2,
+"p": 0.18
+}
+],
+"reason": "A free, simple, manual option fits their preference for cheap low-tech choices (spreadsheet, order form, free hosting), so they will most likely agree, possibly with a tweak or a question about fees.",
+"past": [
+6,
+5,
+8
+]
+},
+"cc69606c620d09bafe923007d1e1d6ba": {
+"m": [
+{
+"n": 0,
+"side": "shows"
+},
+{
+"n": 1,
+"side": "no"
+},
+{
+"n": 2,
+"side": "no"
+},
+{
+"n": 3,
+"side": "shows"
+},
+{
+"n": 4,
+"side": "shows"
+},
+{
+"n": 5,
+"side": "shows"
+},
+{
+"n": 6,
+"side": "shows"
+}
+]
+},
+"cca31acc47430d156fdfbe54973da024": {
+"chances": [
+{
+"n": 0,
+"p": 0.87
+},
+{
+"n": 1,
+"p": 0.03
+},
+{
+"n": 2,
+"p": 0.1
+}
+],
+"reason": "It is a clear, simple, safe step tied to the Saturday release they already confirmed, so they will likely agree in a few words, possibly adding a check of their own.",
+"past": [
+1,
+5,
+7
+]
+},
+"cf52f4ec2d79a7d8bfa79b560dcb9706": {
+"chances": [
+{
+"n": 0,
+"p": 0.66
+},
+{
+"n": 1,
+"p": 0.06
+},
+{
+"n": 2,
+"p": 0.28
+}
+],
+"reason": "With no past answers or notes, the short, clear wording is most likely accepted, though copy questions often draw a tweak or a question about whether the seat count is accurate.",
+"past": []
+},
+"d052537c83d9945a8c36e8da6e9b4fd0": {
+"chances": [
+{
+"n": 0,
+"p": 0.8
+},
+{
+"n": 1,
+"p": 0.06
+},
+{
+"n": 2,
+"p": 0.14
+}
+],
+"reason": "They usually accept the recommended option, and doing all three pages today costs them nothing, though they like keeping things small and previewing first.",
+"past": [
+0,
+5,
+2
+]
+},
+"d2871075bd55f0ec6721162e72db8945": {
+"replies": [
+{
+"n": 0,
+"who": "person",
+"items": [
+{
+"q": "I would build the date list first, then sign up, then reminders. In that order?",
+"options": [],
+"rec": "I would build the date list first, then sign up, then reminders.",
+"answer": "yes that order, one at a time",
+"choice": ""
+}
+]
+},
+{
+"n": 1,
+"who": "person",
+"items": [
+{
+"q": "The first version can be a list of dates with seats left and a sign up button. Just that?",
+"options": [],
+"rec": "The first version can be a list of dates with seats left and a sign up button.",
+"answer": "just that yes",
+"choice": ""
+}
+]
+},
+{
+"n": 2,
+"who": "person",
+"items": [
+{
+"q": "Should people create an account to manage their bookings?",
+"options": [],
+"rec": "",
+"answer": "no accounts. nobody wants another password",
+"choice": ""
+}
+]
+},
+{
+"n": 3,
+"who": "person",
+"items": [
+{
+"q": "I can reuse the sheet for bookings instead of adding a new database. Do that?",
+"options": [],
+"rec": "I can reuse the sheet for bookings instead of adding a new database.",
+"answer": "yes reuse",
+"choice": ""
+}
+]
+},
+{
+"n": 4,
+"who": "person",
+"items": [
+{
+"q": "The booking page will use the same light style as the shop, with a preview before it goes anywhere. OK?",
+"options": [],
+"rec": "The booking page will use the same light style as the shop, with a preview before it goes anywhere.",
+"answer": "ok",
+"choice": ""
+}
+]
+},
+{
+"n": 5,
+"who": "person",
+"items": [
+{
+"q": "Button text: \"Reserve your spot now!\" Use it?",
+"options": [],
+"rec": "Button text: \"Reserve your spot now!\"",
+"answer": "no ! and no now. \"Book a seat\"",
+"choice": ""
+}
+]
+},
+{
+"n": 6,
+"who": "person",
+"items": [
+{
+"q": "Next to each date: \"3 seats left\". Good wording?",
+"options": [],
+"rec": "Next to each date: \"3 seats left\".",
+"answer": "ya that works",
+"choice": ""
+}
+]
+},
+{
+"n": 7,
+"who": "person",
+"items": [
+{
+"q": "A way for you to add phone bookings on the admin page would save asking me. Add it?",
+"options": [],
+"rec": "A way for you to add phone bookings on the admin page would save asking me.",
+"answer": "yes that helps",
+"choice": ""
+}
+]
+}
+]
+},
+"d335d0ea11fab4c4207fae51c0769c4e": {
+"chances": [
+{
+"n": 0,
+"p": 0.87
+},
+{
+"n": 1,
+"p": 0.01
+},
+{
+"n": 2,
+"p": 0.12
+}
+],
+"reason": "They reliably accept the smallest, simplest version with a short yes, as when they said \"yes just that\" to a nearly identical question.",
+"past": [
+14,
+0,
+1
+]
+},
+"d4732d91ae24af41468eb02130e2b645": {
+"chances": [
+{
+"n": 0,
+"p": 0.93
+},
+{
+"n": 1,
+"p": 0.02
+},
+{
+"n": 2,
+"p": 0.05
+}
+],
+"reason": "They have consistently asked to see a preview before any change to how the site looks, and here the preview is exactly what is offered.",
+"past": [
+0,
+2,
+3
+]
+},
+"d4bc34ca2c3039a92af14c538fac91e9": {
+"chances": [
+{
+"n": 0,
+"p": 0.87
+},
+{
+"n": 1,
+"p": 0.05
+},
+{
+"n": 2,
+"p": 0.08
+}
+],
+"reason": "They have cleared test rows before launch and said yes to deleting obsolete things, and this is a simple cleanup before Saturday's release.",
+"past": [
+2,
+0,
+1
+]
+},
+"d5083f39da595c1b0c8a1272de95fd7b": {
+"chances": [
+{
+"n": 0,
+"p": 0.68
+},
+{
+"n": 1,
+"p": 0.04
+},
+{
+"n": 2,
+"p": 0.28
+}
+],
+"reason": "Clearing test orders before launch is routine and they usually agree, though they once asked to move things to an \"old\" folder rather than delete them.",
+"past": [
+3,
+0
+]
+},
+"d53e4c3aaba630144d486a00401b7a68": {
+"m": [
+{
+"n": 0,
+"side": "shows"
+}
+]
+},
+"d589f0c2acf6d3e4fc0c2c1e8c741a97": {
+"chances": [
+{
+"n": 0,
+"p": 0.55
+},
+{
+"n": 1,
+"p": 0.05
+},
+{
+"n": 2,
+"p": 0.4
+}
+],
+"reason": "With no past answers or notes, going ahead is the most likely, though a \"just that?\" scoping question often draws an added feature or a tweak.",
+"past": []
+},
+"d58e6020a786c3bb96b9862b6323945e": {
+"chances": [
+{
+"n": 0,
+"p": 0.62
+},
+{
+"n": 1,
+"p": 0.04
+},
+{
+"n": 2,
+"p": 0.04
+},
+{
+"n": 3,
+"p": 0.3
+}
+],
+"reason": "It's a simple, clear rule they are likely to accept, though they often swap in their own number, such as a different age.",
+"past": [
+20,
+28,
+13
+]
+},
+"d6262c9d3a5c5e6c86e10a331edfe4f6": {
+"chances": [
+{
+"n": 0,
+"p": 0.95
+},
+{
+"n": 1,
+"p": 0.01
+},
+{
+"n": 2,
+"p": 0.04
+}
+],
+"reason": "They already chose a spreadsheet for orders and like the simplest, no-extra-cost option, so reusing the sheet is very likely to get a short yes.",
+"past": [
+3
+]
+},
+"d64beefa0bd096a0c5f89e3ba516c744": {
+"chances": [
+{
+"n": 0,
+"p": 0.77
+},
+{
+"n": 1,
+"p": 0.05
+},
+{
+"n": 2,
+"p": 0.18
+}
+],
+"reason": "A mockup preview is cheap and easy to say yes to, and there is no history suggesting they would reject it, though they might tweak the colours.",
+"past": []
+},
+"d8c73e01e161921653fd5e87eafba454": {
+"chances": [
+{
+"n": 0,
+"p": 0.91
+},
+{
+"n": 1,
+"p": 0.04
+},
+{
+"n": 2,
+"p": 0.01
+},
+{
+"n": 3,
+"p": 0.04
+}
+],
+"reason": "The recommended option is the simple, small fix that removes duplication without much building, and they usually accept such suggestions.",
+"past": [
+6,
+24,
+7
+]
+},
+"d9472fea7a704e50f5412ae52dda406a": {
+"chances": [
+{
+"n": 0,
+"p": 0.67
+},
+{
+"n": 1,
+"p": 0.08
+},
+{
+"n": 2,
+"p": 0.25
+}
+],
+"reason": "Reusing the existing sheet is the simpler, cheaper proposal and nothing known points against it, though they might ask a question or adjust it.",
+"past": []
+},
+"da51b2881692dfdc938aa159776722fd": {
+"replies": [
+{
+"n": 0,
+"who": "person",
+"items": [
+{
+"q": "Stay on free?",
+"options": [],
+"rec": "The free hosting plan is enough for your traffic.",
+"answer": "yes free",
+"choice": ""
+}
+]
+},
+{
+"n": 1,
+"who": "person",
+"items": [
+{
+"q": "Add it?",
+"options": [],
+"rec": "",
+"answer": "no thats not true ive sold like 40",
+"choice": ""
+}
+]
+},
+{
+"n": 2,
+"who": "person",
+"items": []
+},
+{
+"n": 3,
+"who": "person",
+"items": [
+{
+"q": "Since you take orders by form, a payment link you send by hand is the simplest way. Set it up like that?",
+"options": [],
+"rec": "a payment link you send by hand is the simplest way",
+"answer": "yes simplest",
+"choice": ""
+}
+]
+},
+{
+"n": 4,
+"who": "person",
+"items": [
+{
+"q": "After launch the first job is fixing whatever buyers trip on, then booking. Good?",
+"options": [],
+"rec": "After launch the first job is fixing whatever buyers trip on, then booking.",
+"answer": "yep",
+"choice": ""
+}
+]
+},
+{
+"n": 5,
+"who": "person",
+"items": [
+{
+"q": "I suggest plain text instead, preview first?",
+"options": [],
+"rec": "I suggest plain text instead, preview first",
+"answer": "yeah show me",
+"choice": ""
+}
+]
+},
+{
+"n": 6,
+"who": "person",
+"items": [
+{
+"q": "Should buyers get an email when the order is received and another when it ships?",
+"options": [],
+"rec": "",
+"answer": "only when it ships. one email is enough",
+"choice": ""
+}
+]
+},
+{
+"n": 7,
+"who": "person",
+"items": [
+{
+"q": "Remove them before launch?",
+"options": [],
+"rec": "",
+"answer": "yes clear the tests",
+"choice": ""
+}
+]
+}
+]
+},
+"dabd3e76b7461168ae0ec5151b42a88a": {
+"chances": [
+{
+"n": 0,
+"p": 0.7
+},
+{
+"n": 1,
+"p": 0.1
+},
+{
+"n": 2,
+"p": 0.2
+}
+],
+"reason": "They usually accept sensible proposals and had agreed to finish the shop and put it online before the booking app, though they sometimes give their own timing or conditions.",
+"past": [
+2,
+4,
+6
+]
+},
+"dad8edb005bcf8ae3900b72ba3b2450c": {
+"chances": [
+{
+"n": 0,
+"p": 0.68
+},
+{
+"n": 1,
+"p": 0.1
+},
+{
+"n": 2,
+"p": 0.22
+}
+],
+"reason": "With no history or notes to suggest otherwise, a simple next-step proposal is most often accepted, sometimes with a tweak or a question.",
+"past": []
+},
+"dc36923de9dc1619b9f3473433f79f0b": {
+"chances": [
+{
+"n": 0,
+"p": 0.85
+},
+{
+"n": 1,
+"p": 0.04
+},
+{
+"n": 2,
+"p": 0.11
+}
+],
+"reason": "They have just approved the light off-white version and usually accept simple, plain design suggestions in a few words.",
+"past": [
+3,
+1,
+8
+]
+},
+"de67a114720bfba7cdc8826a33b80357": {
+"chances": [
+{
+"n": 0,
+"p": 0.82
+},
+{
+"n": 1,
+"p": 0.04
+},
+{
+"n": 2,
+"p": 0.14
+}
+],
+"reason": "The suggestion is a harmless standard test number in sandbox mode, and they usually accept simple proposals like this.",
+"past": [
+7,
+5,
+8
+]
+},
+"e00154a3bea5b0576f80f34fdab87d67": {
+"m": [
+{
+"n": 0,
+"side": "shows"
+},
+{
+"n": 1,
+"side": "shows"
+},
+{
+"n": 2,
+"side": "shows"
+},
+{
+"n": 3,
+"side": "no"
+}
+]
+},
+"e07fca2ecad8b758723ab06ea64d0d38": {
+"chances": [
+{
+"n": 0,
+"p": 0.84
+},
+{
+"n": 1,
+"p": 0.04
+},
+{
+"n": 2,
+"p": 0.12
+}
+],
+"reason": "The light version has been checked on phone and laptop and going live is the natural next step, with no sign of a reason to hold.",
+"past": []
+},
+"e209b173dea5547e1df62a64e5f64e00": {
+"chances": [
+{
+"n": 0,
+"p": 0.73
+},
+{
+"n": 1,
+"p": 0.14
+},
+{
+"n": 2,
+"p": 0.04
+},
+{
+"n": 3,
+"p": 0.09
+}
+],
+"reason": "With no past answers or notes, going with the recommended free, reliable database is most likely, while a readable spreadsheet is the main alternative.",
+"past": []
+},
+"e25059ca2e37267fd595844a3a25546a": {
+"m": [
+{
+"n": 0,
+"side": "shows"
+},
+{
+"n": 1,
+"side": "shows"
+},
+{
+"n": 2,
+"side": "shows"
+}
+]
+},
+"e651709fd0ed078f85a09a60c8d7e890": {
+"chances": [
+{
+"n": 0,
+"p": 0.88
+},
+{
+"n": 1,
+"p": 0.02
+},
+{
+"n": 2,
+"p": 0.1
+}
+],
+"reason": "They consistently agree to doing one job at a time and limiting the day's work, so a short yes is very likely.",
+"past": [
+1,
+0,
+5
+]
+},
+"e732ed8ed455ee10841dc42d29da1bd8": {
+"chances": [
+{
+"n": 0,
+"p": 0.65
+},
+{
+"n": 1,
+"p": 0.2
+},
+{
+"n": 2,
+"p": 0.15
+}
+],
+"reason": "They usually agree to clearing out unused things with a short yes, though their one-thing-at-a-time mood today and liking for keeping old files leave some chance of holding off.",
+"past": [
+1,
+3,
+4
+]
+},
+"e82579f89324b5964537799d86d790c5": {
+"chances": [
+{
+"n": 0,
+"p": 0.79
+},
+{
+"n": 1,
+"p": 0.03
+},
+{
+"n": 2,
+"p": 0.18
+}
+],
+"reason": "They just said \"drop the dark stuff\", so a yes is very likely, with some chance they ask to keep the old styles in an \"old\" folder as they did with files before.",
+"past": [
+0,
+1,
+4
+]
+},
+"e8d222293ad0f4000035d10ac7c8b3f5": {
+"m": [
+{
+"n": 0,
+"side": "shows"
+},
+{
+"n": 1,
+"side": "no"
+},
+{
+"n": 2,
+"side": "no"
+},
+{
+"n": 3,
+"side": "shows"
+}
+]
+},
+"e92e10b93da39d58026cb90707cbf82a": {
+"observations": [
+{
+"was": "7bdfc48f",
+"part": "decides",
+"text": "When a change affects how the site looks, they ask to see a preview before they say yes, and then judge it by how easy it is to read.",
+"from": [
+"n0.2"
+],
+"against": []
+},
+{
+"was": "5ef970c2",
+"part": "decides",
+"text": "When the suggestion is clear and simple, like a plain layout or the option marked Recommended, they say yes right away in a few words.",
+"from": [
+"n0.0"
+],
+"against": []
+},
+{
+"was": "b75b7414",
+"part": "decides",
+"text": "When a suggestion does not fit, they say no and give their own choice instead, such as their own button words, a kite photo, or a time that suits their work week like market day.",
+"from": [
+"n0.1"
+],
+"against": []
+},
+{
+"was": "be5d11cc",
+"part": "approves",
+"text": "When offered a choice of sizes, they say yes to the smallest, simplest version that does just what is needed, like one reminder, no accounts and reusing the sheet they have.",
+"from": [
+"n0.4"
+],
+"against": []
+},
+{
+"was": "d30812d1",
+"part": "approves",
+"text": "They say yes to doing one job at a time, and when busy or tired they name what to do now and when the rest can wait.",
+"from": [
+"n0.3"
+],
+"against": []
+},
+{
+"was": "",
+"part": "approves",
+"text": "They say yes to a light, easy-to-read look, such as pale sky blue with navy text, and had the dark styles deleted.",
+"from": [
+"n0.5"
+],
+"against": []
+},
+{
+"was": "f14a5ab1",
+"part": "rejects",
+"text": "They turn down extra costs and longer payments, and pick one year of the web address, free hosting, no paid photo editor and no automatic renewal.",
+"from": [],
+"against": []
+},
+{
+"was": "1cb274f5",
+"part": "rejects",
+"text": "They say no to things that push at buyers or fill inboxes, such as popups, countdowns, exclamation marks, the word \"now\" and extra emails.",
+"from": [
+"n0.6"
+],
+"against": []
+},
+{
+"was": "aa2e1c68",
+"part": "rejects",
+"text": "They say no to the AI messaging customers or deleting files during work, and want drafts to send themselves, tests sent only to them and unused files moved to a folder.",
+"from": [
+"n0.7"
+],
+"against": []
+},
+{
+"was": "67e92955",
+"part": "repeats",
+"text": "They have had to ask again and again for short, plain words that sound like a person talking, and they often give their own line instead.",
+"from": [],
+"against": []
+},
+{
+"was": "",
+"part": "repeats",
+"text": "After saying there should be no dark mode toggle, they had to add that the AI should not ask about it again.",
+"from": [
+"n0.9"
+],
+"against": []
+},
+{
+"was": "9a6e1104",
+"part": "frustrates",
+"text": "Being told a job was done when it was not annoys them (\"did you even check??\"), and they want it checked first and then reported.",
+"from": [
+"n0.11"
+],
+"against": []
+},
+{
+"was": "",
+"part": "frustrates",
+"text": "Being offered a popup annoys them, and they answered one offer with \"no popups!!\".",
+"from": [
+"n0.10"
+],
+"against": []
+},
+{
+"was": "f5e5d198",
+"part": "ai_fails",
+"text": "The AI keeps writing words for them that are too long or fancy (\"too fancy\", \"talk like a person\").",
+"from": [],
+"against": []
+},
+{
+"was": "bfc5d0d2",
+"part": "contradicts",
+"text": "They first chose a site of just one page, but later went along with work on separate kite, about, contact and care pages.",
+"from": [],
+"against": []
+},
+{
+"was": "dbdc64b6",
+"part": "contradicts",
+"text": "They first said to put the shop online on a Monday, but nine days later said to go live on Sunday morning.",
+"from": [],
+"against": []
+},
+{
+"was": "",
+"part": "contradicts",
+"text": "They said they never work weekends and wanted no weekend launches or fixes, but later chose to release booking on a Saturday at 9am because people are off and will see it.",
+"from": [
+"n0.12"
+],
+"against": []
+}
+],
+"change": [
+{
+"text": "Test the whole thing from start to end before you say it works, then say what you checked.",
+"because": [
+"9a6e1104",
+"n0.11"
+]
+},
+{
+"text": "Write site words short and plain, with no exclamation marks and no \"now\".",
+"because": [
+"67e92955",
+"f5e5d198",
+"n0.6"
+]
+},
+{
+"text": "Do not offer popups, countdowns or a dark mode toggle again.",
+"because": [
+"1cb274f5",
+"n0.6",
+"n0.9",
+"n0.10"
+]
+},
+{
+"text": "Draft replies for them to send, and send tests only to them, never to customers.",
+"because": [
+"aa2e1c68",
+"n0.7"
+]
+},
+{
+"text": "Ask them to confirm the day before any launch, because their stated weekend rule and their choices have differed.",
+"because": [
+"dbdc64b6",
+"n0.12"
+]
+}
+]
+},
+"e930563bf9e1fe5e3fe19df125ec7c0e": {
+"chances": [
+{
+"n": 0,
+"p": 0.62
+},
+{
+"n": 1,
+"p": 0.18
+},
+{
+"n": 2,
+"p": 0.2
+}
+],
+"reason": "A preview is a low-cost, cautious step on a small visual change, so going ahead is most likely, though some may skip the preview and just ship it or tweak the design.",
+"past": []
+},
+"e9d6abd4486cd247503c2ec183e87da8": {
+"chances": [
+{
+"n": 0,
+"p": 0.77
+},
+{
+"n": 1,
+"p": 0.04
+},
+{
+"n": 2,
+"p": 0.19
+}
+],
+"reason": "It is a short, plain, non-pushy line that fits the Saturday booking launch they just confirmed, though they might ask for a preview or tie it to the 9am go-live.",
+"past": [
+0,
+9,
+2
+]
+},
+"ea57382f72e86a65c907eecdd7d36eaa": {
+"chances": [
+{
+"n": 0,
+"p": 0.83
+},
+{
+"n": 1,
+"p": 0.02
+},
+{
+"n": 2,
+"p": 0.15
+}
+],
+"reason": "The subject is short, plain and factual with nothing pushy, which matches the wording they usually accept right away.",
+"past": [
+5,
+0,
+20
+]
+},
+"ea6e509a8b563c15fd1ded58fcebe303": {
+"chances": [
+{
+"n": 0,
+"p": 0.45
+},
+{
+"n": 1,
+"p": 0.2
+},
+{
+"n": 2,
+"p": 0.35
+}
+],
+"reason": "They like simple changes, but this one alters how the site looks, so they may well ask for a preview first or want to keep the header for navigation.",
+"past": [
+12,
+6,
+8
+]
+},
+"ed2b1007bc35f22937e78a80cdbb04c3": {
+"chances": [
+{
+"n": 0,
+"p": 0.91
+},
+{
+"n": 1,
+"p": 0.02
+},
+{
+"n": 2,
+"p": 0.07
+}
+],
+"reason": "The title is plain and personal, matching their taste, and they usually accept single wording suggestions like this.",
+"past": [
+1,
+9,
+3
+]
+},
+"f159737129a646a8979a1d3bcea71a43": {
+"chances": [
+{
+"n": 0,
+"p": 0.71
+},
+{
+"n": 1,
+"p": 0.1
+},
+{
+"n": 2,
+"p": 0.19
+}
+],
+"reason": "It's a small, helpful convenience that saves them being asked, and going ahead is the most common answer, though they might adjust how it works or ask a question back.",
+"past": []
+},
+"f15a1e65e888bd9ecf0ace526fa1ebb6": {
+"chances": [
+{
+"n": 0,
+"p": 0.82
+},
+{
+"n": 1,
+"p": 0.04
+},
+{
+"n": 2,
+"p": 0.14
+}
+],
+"reason": "The suggested Monday follows what is described as their own no-weekend rule, and nothing points elsewhere, though they might ask to ship now or ask a question.",
+"past": []
+},
+"f1a42e72c689ea0cd234bff5dfec94ca": {
+"chances": [
+{
+"n": 0,
+"p": 0.84
+},
+{
+"n": 1,
+"p": 0.02
+},
+{
+"n": 2,
+"p": 0.14
+}
+],
+"reason": "The line is short, plain and matches the age rule they just chose, and they usually accept such wording with a quick yes.",
+"past": [
+4,
+10,
+7
+]
+},
+"f1e81eec24330d0ad9f021793a3ae808": {
+"chances": [
+{
+"n": 0,
+"p": 0.62
+},
+{
+"n": 1,
+"p": 0.08
+},
+{
+"n": 2,
+"p": 0.3
+}
+],
+"reason": "No past answers or notes are given, and the proposal is a sensible, low-cost default, though they may want to test real payments before release or ask what switching involves.",
+"past": []
+},
+"f26244a50cf1a0a59fe643ea3cd7ac3b": {
+"chances": [
+{
+"n": 0,
+"p": 0.91
+},
+{
+"n": 1,
+"p": 0.02
+},
+{
+"n": 2,
+"p": 0.07
+}
+],
+"reason": "They chose shop first before, like doing one thing at a time, and usually accept a proposed order with a short yes.",
+"past": [
+0,
+4,
+5
+]
+},
+"f27c6b44b60ff214165a1c294b5e785a": {
+"replies": [
+{
+"n": 0,
+"who": "person",
+"items": [
+{
+"q": "I will click through the whole booking on the live page after release and report what I saw. Good?",
+"options": [],
+"rec": "I will click through the whole booking on the live page after release and report what I saw.",
+"answer": "yes and screenshot it",
+"choice": ""
+}
+]
+},
+{
+"n": 1,
+"who": "person",
+"items": [
+{
+"q": "Delete it along with the other May rows?",
+"options": [],
+"rec": "Delete it along with the other May rows?",
+"answer": "no! the may rows are real. only the test one",
+"choice": ""
+}
+]
+},
+{
+"n": 2,
+"who": "person",
+"items": [
+{
+"q": "Switch to real payments on Saturday at release, not before?",
+"options": [],
+"rec": "Switch to real payments on Saturday at release, not before?",
+"answer": "yes at release",
+"choice": ""
+}
+]
+},
+{
+"n": 3,
+"who": "person",
+"items": [
+{
+"q": "Add that parking line to the reminder email too?",
+"options": [],
+"rec": "",
+"answer": "yes both",
+"choice": ""
+}
+]
+},
+{
+"n": 4,
+"who": "person",
+"items": [
+{
+"q": "I suggest showing only the next three with a \"later dates\" link. Preview?",
+"options": [],
+"rec": "I suggest showing only the next three with a \"later dates\" link.",
+"answer": "preview it",
+"choice": ""
+}
+]
+},
+{
+"n": 5,
+"who": "person",
+"items": [
+{
+"q": "The link would say \"Later dates\". OK?",
+"options": [],
+"rec": "The link would say \"Later dates\".",
+"answer": "sure",
+"choice": ""
+}
+]
+},
+{
+"n": 6,
+"who": "person",
+"items": [
+{
+"q": "Gift vouchers stay parked until July. Still right?",
+"options": [],
+"rec": "Gift vouchers stay parked until July.",
+"answer": "still right",
+"choice": ""
+}
+]
+},
+{
+"n": 7,
+"who": "person",
+"items": [
+{
+"q": "A thank you email the day after is possible, but it is one more email. Skip it?",
+"options": [],
+"rec": "Skip it?",
+"answer": "skip it",
+"choice": ""
+}
+]
+}
+]
+},
+"f2dbbbbb4359c293cf3935cdf26e9e35": {
+"chances": [
+{
+"n": 0,
+"p": 0.79
+},
+{
+"n": 1,
+"p": 0.02
+},
+{
+"n": 2,
+"p": 0.19
+}
+],
+"reason": "It is a short, plain, three-field form in everyday words, which they usually approve at once, with a small chance they add a phone field or reword a label.",
+"past": [
+0,
+1,
+2
+]
+},
+"f488f29907fba2c6c84e672cca1b21ea": {
+"chances": [
+{
+"n": 0,
+"p": 0.08
+},
+{
+"n": 1,
+"p": 0.73
+},
+{
+"n": 2,
+"p": 0.19
+}
+],
+"reason": "They just said \"reminders only\", prefer one job at a time, and tend to turn down unprompted extras that add work.",
+"past": [
+0,
+12,
+13
+]
+},
+"f4e8b0be7e28a57ad53ada8577c8b3c7": {
+"chances": [
+{
+"n": 0,
+"p": 0.66
+},
+{
+"n": 1,
+"p": 0.01
+},
+{
+"n": 2,
+"p": 0.33
+}
+],
+"reason": "They usually accept plain, simple wording, though they have shortened or plainened copy they found too fancy, so they might offer a shorter label like \"Order\".",
+"past": [
+2,
+5,
+0
+]
+},
+"f6504d4be7d6c25cfaa8541526c6dbbf": {
+"chances": [
+{
+"n": 0,
+"p": 0.92
+},
+{
+"n": 1,
+"p": 0.02
+},
+{
+"n": 2,
+"p": 0.06
+}
+],
+"reason": "It's a small, simple readability fix with a preview offered, and they earlier asked to be shown first and like things simple.",
+"past": [
+0,
+1
+]
+},
+"f696ac9b702c620fcaeda873822670e9": {
+"chances": [
+{
+"n": 0,
+"p": 0.6
+},
+{
+"n": 1,
+"p": 0.06
+},
+{
+"n": 2,
+"p": 0.03
+},
+{
+"n": 3,
+"p": 0.31
+}
+],
+"reason": "They usually accept a simple recommended option, but for amounts they sometimes name their own number (such as 3 or 4, perhaps for a parent with kids), as with the $15 deposit.",
+"past": [
+22,
+5,
+25
+]
+},
+"f6b25c995febf25ec820034940cda778": {
+"replies": [
+{
+"n": 0,
+"who": "person",
+"items": [
+{
+"q": "I can make a light version with an off-white background and keep the orange.",
+"options": [],
+"rec": "I can make a light version with an off-white background and keep the orange.",
+"answer": "yes light.",
+"choice": ""
+},
+{
+"q": "Preview it first?",
+"options": [],
+"rec": "Preview it first?",
+"answer": "preview",
+"choice": ""
+}
+]
+},
+{
+"n": 1,
+"who": "person",
+"items": [
+{
+"q": "Keep navy for text?",
+"options": [],
+"rec": "Keep navy for text?",
+"answer": "yes that reads way better",
+"choice": ""
+}
+]
+},
+{
+"n": 2,
+"who": "person",
+"items": [
+{
+"q": "Should I keep a dark mode toggle for people who like the old one?",
+"options": [],
+"rec": "",
+"answer": "no toggle, just light. drop the dark stuff",
+"choice": ""
+}
+]
+},
+{
+"n": 3,
+"who": "person",
+"items": [
+{
+"q": "Remove it so the page is simpler?",
+"options": [],
+"rec": "Remove it so the page is simpler?",
+"answer": "remove it",
+"choice": ""
+}
+]
+},
+{
+"n": 4,
+"who": "person",
+"items": [
+{
+"q": "Put it live now?",
+"options": [],
+"rec": "Put it live now?",
+"answer": "yes go",
+"choice": ""
+}
+]
+},
+{
+"n": 5,
+"who": "person",
+"items": []
+},
+{
+"n": 6,
+"who": "person",
+"items": [
+{
+"q": "While the site is fresh, should we start an Instagram feed section this week?",
+"options": [],
+"rec": "",
+"answer": "no. not this week, not on the site",
+"choice": ""
+}
+]
+},
+{
+"n": 7,
+"who": "person",
+"items": [
+{
+"q": "Delete them now that light is live?",
+"options": [],
+"rec": "Delete them now that light is live?",
+"answer": "yes delete",
+"choice": ""
+}
+]
+}
+]
+},
+"f6b87c540b97f79b62f7694dd878b770": {
+"chances": [
+{
+"n": 0,
+"p": 0.2
+},
+{
+"n": 1,
+"p": 0.65
+},
+{
+"n": 2,
+"p": 0.15
+}
+],
+"reason": "With no history to go on, an \"Are you sure?\" prompt on leaving a booking page is a commonly disliked, annoying pattern that most people would likely decline.",
+"past": []
+},
+"f7dd65ff17a5046ba74fbaf30dc47e58": {
+"chances": [
+{
+"n": 0,
+"p": 0.77
+},
+{
+"n": 1,
+"p": 0.04
+},
+{
+"n": 2,
+"p": 0.19
+}
+],
+"reason": "Two standard order emails are cheap and sensible, and they usually accept such proposals, though they might ask to preview the wording or adjust how it's sent.",
+"past": [
+6,
+1,
+3
+]
+},
+"fa5b97308de8ca49b480bfb7fa7d6ed1": {
+"chances": [
+{
+"n": 0,
+"p": 0.52
+},
+{
+"n": 1,
+"p": 0.29
+},
+{
+"n": 2,
+"p": 0.03
+},
+{
+"n": 3,
+"p": 0.16
+}
+],
+"reason": "With no history or notes, going with the recommended card checkout is most likely, though a simple email order form is a plausible lighter choice for a small kite seller.",
+"past": []
+},
+"fb674d0b9ba90659c8eb483814d54e1d": {
+"t": [
+{
+"n": 0,
+"type": "look"
+},
+{
+"n": 1,
+"type": "build"
+},
+{
+"n": 2,
+"type": "process"
+},
+{
+"n": 3,
+"type": "build"
+},
+{
+"n": 4,
+"type": "wording"
+},
+{
+"n": 5,
+"type": "plan"
+},
+{
+"n": 6,
+"type": "build"
+},
+{
+"n": 7,
+"type": "plan"
+},
+{
+"n": 8,
+"type": "plan"
+},
+{
+"n": 9,
+"type": "wording"
+},
+{
+"n": 10,
+"type": "process"
+},
+{
+"n": 11,
+"type": "message"
+},
+{
+"n": 12,
+"type": "wording"
+},
+{
+"n": 13,
+"type": "build"
+},
+{
+"n": 14,
+"type": "look"
+},
+{
+"n": 15,
+"type": "plan"
+},
+{
+"n": 16,
+"type": "live"
+},
+{
+"n": 17,
+"type": "live"
+},
+{
+"n": 18,
+"type": "wording"
+},
+{
+"n": 19,
+"type": "build"
+},
+{
+"n": 20,
+"type": "message"
+},
+{
+"n": 21,
+"type": "plan"
+},
+{
+"n": 22,
+"type": "process"
+},
+{
+"n": 23,
+"type": "wording"
+},
+{
+"n": 24,
+"type": "delete"
+},
+{
+"n": 25,
+"type": "money"
+},
+{
+"n": 26,
+"type": "build"
+},
+{
+"n": 27,
+"type": "plan"
+},
+{
+"n": 28,
+"type": "wording"
+},
+{
+"n": 29,
+"type": "build"
+},
+{
+"n": 30,
+"type": "wording"
+},
+{
+"n": 31,
+"type": "process"
+},
+{
+"n": 32,
+"type": "look"
+},
+{
+"n": 33,
+"type": "plan"
+},
+{
+"n": 34,
+"type": "message"
+},
+{
+"n": 35,
+"type": "plan"
+},
+{
+"n": 36,
+"type": "build"
+},
+{
+"n": 37,
+"type": "build"
+},
+{
+"n": 38,
+"type": "wording"
+},
+{
+"n": 39,
+"type": "live"
+}
+]
+},
+"fbc029fcd2f8297d12a3fd87e57078d2": {
+"chances": [
+{
+"n": 0,
+"p": 0.93
+},
+{
+"n": 1,
+"p": 0.02
+},
+{
+"n": 2,
+"p": 0.01
+},
+{
+"n": 3,
+"p": 0.04
+}
+],
+"reason": "They already agreed the same day that the first version is just a list of dates with seats left, and they consistently pick the simplest option.",
+"past": [
+1,
+0,
+2
+]
+},
+"fbde7d9c422a07721cc4b76cc2cf24aa": {
+"notes": [
+{
+"part": "decides",
+"text": "When a change affects how the site looks, they want to see a preview before they say yes.",
+"shows": [
+3,
+14,
+29,
+49
+],
+"against": []
+},
+{
+"part": "decides",
+"text": "They usually answer in a few words and accept a simple suggestion right away, such as a plain layout, a plain table or sending payment links by hand.",
+"shows": [
+6,
+10,
+19,
+26,
+36,
+43,
+47
+],
+"against": []
+},
+{
+"part": "decides",
+"text": "When asked about timing or shipping, they swap the suggestion for an answer based on how their work week and building really go, like market day, a quiet time or making kites after the order.",
+"shows": [
+33,
+38,
+46
+],
+"against": []
+},
+{
+"part": "approves",
+"text": "They say yes to the smallest, simplest version, and when offered a build of just what is needed, they take it.",
+"shows": [
+2,
+6,
+8,
+35,
+36,
+43
+],
+"against": []
+},
+{
+"part": "approves",
+"text": "They like to do one job at a time and finish it before starting the next, such as the shop before booking.",
+"shows": [
+1,
+17,
+25,
+32,
+47,
+54
+],
+"against": []
+},
+{
+"part": "rejects",
+"text": "They turn down extra costs or longer payments: they chose one year of the web address, free hosting, no paid photo editor and no automatic renewal.",
+"shows": [
+11,
+20,
+39,
+59
+],
+"against": []
+},
+{
+"part": "rejects",
+"text": "They say no to things that push at buyers or crowd their inbox, so there are no pop-ups ever and only one email, sent when the kite ships.",
+"shows": [
+7,
+50
+],
+"against": []
+},
+{
+"part": "rejects",
+"text": "They refuse claims that are not true, and will correct them with the real number or real shipping time.",
+"shows": [
+33,
+40
+],
+"against": []
+},
+{
+"part": "rejects",
+"text": "They do not want things sent to other people or files deleted during work, so send tests to them and move unused files to a folder instead (though they did agree to clear test orders).",
+"shows": [
+28,
+30
+],
+"against": []
+},
+{
+"part": "repeats",
+"text": "They have had to ask again and again for short, plain words that sound like a person talking, and they often give their own line instead.",
+"shows": [
+5,
+15,
+57
+],
+"against": []
+},
+{
+"part": "frustrates",
+"text": "Being told a job was done when it was not annoys them (\"did you even check??\"), and they want it checked first and then reported.",
+"shows": [
+23,
+24
+],
+"against": []
+},
+{
+"part": "ai_fails",
+"text": "The AI's suggested wording is often too long or fancy for them (\"too fancy\", \"talk like a person\").",
+"shows": [
+5,
+15,
+57
+],
+"against": []
+},
+{
+"part": "contradicts",
+"text": "They first chose a site of just one page, but later went along with work on separate kite, about, contact and care pages.",
+"shows": [
+2
+],
+"against": [
+17,
+25,
+31,
+54,
+56
+]
+},
+{
+"part": "contradicts",
+"text": "They first said to put the shop online on a Monday, but nine days later said to go live on Sunday morning.",
+"shows": [
+38
+],
+"against": [
+46
+]
+}
+]
+},
+"ffeeba3f3b53d7fba29c4d034beb7eb2": {
+"chances": [
+{
+"n": 0,
+"p": 0.34
+},
+{
+"n": 1,
+"p": 0.39
+},
+{
+"n": 2,
+"p": 0.27
+}
+],
+"reason": "Deleting their own photos can't be undone and they like to preview or hold back on consequential actions, though unused drafts are easy to agree to clear.",
+"past": [
+12,
+11,
+6
+]
+}
+}
