@@ -446,7 +446,7 @@ function sees() {
         h('div', null,
           group('Best supported', best, true), group('What to change', change),
           group(all ? 'Also noticed, newest first' : 'Newest first', shown),
-          long && h('p', {class: 'acts'}, h('button', {class: 'b say1 all', type: 'button', 'data-k': 'all-obs', onclick: () => { open.add('all-obs'); render(); focusKey('more-' + [...rest, ...dropped][3].id) }}, `Show ${rest.length + dropped.length - 3} more`)),
+          long && h('p', {class: 'acts'}, h('button', {class: 'b say1 all', type: 'button', 'data-k': 'all-obs', onclick: () => { open.add('all-obs'); render(); focusKey('more-' + [...rest, ...dropped][shown.length].id) }}, `Show ${rest.length + dropped.length - shown.length} more`)),
           all && !long && group('No longer believed', dropped)))])
 }
 
@@ -528,8 +528,8 @@ function score() {
         h('ul', {class: 'bars'},           kinds2,
           held.eye.n > 0 && barRow('On the last test', held, 'The newest fifth, kept apart as a fair check.')),
         numbers),
-      h('div', null, h('h3', {class: 'sub'}, 'By kind of decision'), h('p', {class: 'small'}, `The same ${num(S.all.eye.n)} guesses, sorted by what was being decided.`), barKey(), h('ul', {class: 'bars'}, (open.has('kinds') ? types : types.slice(0, first)).map(([k, x]) => barRow(typeName(k), x))),
-        weak, types.length > first && h('div', {class: 'more'}, fold('kinds', `Show ${types.length - first} more kinds`, 'Show fewer kinds')))))
+      h('div', null, h('h3', {class: 'sub'}, 'By kind of decision'), h('p', {class: 'small'}, `The same ${num(S.all.eye.n)} guesses, sorted by what was being decided.`), barKey(), h('ul', {class: 'bars'}, (open.has('kinds') || innerWidth < 900 ? types : types.slice(0, first)).map(([k, x]) => barRow(typeName(k), x))),
+        weak, types.length > first && innerWidth >= 900 && h('div', {class: 'more'}, fold('kinds', `Show ${types.length - first} more kinds`, 'Show fewer kinds')))))
 }
 const barKey = () => h('div', {class: 'key'}, h('span', null, s('svg', {viewBox: '0 0 26 10', 'aria-hidden': 'true'}, s('rect', {y: 0, width: 26, height: 10, rx: 3, fill: EYE})), 'The Eye'), h('span', null, s('svg', {viewBox: '0 0 26 10', 'aria-hidden': 'true'}, s('rect', {x: 12, width: 3, height: 10, fill: '#f3ede6'})), 'Always saying yes'), h('span', null, 'A full bar is every guess right'))
 
