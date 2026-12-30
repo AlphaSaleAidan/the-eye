@@ -33,6 +33,8 @@ To look first without an account, on made-up chats, with nothing sent:
 4. **Writes down what it learned.** `eye diagnose` is one page: how you decide, what you approve and reject and why, what you keep repeating, what frustrates you, where the AI keeps failing you, where you contradict yourself, and what to change. Each finding has a count and dated quotes, and thin ones are marked weak. Each change says which findings it rests on.
 5. **Chooses, where it has earned it.**
 
+Five rules are proved, among them which past decisions a guess may see and when the Eye may choose: the shipped core is built from [Rattle code that only builds if its promises hold](core/README.md), and that page says what the proofs leave out. On machines it can't run on, the same rules run in Python.
+
 <table>
 <tr>
 <td width="68%"><img src="docs/img/page.jpg" alt="The insights page on the made-up demo: what it learned, its score, and the off switch"></td>

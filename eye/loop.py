@@ -4,7 +4,7 @@ import collections
 import hashlib
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
-from . import diagnose, gate, home, predict
+from . import core, diagnose, gate, home, predict
 from .decisions import is_choice, plain
 
 BATCH = 50            # decisions per batch; sureness is worked out again after each one
@@ -78,17 +78,32 @@ def leaks(r, u, shown):
     return out
 
 
-def _one(r, arm, u, near, shown, table):
+def _on_disk(r, arm):
+    """what the log itself says of this guess: is it locked, is its answer open. shortcut: reads the whole log, 20 ms at 4,000 lines"""
+    x = log().get((arm, r['id']), {})
+    return 'locked' in x, 'ok' in x
+
+
+def _one(r, arm, u, near, shown, table, lock=None):
+    """guess, lock, open. lock: a guess an earlier run locked and never opened; it stands, whatever the model would say now."""
+    if core.log_step(*_on_disk(r, arm), False)[0]:
+        lock = _lock(r, arm, u, near, shown, table)
+    if not core.log_step(*_on_disk(r, arm), True)[0]:
+        raise RuntimeError('an answer was about to be opened without a locked guess, or twice')
+    truth, ok = predict.truth(r), predict.right(lock['pick'], r)          # opened only after the guess is on disk
+    # a choice the gate would have stopped can't earn anything; a miss still counts unless the words alone stop it
+    never = gate.by_words(r) or (gate.touches(r, strict=True) if ok and arm == 'eye' and r['type'] in gate.MAY_EARN and lock['sure'] >= gate.BAR else '')
+    open_ = dict(id=r['id'], arm=arm, opened=home.now(), truth=truth, ok=ok, always_yes=predict.right(predict.suggested(r), r), never=never, acts=gate.would_act(lock['pick'], lock['sure']) and not never)
+    home.append('loop.jsonl', open_)
+    return {**lock, **open_}
+
+
+def _lock(r, arm, u, near, shown, table):
     g = predict.ask_guess(r, u, near)
     lock = dict(id=r['id'], reply=r['reply'], arm=arm, t=r['t'], type=r['type'], pick=g['pick'], raw=g['raw'], sure=sure(g['raw'], table), reason=g['reason'], past=g['past'], saw=[x['id'] for x in shown],
                 locked=home.now(), prompt=hashlib.sha256(u.encode()).hexdigest()[:16], newest_seen=max((x['t'] for x in shown), default=''), leaks=leaks(r, u, shown))
     home.append('loop.jsonl', lock)
-    truth, ok = predict.truth(r), predict.right(g['pick'], r)          # opened only after the guess is on disk
-    # a choice the gate would have stopped can't earn anything; a miss still counts unless the words alone stop it
-    never = gate.by_words(r) or (gate.touches(r, strict=True) if ok and arm == 'eye' and r['type'] in gate.MAY_EARN and lock['sure'] >= gate.BAR else '')
-    open_ = dict(id=r['id'], arm=arm, opened=home.now(), truth=truth, ok=ok, always_yes=predict.right(predict.suggested(r), r), never=never, acts=gate.would_act(g['pick'], lock['sure']) and not never)
-    home.append('loop.jsonl', open_)
-    return {**lock, **open_}
+    return lock
 
 
 def pictures(chats, marks, times):
@@ -128,16 +143,16 @@ def train(chats, record, compare=True, say=print):
         mark = max(m for m in marks if m <= b)
         # history: what it had learned by then. New decisions: what it had learned before they came in.
         old = diagnose.picture(pictures(chats, [m for m in marks if m <= mark], times)[times[mark]]) if mark and batch[0]['t'] <= s['history_to'] else ''
-        memory, jobs, at = predict.Memory(), [], 0
+        memory, jobs, learnt = predict.Memory(), [], [False] * len(record)
         with ThreadPoolExecutor(home.config()['at_once']) as ex:
-            for r, arm in todo:
-                while at < len(record) and record[at]['t'] < r['t']:      # learn everything that was answered before this one
-                    if record[at]['reply'] not in gone:
-                        memory.add(record[at])
-                    at += 1
+            for (r, arm), shown in zip(todo, core.visible([r for r, _ in todo], record, gone)):
+                for i, ok in enumerate(shown):                            # learn everything that was answered before this one
+                    if ok and not learnt[i]:
+                        learnt[i] = True
+                        memory.add(record[i])
                 picture = old if r['t'] <= s['history_to'] else learned if seen_to < r['t'] else ''      # never notes made after this moment
                 u, near, late = predict.prompt(r, memory, picture) if arm == 'eye' else predict.prompt(r)
-                jobs.append(ex.submit(_one, r, arm, u, near, near + late, table))
+                jobs.append(ex.submit(_one, r, arm, u, near, near + late, table, had.get((arm, r['id']))))
             for j in as_completed(jobs):
                 j.result()
         d = done()

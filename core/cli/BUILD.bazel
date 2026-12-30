@@ -1,0 +1,3 @@
+load("@rattle//bazel:rules.bzl", "rattle_binary")
+
+rattle_binary(name = "eyecore", deps = ["@rattle//library/std", "//trial/eye"], o3 = True)

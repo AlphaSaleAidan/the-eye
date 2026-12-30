@@ -4,59 +4,62 @@ import datetime as dt
 import uuid
 from concurrent.futures import ThreadPoolExecutor
 
-from . import diagnose, gate, home, loop, predict
+from . import core, diagnose, gate, home, loop, predict
 from .clean import clean, deep
 from .decisions import is_choice, sort_types
+from .core import NEED, NEED_HELD
 from .gate import A_NO, BAR, MAY_EARN
 from .llm import SwitchedOff
-
-NEED, NEED_HELD = 50, 10
 
 
 def owner():
     return home.config()['name']
 
 
-def _judge(cases, everything):
-    """a wrong one starts the count again, so one costly miss is never averaged away"""
-    cases = sorted(cases, key=lambda x: x['t'])
-    since = max((i + 1 for i, x in enumerate(cases) if not x['ok']), default=0)
-    ok, yes = sum(x['ok'] for x in everything), sum(x['always_yes'] for x in everything)
-    return dict(n=len(cases), right=sum(x['ok'] for x in cases), since_wrong=len(cases) - since, type_right=ok, type_always_yes=yes, type_n=len(everything), beats_yes=ok > yes)
+def _cases(ty, done, split, overruled, today):
+    """one kind's blind record, oldest first, as the core reads it. An overruled choice is a miss."""
+    week = (dt.datetime.fromisoformat((today or home.now())[:10]) - dt.timedelta(days=7)).strftime('%Y-%m-%d')
+    mine = [dict(t=x['t'], ok=bool(x['ok']), always_yes=bool(x['always_yes']), acts=bool(x.get('acts')), held=loop.part_of(x['t'], split) == 'held') for x in done if x['type'] == ty]
+    mine += [dict(t=x['t'], ok=False, always_yes=False, held=False, acts=True) for x in overruled if x['type'] == ty]
+    return sorted([dict(x, recent=x['t'][:10] > week) for x in mine], key=lambda x: x['t'])
+
+
+def _counts(cases):
+    ok, yes, acts = sum(x['ok'] for x in cases), sum(x['always_yes'] for x in cases), [x for x in cases if x['acts']]
+    return dict(n=len(acts), right=sum(x['ok'] for x in acts), type_right=ok, type_always_yes=yes, type_n=len(cases), beats_yes=ok > yes)
 
 
 def standing(done, split, overruled=(), today=None):
-    """what each type has earned. On the history (and live) part: 50+ cases it would have acted on since its last wrong one, 90%+ right,
-    and the type as a whole beats always-yes. On the held-back newest 20%: 10+ such cases, 90%+ right, and it beats always-yes there too.
-    A bad week (2 wrong in 7 days, or an overruled choice) locks it again."""
-    week = (dt.datetime.fromisoformat((today or home.now())[:10]) - dt.timedelta(days=7)).strftime('%Y-%m-%d')
+    """what each type has earned. On the history (and live) part: 50+ cases it would have acted on since its last wrong one, and the type
+    as a whole beats always-yes. On the held-back newest 20%: 10+ such cases, 90%+ right, and it beats always-yes there too.
+    A bad week (2 wrong in 7 days, or an overruled choice) locks it again. The core decides; the words here say why."""
     out = {}
     for ty in MAY_EARN:
-        mine = [dict(x, held=loop.part_of(x['t'], split) == 'held') for x in done if x['type'] == ty]
-        mine += [dict(t=x['t'], ok=False, always_yes=False, held=False, acts=True) for x in overruled if x['type'] == ty]
-        acts = [x for x in mine if x.get('acts')]
-        a = _judge([x for x in acts if not x['held']], [x for x in mine if not x['held']])
-        h = _judge([x for x in acts if x['held']], [x for x in mine if x['held']])
-        bad = sum(not x['ok'] for x in acts if x['t'][:10] > week)
+        cases = _cases(ty, done, split, overruled, today)
+        since, earned = core.earned(cases)
+        a, h = dict(_counts([x for x in cases if not x['held']]), since_wrong=since), _counts([x for x in cases if x['held']])
         why = []
-        if a['since_wrong'] < NEED:
-            why.append(f"needs {NEED - a['since_wrong']} more sure and right" + (' since its last miss' if a['since_wrong'] < a['n'] else ''))
+        if since < NEED:
+            why.append(f"needs {NEED - since} more sure and right" + (' since its last miss' if since < a['n'] else ''))
         if not a['beats_yes']:
             why.append('does not beat always saying yes')
-        if h['n'] < NEED_HELD or h['right'] < BAR * h['n'] or not h['beats_yes']:
+        if h['n'] < NEED_HELD or (h['n'] - h['right']) * 10 > h['n'] or not h['beats_yes']:
             why.append(f"held-back check not passed ({h['right']}/{h['n']} sure ones right, needs {NEED_HELD}+)")
-        if bad >= 2:
+        if sum(x['acts'] and not x['ok'] and x['recent'] for x in cases) >= 2:
             why.append('a bad week')
-        out[ty] = dict(earned=not why, why='; '.join(why) or 'earned', history=a, held=h)
+        out[ty] = dict(earned=earned, why='earned' if earned else '; '.join(why), history=a, held=h)
     return out
+
+
+def _overruled():
+    return [x for x in answers().values() if x.get('overruled')]
 
 
 def refresh():
     """count again from the log. A type that is lost is switched off; one that is earned waits for the person's switch."""
     with home.locked('rules'):
         rules, split = home.load('rules.json', {'on': [], 'off_switch': False, 'types': {}}), home.load('split.json')
-        overruled = [x for x in answers().values() if x.get('overruled')]
-        new = standing(loop.done(), split, overruled) if split else {}
+        new = standing(loop.done(), split, _overruled()) if split else {}
         for ty, x in new.items():
             if x['earned'] != rules['types'].get(ty, {}).get('earned', False):
                 home.append('answers.jsonl', dict(kind='earned' if x['earned'] else 'lost', type=ty, t=home.now(), why=x['why']))
@@ -103,6 +106,10 @@ def held(ty, stop, pick, sureness):
     return '' if sureness >= BAR else f'{sureness:.0%} sure is under the {BAR:.0%} bar'
 
 
+def _gone():
+    return set(home.load('forgotten.json', {}).get('messages', []))
+
+
 def ask(q, options=(), suggest='', context='', by='', ty=None, guess=None, stop=None):
     """One question in, one labelled answer out. ty, guess and stop can be handed in by tests; otherwise the model is asked."""
     try:
@@ -124,7 +131,8 @@ def _ask(q, options, suggest, context, by, ty, guess, stop):
     if not ty:
         sort_types([row])
     if not guess:
-        u, near, late = predict.prompt(row, predict.Memory(record), diagnose.picture(home.load('observations.json', [])))
+        shown = [p for p, ok in zip(record, core.visible([row], record, _gone())[0]) if ok]
+        u, near, late = predict.prompt(row, predict.Memory(shown), diagnose.picture(home.load('observations.json', [])))
         with ThreadPoolExecutor(2) as ex:
             safe = ex.submit(gate.touches, row) if stop is None else None
             guess = predict.ask_guess(row, u, near)
@@ -138,8 +146,10 @@ def _ask(q, options, suggest, context, by, ty, guess, stop):
         rules, ty = refresh(), row['type']
         if rules['off_switch']:      # switched off while it was thinking
             return {**out, 'act': 'ASK', 'why': 'the Eye is switched off'}
-        on, earned = ty in rules['on'], rules['types'].get(ty, {}).get('earned')
-        act, why = ('GO', f'{ty} choices earned it and {owner()} switched them on') if on and earned else ('SHADOW', f'{ty} choices ' + ('earned it but are not switched on' if earned else 'have not earned it yet'))
+        split, earned = home.load('split.json'), rules['types'].get(ty, {}).get('earned')
+        code = core.answer(rules['off_switch'], ty, stop, gate.would_act(guess['pick'], guess['sure']), guess['sure'], ty in rules['on'], _cases(ty, loop.done(), split, _overruled(), None) if split else [])
+        act, why = {core.GO: ('GO', f'{ty} choices earned it and {owner()} switched them on'), core.ASK: ('ASK', 'the core says ask')}.get(
+            code, ('SHADOW', f'{ty} choices ' + ('earned it but are not switched on' if earned else 'have not earned it yet')))
     past = {r['id']: r for r in record}
     out = deep({**out, 'type': row['type'], 'never': stop, 'pick': predict.WORDS.get(guess['pick'], guess['pick']), 'code': guess['pick'], 'sure': guess['sure'], 'reason': guess['reason'],
                 'past': [{k: past[i][k] for k in ('id', 't', 'q', 'answer')} for i in guess['past'] if i in past], 'saw': guess.get('saw', []), 'act': act, 'why': why})

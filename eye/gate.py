@@ -2,10 +2,11 @@
 subject the choice touches, reading the question, the suggestion, the choices and the whole background. If the model fails, it stops."""
 import re
 
+from . import core
 from .llm import ask
 
-BAR = .90                                                    # how sure it must be to act
-MAY_EARN = ('look', 'wording', 'build', 'plan', 'process')   # every other type always goes to the person
+BAR = core.BAR / 1000                                        # how sure it must be to act
+MAY_EARN = core.KINDS                                        # every other type always goes to the person
 A_NO = re.compile(r"\W*(no|not|don'?t|do not|hold|wait|skip|stop|cancel|leave|keep|later|pause|drop|none|never|nothing)\b", re.I)
 NEVER = {
     'message': '\\b(send|sent|text|e-?mail|dm|message|reply|respond|post|tweet|call|invite|forward|publish|announce|tell)\\b.{0,60}\\b(him|her|them|clients?|customers?|leads?|group|team|dad|mom|brother|people|everyone|public|instagram|facebook|tiktok|linkedin|x|slack)\\b|\\b(?:send|text|e-?mail|call|dm|message|tell|reply to|invite|ask|ping|notify)\\s+(?-i:[A-Z][a-z]+)|\\b(send|e-?mail|text|dm|reply|mail) (it|this|that|the|out|a|an|all|now)\\b|\\blet\\b.{1,40}\\bknow\\b|\\b(get back to|follow up with|reach out to|update) (?-i:[A-Z])',

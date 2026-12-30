@@ -1,0 +1,63 @@
+from Prim.Native.Nat use suc, zero
+from RattleGenerated.Prelude use
+    Bool, Err, List, None, Ok, Option, Result, Some, [], bit_and, bit_or, bit_xor, cond, drop, eqb, false,
+    inl, inr, leb, length, ltb, max, min, not, pos, refl, take, true, ℕ, ℤ, ⊤, ◌%◌, ◌&&◌, ◌*◌, ◌*ℤ◌, ◌++◌,
+    ◌+◌, ◌+ℤ◌, ◌-◌, ◌-ℤ◌, ◌/◌, ◌<◌, ◌<ℤ◌, ◌>◌, ◌^◌, ◌||◌, ◌↔◌, ◌∷◌, ◌≡◌, ◌≢◌, ◌≤◌, ◌≤ℤ◌, ◌≥◌, ◌⊎◌
+from native.List use elements, get_elem?, lengths
+from std.List use append-nil, append_assoc
+from std.Path use ap, subst, sym, ◌∙◌
+
+abbrev pub Case : Type 0
+Case = Bool × Bool × Bool × Bool × Bool
+
+abbrev pub among : ℕ → List ℕ → Bool
+among _ [] = false
+among x (y ∷ rest) = eqb x y || among x rest
+
+abbrev pub shown : ℕ → ℕ → List ℕ → ℕ × ℕ → Bool
+shown when reply gone p = ltb p.0 when && not (eqb p.1 reply) && not (among p.1 gone)
+
+abbrev pub visible : ℕ → ℕ → List ℕ → List (ℕ × ℕ) → List Bool
+visible _ _ _ [] = []
+visible when reply gone (p ∷ rest) = shown when reply gone p ∷ visible when reply gone rest
+
+-- What a shown decision must be. No decision at that place: false.
+abbrev pub earlier : ℕ → Option (ℕ × ℕ) → Bool
+earlier _ None = false
+earlier when (Some p) = ltb p.0 when
+
+abbrev pub other : ℕ → Option (ℕ × ℕ) → Bool
+other _ None = false
+other reply (Some p) = not (eqb p.1 reply)
+
+abbrev pub kept : List ℕ → Option (ℕ × ℕ) → Bool
+kept _ None = false
+kept gone (Some p) = not (among p.1 gone)
+
+abbrev pub log_step : Bool → Bool → Bool → Bool × Bool × Bool
+log_step locked opened open_it =
+  cond open_it (cond (locked && not opened) (true, true, true) (false, locked, opened)) (cond locked (false, locked, opened) (true, true, opened))
+
+abbrev pub since_one : ℕ → Case → ℕ
+since_one n c = cond (c.1 && not c.0) (cond c.2 (n + 1) 0) n
+
+abbrev pub since : ℕ → List Case → ℕ
+since n [] = n
+since n (c ∷ rest) = since (since_one n c) rest
+
+abbrev pub counts : ℕ → Case → Bool
+counts which c =
+  cond (eqb which 0) (not c.0 && c.2) (cond (eqb which 1) (not c.0 && c.3) (cond (eqb which 2) (c.0 && c.2) (cond (eqb which 3) (c.0 && c.3)
+  (cond (eqb which 4) (c.0 && c.1) (cond (eqb which 5) (c.0 && c.1 && not c.2) (c.1 && not c.2 && c.4))))))
+
+abbrev pub count : ℕ → List Case → ℕ
+count _ [] = 0
+count which (c ∷ rest) = cond (counts which c) 1 0 + count which rest
+
+abbrev pub earned : List Case → Bool
+earned cases = leb 50 (since 0 cases) && ltb (count 1 cases) (count 0 cases) && leb 10 (count 4 cases) && leb (count 5 cases) (count 4 cases / 10)
+  && ltb (count 3 cases) (count 2 cases) && ltb (count 6 cases) 2
+
+abbrev pub answer : Bool → ℕ → ℕ → Bool → ℕ → Bool → List Case → ℕ
+answer off kind subject can_act sure on cases =
+  cond (off || leb 5 kind || not (eqb subject 0) || not can_act || ltb sure 900) 0 (cond (on && earned cases) 2 1)

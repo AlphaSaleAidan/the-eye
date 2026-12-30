@@ -1,0 +1,23 @@
+from RattleGenerated.Prelude use ThisTarget
+mod proofs ⦃this_target : ThisTarget⦄ where
+
+pub mod History
+
+from Rattle.core.specs.Lemmas.Auto use auto
+from Rattle.eye.specs use visible, shown, among, earlier, other, kept
+from Prim.Native.Nat use suc, zero
+from RattleGenerated.Prelude use
+    Bool, Err, List, None, Ok, Option, Result, Some, [], bit_and, bit_or, bit_xor, cond, drop, eqb, false,
+    inl, inr, leb, length, ltb, max, min, not, pos, refl, take, true, ℕ, ℤ, ⊤, ◌%◌, ◌&&◌, ◌*◌, ◌*ℤ◌, ◌++◌,
+    ◌+◌, ◌+ℤ◌, ◌-◌, ◌-ℤ◌, ◌/◌, ◌<◌, ◌<ℤ◌, ◌>◌, ◌^◌, ◌||◌, ◌↔◌, ◌∷◌, ◌≡◌, ◌≢◌, ◌≤◌, ◌≤ℤ◌, ◌≥◌, ◌⊎◌
+from native.List use elements, get_elem?, lengths
+from std.List use append-nil, append_assoc
+from std.Path use ap, subst, sym, ◌∙◌
+
+pub shown-means : (when reply : ℕ) (gone : List ℕ) (past : List (ℕ × ℕ)) (i : ℕ) → get_elem? (visible when reply gone past) i ≡ Some true →
+  (earlier when (get_elem? past i) ≡ true) × (other reply (get_elem? past i) ≡ true) × (kept gone (get_elem? past i) ≡ true)
+shown-means when reply gone [] i found = grind (elements)
+shown-means when reply gone (p ∷ rest) zero found = grind (elements)
+shown-means when reply gone (p ∷ rest) (suc i) found = grind (elements, shown-means when reply gone rest i)
+
+pub ruleset default_tactic = (auto, append-nil, append_assoc, shown-means)

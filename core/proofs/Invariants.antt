@@ -1,0 +1,31 @@
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+
+from Rattle.eye.crate.given use visible-given, among-given, since_miss-given, count-given
+from Rattle.eye.specs use visible as visible_spec, among as among_spec, since, count as count_spec
+from Prim.Native.Nat use suc, zero
+from RattleGenerated.Prelude use
+    Bool, Err, List, None, Ok, Option, Result, Some, [], bit_and, bit_or, bit_xor, cond, drop, eqb, false,
+    inl, inr, leb, length, ltb, max, min, not, pos, refl, take, true, ℕ, ℤ, ⊤, ◌%◌, ◌&&◌, ◌*◌, ◌*ℤ◌, ◌++◌,
+    ◌+◌, ◌+ℤ◌, ◌-◌, ◌-ℤ◌, ◌/◌, ◌<◌, ◌<ℤ◌, ◌>◌, ◌^◌, ◌||◌, ◌↔◌, ◌∷◌, ◌≡◌, ◌≢◌, ◌≤◌, ◌≤ℤ◌, ◌≥◌, ◌⊎◌
+from native.List use elements, get_elem?, lengths
+from std.List use append-nil, append_assoc
+from std.Path use ap, subst, sym, ◌∙◌
+
+abbrev pub visible {𝓁} : visible-given {𝓁, _}
+visible = record {
+  loop-p = λ now. now.out ++ visible_spec now.when now.reply now.gone.now now.p-iterator ≡ visible_spec now.when now.reply now.gone.now now.past.now;
+}
+
+abbrev pub among {𝓁} : among-given {𝓁, _}
+among = record { loop-y = λ now. among_spec now.x now.list.now ≡ among_spec now.x now.y-iterator; }
+
+abbrev pub since_miss {𝓁} : since_miss-given {𝓁, _}
+since_miss = record {
+  loop-c = λ now. (since now.n now.c-iterator ≡ since 0 now.cases.now) × (now.n + length now.c-iterator ≤ length now.cases.now);
+}
+
+abbrev pub count {𝓁} : count-given {𝓁, _}
+count = record {
+  loop-c = λ now. (now.n + count_spec now.which now.c-iterator ≡ count_spec now.which now.cases.now) × (now.n + length now.c-iterator ≤ length now.cases.now);
+}

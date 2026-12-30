@@ -11,6 +11,7 @@
   eye allow TYPE | eye stop TYPE          switch an earned type on or off
   eye off | eye on               the off switch for everything
   eye learn                      read new chats (run it daily)
+  eye core                       which core is running: the proved one, or the same rules in Python
   eye daily | eye answers | eye cap TOKENS | eye demo"""
 import argparse
 import json
@@ -21,7 +22,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-from . import choose, home, llm, run
+from . import choose, core, home, llm, run
 
 SENT = """What happens to your chats:
 - Read on this machine, from: {folders}
@@ -84,6 +85,8 @@ def main(argv=None):
             flag('file'), flag('--kind', default='')
             a = p.parse_args(rest)
             print(json.dumps(judge(Path(a.file).read_text(errors='replace'), a.kind), indent=1))
+        elif cmd == 'core':
+            print(f"Running on {core.which()}.")
         elif cmd == 'learn':
             print(json.dumps(run.learn()))
         elif cmd == 'diagnose':

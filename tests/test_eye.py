@@ -1,5 +1,7 @@
 """python3 -m unittest discover tests   (no account needed, nothing is sent)"""
 import json
+import os
+import random
 import shutil
 import subprocess
 import sys
@@ -11,7 +13,7 @@ import urllib.request
 from pathlib import Path
 
 import fake
-from eye import choose, diagnose, gate, home, llm, loop, page, predict, run
+from eye import choose, core, diagnose, gate, home, llm, loop, page, predict, run
 from eye import collect, decisions
 from eye.clean import clean, deep
 
@@ -453,6 +455,117 @@ class Demo(unittest.TestCase):
         self.assertEqual(out.returncode, 0, out.stderr[-600:])
         self.assertIn('0 tokens] blind guesses done', out.stdout)
         self.assertIn('## What to change', out.stdout)
+
+
+class Core(unittest.TestCase):
+    """the proved program and the Python rules give the same answers; where the program can't run, only the Python ones are checked"""
+    def both(self, f, *a):
+        got = []
+        for python in (False, True):
+            real = core.proved
+            core.proved = (lambda: False) if python else real
+            try:
+                got.append(f(*a))
+            finally:
+                core.proved = real
+        self.assertEqual(*got)
+        return got[1]
+
+    def test_the_proved_program_runs_where_it_should(self):
+        if core.should_run() and os.environ.get('EYE_CORE') != 'python':
+            self.assertTrue(core.proved(), 'the shipped program is missing or broken')
+
+    def test_the_edges_of_earning(self):
+        def cases(wrong_held=0, held=20, recent_wrong=0, streak=50, yes=.7):
+            row = lambda i, held, ok=True, recent=False: dict(held=held, acts=True, ok=ok, always_yes=i % 10 < yes * 10, recent=recent)
+            return [row(i, False, False, True) for i in range(recent_wrong)] + [row(i, False) for i in range(streak)] + [row(i, True, i >= wrong_held) for i in range(held)]
+        for want, kw in ((True, {}), (True, dict(recent_wrong=1)), (False, dict(recent_wrong=2)), (True, dict(wrong_held=1, held=10)), (False, dict(wrong_held=2, held=10)), (True, dict(wrong_held=2)), (False, dict(wrong_held=3)),
+                         (False, dict(streak=49)), (False, dict(held=9)), (False, dict(yes=1))):
+            self.assertEqual(self.both(core.earned, cases(**kw))[1], want, kw)
+
+    def test_the_filter_is_wired_in(self):
+        """a decision from later, and a forgotten one that is still on record, reach no prompt: not when asked, not when training"""
+        fake.fresh([fake.chat(i, f'yes small step{i:03}') for i in range(80)])
+        run.learn(quiet)
+        record = home.rows('record.jsonl')
+        home.append('record.jsonl', {**record[0], 'id': 'later', 'reply': 'later', 't': '2099-01-01T00:00:00.000Z', 'answer': 'yes small steplater'})
+        home.save('forgotten.json', dict(messages=[record[-3]['reply']], observations=[], again=False))      # not wiped yet
+        fake.SENT.clear()
+        choose.ask('Do the next step?', ty='plan', stop='')
+        asked = [u for u in fake.SENT if '<past_answers' in u]
+        (home.HOME / 'loop.jsonl').unlink()
+        shutil.rmtree(home.HOME / 'cache')
+        loop.train(home.rows('chats.jsonl'), home.rows('record.jsonl'), False, quiet)
+        trained = [u for u in fake.SENT if '<past_answers' in u][len(asked):]
+        self.assertTrue(asked and len(trained) > 60)
+        for u in asked + [u for u in trained if '2099' not in u.split('<question')[1]]:
+            self.assertNotIn('steplater', u)
+            self.assertNotIn(record[-3]['answer'], u)
+
+    def test_nothing_opens_without_a_lock_on_disk(self):
+        fake.fresh([fake.chat(i, 'yes do it') for i in range(60)])
+        real = home.append
+        home.append = lambda name, *rows: None if any('locked' in r for r in rows) else real(name, *rows)
+        try:
+            with self.assertRaises(RuntimeError):
+                run.learn(quiet)
+        finally:
+            home.append = real
+        self.assertFalse(home.rows('loop.jsonl'))
+
+    def test_only_earlier_never_forgotten(self):
+        row = lambda t, reply: dict(t=f'2026-01-{t:02}', reply=reply)
+        record = [row(1, 'a'), row(2, 'b'), row(3, 'c'), row(3, 'd'), row(4, 'e')]
+        self.assertEqual(self.both(core.visible, [row(3, 'c'), row(9, 'b')], record, {'a'}), [[False, True, False, False, False], [False, False, True, True, True]])
+        self.assertEqual(self.both(core.visible, [row(3, 'c')], record), [[True, True, False, False, False]])
+
+    def test_locked_before_opened_and_once(self):
+        steps = {(l, o, e): self.both(core.log_step, l, o, e) for l in (False, True) for o in (False, True) for e in (False, True)}
+        self.assertEqual({k for k, v in steps.items() if v[0]}, {(False, False, False), (False, True, False), (True, False, True)})
+        self.assertTrue(all(v[1:] == k[:2] for k, v in steps.items() if not v[0]))
+
+    def test_earned_and_answer(self):
+        dice, earned = random.Random(7), 0
+        for _ in range(150):
+            good = dice.choice([.98, 1])
+            cases = [dict(held=i >= 60, acts=dice.random() < .95, ok=dice.random() < good, always_yes=dice.random() < .8, recent=i > 75) for i in range(60 + dice.randint(5, 30))]
+            yes = self.both(core.earned, cases)[1]
+            earned += yes
+            self.assertEqual(self.both(core.answer, False, 'plan', '', True, .95, True, cases), core.GO if yes else core.SHADOW)
+        self.assertTrue(20 < earned < 130)
+        for off, kind, subject, can, sure, on, want in ((True, 'plan', '', True, 1, True, 0), (False, 'money', '', True, 1, True, 0), (False, 'plan', 'legal', True, 1, True, 0), (False, 'plan', '', False, 1, True, 0),
+                                                        (False, 'plan', '', True, .899, True, 0), (False, 'plan', '', True, .9, False, 1)):
+            self.assertEqual(self.both(core.answer, off, kind, subject, can, sure, on, []), want)
+
+    def test_a_broken_program_falls_back(self):
+        real = core.PROGRAM
+        for bad in (real.with_name('not-there'), Path(__file__)):
+            core.PROGRAM = bad
+            core.proved.cache_clear()
+            try:
+                self.assertFalse(core.proved())
+                self.assertIn('Python', core.which())
+                self.assertEqual(core.log_step(False, False, False), (True, True, False))
+            finally:
+                core.PROGRAM = real
+                core.proved.cache_clear()
+
+    def test_a_locked_guess_stands_after_a_kill(self):
+        """killed between the lock and the opening: the next run opens that guess, it does not make a new one"""
+        fake.fresh([fake.chat(i, 'yes do it') for i in range(60)])
+        real = predict.truth
+        predict.truth = lambda r: (_ for _ in ()).throw(KeyboardInterrupt)
+        try:
+            with self.assertRaises(KeyboardInterrupt):
+                run.learn(quiet)
+        finally:
+            predict.truth = real
+        first = {x['id']: x['locked'] for x in home.rows('loop.jsonl')}
+        self.assertTrue(first)
+        run.learn(quiet)
+        locks = [x for x in home.rows('loop.jsonl') if 'locked' in x]
+        self.assertEqual(len(locks), len({x['id'] for x in locks}))
+        self.assertEqual({x['id']: x['locked'] for x in locks if x['id'] in first}, first)
 
 
 class Forget(unittest.TestCase):

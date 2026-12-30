@@ -1,0 +1,119 @@
+#![targets("x86_64-linux")]
+
+ghost { from native.List use get_elem? as item_at };
+
+// The Eye's five rules. Facts in, answer out: reading chats, asking the model and drawing the page stay in Python.
+
+// Rules 2 and 5. past: every decision on record as (time, reply). gone: the replies the person told it to forget.
+// Answers, one per decision: may the guess about the decision at `when`, answered by `reply`, be shown it?
+#[total]
+pub fn visible(when: u64, reply: u64, past: &[(u64, u64)], gone: &[u64]) -> Vec<bool>
+    ensures exact { result ≡ specs.visible when reply gone.now past.now }
+    ensures only_earlier { (i : ℕ) → item_at result i ≡ Some true → specs.earlier when (item_at past.now i) ≡ true }
+    ensures not_its_own_reply { (i : ℕ) → item_at result i ≡ Some true → specs.other reply (item_at past.now i) ≡ true }
+    ensures nothing_forgotten { (i : ℕ) → item_at result i ≡ Some true → specs.kept gone.now (item_at past.now i) ≡ true }
+{
+    let mut out = Vec::new();
+    for &p in past {
+        out.push(p.0 < when && p.1 != reply && !among(p.1, gone));
+    }
+    out
+}
+
+#[total]
+fn among(x: u64, list: &[u64]) -> bool
+    ensures { result ≡ specs.among x list.now }
+{
+    for &y in list {
+        if x == y { return true; }
+    }
+    false
+}
+
+// Rule 1. One guess's place in the log: is it locked, is its answer open. open_it: false = lock the guess, true = open the answer.
+// (allowed, locked, opened)
+#[total]
+pub fn log_step(locked: bool, opened: bool, open_it: bool) -> (bool, bool, bool)
+    ensures exact { result ≡ specs.log_step locked opened open_it }
+    ensures no_answer_before_the_lock { (open_it ≡ true) × (locked ≡ false) → result.0 ≡ false }
+    ensures locked_once { (open_it ≡ false) × (locked ≡ true) → result.0 ≡ false }
+    ensures refused_changes_nothing { result.0 ≡ false → (result.1 ≡ locked) × (result.2 ≡ opened) }
+{
+    if open_it {
+        if locked && !opened { (true, true, true) } else { (false, locked, opened) }
+    } else {
+        if locked { (false, locked, opened) } else { (true, true, opened) }
+    }
+}
+
+// Rule 3. cases: one type's blind record, oldest first, as (held back, would have acted, was right, always-yes was right, in the last 7 days).
+#[total]
+pub fn since_miss(cases: &[(bool, bool, bool, bool, bool)]) -> usize
+    ensures exact { result ≡ specs.since 0 cases.now }
+    ensures bounded { result ≤ length cases.now }
+{
+    let mut n = 0;
+    for &c in cases {
+        if c.1 && !c.0 {
+            if c.2 { n += 1; } else { n = 0; }
+        }
+    }
+    n
+}
+
+// which: 0 right on the history part, 1 always-yes there, 2 right on the held-back part, 3 always-yes there,
+// 4 held back and acted, 5 held back, acted and wrong, 6 acted and wrong in the last 7 days
+#[total]
+fn count(cases: &[(bool, bool, bool, bool, bool)], which: u8) -> usize
+    ensures { result ≡ specs.count which cases.now }
+{
+    let mut n = 0;
+    for &c in cases {
+        if counts(c, which) { n += 1; }
+    }
+    n
+}
+
+#[total]
+fn counts(c: (bool, bool, bool, bool, bool), which: u8) -> bool
+    ensures { result ≡ specs.counts which c }
+{
+    if which == 0 { return !c.0 && c.2; }
+    if which == 1 { return !c.0 && c.3; }
+    if which == 2 { return c.0 && c.2; }
+    if which == 3 { return c.0 && c.3; }
+    if which == 4 { return c.0 && c.1; }
+    if which == 5 { return c.0 && c.1 && !c.2; }
+    c.1 && !c.2 && c.4
+}
+
+#[total]
+pub fn earned(cases: &[(bool, bool, bool, bool, bool)]) -> bool
+    ensures exact { result ≡ specs.earned cases.now }
+    ensures fifty_in_a_row { result ≡ true → 50 ≤ specs.since 0 cases.now }
+    ensures beats_always_yes { result ≡ true → specs.count 1 cases.now < specs.count 0 cases.now }
+    ensures held_back_ninety { result ≡ true → (10 ≤ specs.count 4 cases.now) × (10 * specs.count 5 cases.now ≤ specs.count 4 cases.now) }
+    ensures held_back_beats_always_yes { result ≡ true → specs.count 3 cases.now < specs.count 2 cases.now }
+    ensures no_bad_week { result ≡ true → specs.count 6 cases.now < 2 }
+{
+    since_miss(cases) >= 50 && count(cases, 0) > count(cases, 1) && count(cases, 4) >= 10 && count(cases, 5) <= count(cases, 4) / 10
+        && count(cases, 2) > count(cases, 3) && count(cases, 6) < 2
+}
+
+// Rules 3 and 4. kind: 0 look, 1 wording, 2 build, 3 plan, 4 process; anything else (message, money, legal, delete, release, access, ...)
+// is the person's. subject: 0 = the choice touches nothing on the never list, else which one. sure: in thousandths.
+// Answers: 0 ask them, 1 ask them and say what it would have picked, 2 go
+#[total]
+pub fn answer(off: bool, kind: u8, subject: u8, can_act: bool, sure: u64, switched_on: bool, cases: &[(bool, bool, bool, bool, bool)]) -> u8
+    ensures exact { result ≡ specs.answer off kind subject can_act sure switched_on cases.now }
+    ensures off_means_off { off ≡ true → result ≡ 0 }
+    ensures never_kinds { 5 ≤ kind → result ≡ 0 }
+    ensures never_subjects { subject ≢ 0 → result ≡ 0 }
+    ensures never_a_guessed_no { can_act ≡ false → result ≡ 0 }
+    ensures under_the_bar { sure < 900 → result ≡ 0 }
+    ensures only_switched_on { result ≡ 2 → switched_on ≡ true }
+    ensures only_earned { result ≡ 2 → specs.earned cases.now ≡ true }
+{
+    if off || kind >= 5 || subject != 0 || !can_act || sure < 900 { return 0; }
+    if switched_on && earned(cases) { 2 } else { 1 }
+}

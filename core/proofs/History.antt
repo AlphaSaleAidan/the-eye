@@ -1,0 +1,33 @@
+-- The whole life of one guess: any mix of locks and opens, in any order.
+from Prim.Native.Nat use suc, zero
+from RattleGenerated.Prelude use
+    Bool, Err, List, None, Ok, Option, Result, Some, [], bit_and, bit_or, bit_xor, cond, drop, eqb, false,
+    inl, inr, leb, length, ltb, max, min, not, pos, refl, take, true, ℕ, ℤ, ⊤, ◌%◌, ◌&&◌, ◌*◌, ◌*ℤ◌, ◌++◌,
+    ◌+◌, ◌+ℤ◌, ◌-◌, ◌-ℤ◌, ◌/◌, ◌<◌, ◌<ℤ◌, ◌>◌, ◌^◌, ◌||◌, ◌↔◌, ◌∷◌, ◌≡◌, ◌≢◌, ◌≤◌, ◌≤ℤ◌, ◌≥◌, ◌⊎◌
+from native.List use elements, get_elem?, lengths
+from std.List use append-nil, append_assoc
+from std.Path use ap, subst, sym, ◌∙◌
+from Rattle.eye.specs use log_step, Case, since, since_one
+
+-- What reached the log: true = the answer was opened, false = the guess was locked.
+abbrev pub written : Bool → Bool → List Bool → List Bool
+written _ _ [] = []
+written locked opened (e ∷ rest) =
+  let s : Bool × Bool × Bool = log_step locked opened e in cond s.0 (e ∷ written s.1 s.2 rest) (written s.1 s.2 rest)
+
+-- Reads the log alone: one lock, then at most one opening, nothing else.
+abbrev pub in_order : Bool → Bool → List Bool → Bool
+in_order _ _ [] = true
+in_order locked opened (true ∷ rest) = locked && not opened && in_order locked true rest
+in_order locked opened (false ∷ rest) = not locked && in_order true opened rest
+
+pub always_in_order : (locked opened : Bool) (events : List Bool) → in_order locked opened (written locked opened events) ≡ true
+always_in_order _ _ [] = refl
+always_in_order true true (true ∷ rest) = always_in_order true true rest
+always_in_order true false (true ∷ rest) = always_in_order true true rest
+always_in_order false true (true ∷ rest) = always_in_order false true rest
+always_in_order false false (true ∷ rest) = always_in_order false false rest
+always_in_order true true (false ∷ rest) = always_in_order true true rest
+always_in_order true false (false ∷ rest) = always_in_order true false rest
+always_in_order false true (false ∷ rest) = always_in_order true true rest
+always_in_order false false (false ∷ rest) = always_in_order true false rest
