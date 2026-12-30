@@ -36,7 +36,10 @@ def standing(done, split, overruled=(), today=None):
     out = {}
     for ty in MAY_EARN:
         cases = _cases(ty, done, split, overruled, today)
-        since, earned = core.earned(cases)
+        try:
+            since, earned = core.earned(cases)
+        except core.Failed:                  # a core that breaks earns nothing, and the page still opens
+            since, earned = 0, False
         a, h = dict(_counts([x for x in cases if not x['held']]), since_wrong=since), _counts([x for x in cases if x['held']])
         why = []
         if since < NEED:
@@ -117,7 +120,7 @@ def ask(q, options=(), suggest='', context='', by='', ty=None, guess=None, stop=
     except SwitchedOff:                      # switched off while it was thinking
         return dict(act='ASK', why='the Eye is switched off', q=q, by=by)
     except core.Failed as e:
-        return dict(act='ASK', why=str(e), q=q, by=by)
+        return dict(label=f'The Eye, for {owner()}', act='ASK', why=str(e), q=q, by=by)
 
 
 def _ask(q, options, suggest, context, by, ty, guess, stop):

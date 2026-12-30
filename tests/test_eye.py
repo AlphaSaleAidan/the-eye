@@ -557,6 +557,8 @@ class Core(unittest.TestCase):
         core.proved, core.PROGRAM = lambda: True, Path('/not/there')
         try:
             self.assertEqual(choose.ask('Do the next step?', ty='plan', stop='')['act'], 'ASK')
+            self.assertFalse(any(x['earned'] for x in choose.refresh()['types'].values()))
+            self.assertFalse(page.data()['on'])
         finally:
             core.proved, core.PROGRAM = real
 
