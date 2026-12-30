@@ -12,11 +12,18 @@ BAR, NEED, NEED_HELD = 900, 50, 10
 ASK, SHADOW, GO = 0, 1, 2
 
 
+class Failed(RuntimeError):
+    """the core broke in the middle of its work: nothing is chosen, the person is asked"""
+
+
 def _run(lines):
-    r = subprocess.run([PROGRAM], input='\n'.join(lines) + '\n', capture_output=True, text=True, timeout=60)
+    try:
+        r = subprocess.run([PROGRAM], input='\n'.join(lines) + '\n', capture_output=True, text=True, timeout=60)
+    except (OSError, subprocess.SubprocessError) as e:
+        raise Failed('the core did not run') from e
     out = r.stdout.split('\n')[:-1]
     if r.returncode or len(out) != len(lines) or 'bad' in out:
-        raise OSError('the core gave no clear answer')
+        raise Failed('the core gave no clear answer')
     return out
 
 
@@ -35,7 +42,7 @@ def proved():
         return False
     try:
         return _run(['l 0 0 1', 'l 0 0 0']) == ['0 0 0', '1 1 0']
-    except (OSError, subprocess.SubprocessError):
+    except Failed:
         return False
 
 

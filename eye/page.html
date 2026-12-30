@@ -472,7 +472,8 @@ function chart(title, about, points, a, b, small) {
   return h('div', {class: 'chart'}, h('h3', null, title), h('p', {class: 'small'}, about), h('div', {class: 'key'}, keyLine(false, a), keyLine(true, b)), box, say)
 }
 function draw(box, say, P, tell, label, small) {
-    const W = box.clientWidth, H = box.clientHeight, L = 52, R = 52, T = 24, B = 48, last = P.at(-1), sp = D.score.split, end = last.to
+  if (!box.clientWidth) return                // folded away; drawn when it opens
+  const W = box.clientWidth, H = box.clientHeight, L = 52, R = 52, T = 24, B = 48, last = P.at(-1), sp = D.score.split, end = last.to
   const X = v => L + (W - L - R) * v / end, Y = v => T + (H - T - B) * (1 - v / 100)
   const path = k => P.map((p, i) => `${i ? 'L' : 'M'}${X(p.to).toFixed(1)} ${Y(pct(p[k])).toFixed(1)}`).join('')
   let ya = Y(pct(last.a)), yb = Y(pct(last.b))

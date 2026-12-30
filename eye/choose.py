@@ -47,7 +47,7 @@ def standing(done, split, overruled=(), today=None):
             why.append(f"held-back check not passed ({h['right']}/{h['n']} sure ones right, needs {NEED_HELD}+)")
         if sum(x['acts'] and not x['ok'] and x['recent'] for x in cases) >= 2:
             why.append('a bad week')
-        out[ty] = dict(earned=earned, why='earned' if earned else '; '.join(why), history=a, held=h)
+        out[ty] = dict(earned=earned, why='earned' if earned else '; '.join(why) or 'not earned', history=a, held=h)
     return out
 
 
@@ -116,6 +116,8 @@ def ask(q, options=(), suggest='', context='', by='', ty=None, guess=None, stop=
         return _ask(q, options, suggest, context, by, ty, guess, stop)
     except SwitchedOff:                      # switched off while it was thinking
         return dict(act='ASK', why='the Eye is switched off', q=q, by=by)
+    except core.Failed as e:
+        return dict(act='ASK', why=str(e), q=q, by=by)
 
 
 def _ask(q, options, suggest, context, by, ty, guess, stop):

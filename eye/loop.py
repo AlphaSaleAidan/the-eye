@@ -88,6 +88,7 @@ def _one(r, arm, u, near, shown, table, lock=None):
     """guess, lock, open. lock: a guess an earlier run locked and never opened; it stands, whatever the model would say now."""
     if core.log_step(*_on_disk(r, arm), False)[0]:
         lock = _lock(r, arm, u, near, shown, table)
+    lock = lock or log().get((arm, r['id']))                      # locked by another run since this one started
     if not core.log_step(*_on_disk(r, arm), True)[0]:
         raise RuntimeError('an answer was about to be opened without a locked guess, or twice')
     truth, ok = predict.truth(r), predict.right(lock['pick'], r)          # opened only after the guess is on disk
@@ -146,6 +147,8 @@ def train(chats, record, compare=True, say=print):
         memory, jobs, learnt = predict.Memory(), [], [False] * len(record)
         with ThreadPoolExecutor(home.config()['at_once']) as ex:
             for (r, arm), shown in zip(todo, core.visible([r for r, _ in todo], record, gone)):
+                if any(had_it and not ok for had_it, ok in zip(learnt, shown)):      # an older decision that came in late: start its past afresh
+                    memory, learnt = predict.Memory(), [False] * len(record)
                 for i, ok in enumerate(shown):                            # learn everything that was answered before this one
                     if ok and not learnt[i]:
                         learnt[i] = True

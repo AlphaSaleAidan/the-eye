@@ -550,6 +550,28 @@ class Core(unittest.TestCase):
                 core.PROGRAM = real
                 core.proved.cache_clear()
 
+    def test_a_core_that_breaks_later_means_ask(self):
+        fake.fresh([fake.chat(i, 'yes do it') for i in range(60)])
+        run.learn(quiet)
+        real = core.proved, core.PROGRAM
+        core.proved, core.PROGRAM = lambda: True, Path('/not/there')
+        try:
+            self.assertEqual(choose.ask('Do the next step?', ty='plan', stop='')['act'], 'ASK')
+        finally:
+            core.proved, core.PROGRAM = real
+
+    def test_an_older_decision_that_comes_in_late_sees_only_its_own_past(self):
+        fake.fresh([fake.chat(i, f'yes small step{i:03}') for i in range(80)])
+        run.learn(quiet)
+        record = home.rows('record.jsonl')
+        moved = [*record[:60], *record[70:], *record[60:70]]            # ten older ones stand last on record
+        (home.HOME / 'loop.jsonl').unlink()
+        shutil.rmtree(home.HOME / 'cache')
+        fake.SENT.clear()
+        loop.train(home.rows('chats.jsonl'), moved, False, quiet)
+        self.assertEqual([x for x in loop.done() if x['leaks']], [])
+        self.assertEqual(len(loop.done()), 80)
+
     def test_a_locked_guess_stands_after_a_kill(self):
         """killed between the lock and the opening: the next run opens that guess, it does not make a new one"""
         fake.fresh([fake.chat(i, 'yes do it') for i in range(60)])

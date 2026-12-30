@@ -31,7 +31,7 @@ The Eye's five rules, written in [Rattle](LICENSE-rattle), a language in which a
 
 ## Which one runs
 
-The built program (Linux on an x86-64 processor with AVX2, so most since 2013; 220 KB, nothing to install) is in `bin/`. On any other machine, or if it doesn't start, the same rules in Python run instead (`eye/core.py`). The tests ask both the same questions. `EYE_CORE=python eye core` forces the Python ones.
+The built program (Linux on an x86-64 processor with AVX2, so most since 2013; 220 KB, nothing to install) is in `bin/`. On any other machine, or if it doesn't start, the same rules in Python run instead (`eye/core.py`). If it breaks later on, the answer is "ask them". The tests ask both the same questions. `EYE_CORE=python eye core` forces the Python ones.
 
 ## Build it yourself
 
