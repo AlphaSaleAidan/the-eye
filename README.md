@@ -2,9 +2,9 @@
 
 ![A burning eye over a dark tower](cover.png)
 
-The Eye learns how you decide from your own past AI chats, then says what you would pick.
+The Eye learns how you decide from your own past AI chats, then says what you would pick. It is for people who run AI agents all day and keep getting asked the same kinds of questions.
 
-You approve the same kinds of things over and over. The Eye reads what you said before, guesses your next answer blind, and checks itself against what you really said. Where its record is good enough, and only after you switch it on, it can answer for you. Everywhere else it says "ask".
+You approve the same kinds of things over and over. The Eye reads what you said before, guesses your next answer without seeing it, and checks itself against what you really said. Where its record is good enough, and only after you switch it on, it can answer for you. Everywhere else it says "ask".
 
 ## Start
 
@@ -26,14 +26,12 @@ To look first without an account, on made-up chats, with nothing sent:
 
 1. **Finds your chats.** Claude Code transcripts on this machine.
 2. **Pulls out your real decisions.** What was asked, what was offered, what you said. Every quote is checked against the chat it came from.
-3. **Trains by guessing blind.** It walks your decisions in time order. For each one it guesses, locks the guess in a log, opens your real answer, learns it, and goes on. Each guess is given only what came before that moment. Every one is also checked for a later answer slipping in, and `eye score` shows how many did.
+3. **Trains by guessing blind**, which means before it sees your answer. It walks your decisions in time order. For each one it guesses, locks the guess in a log, opens your real answer, learns it, and goes on. Each guess is given only what came before that moment. Every one is also checked for a later answer slipping in, and `eye score` shows how many did.
 
    ![One step of the loop: guess, real answer, what it learned](docs/img/loop.svg)
 
 4. **Writes down what it learned.** `eye diagnose` is one page: how you decide, what you approve and reject and why, what you keep repeating, what frustrates you, where the AI keeps failing you, where you contradict yourself, and what to change. Each finding has a count and dated quotes, and thin ones are marked weak. Each change says which findings it rests on.
-5. **Chooses, where it has earned it.**
-
-Five rules are proved, among them which past decisions a guess may see and when the Eye may choose: the shipped core is built from [Rattle code that only builds if its promises hold](core/README.md), and that page says what the proofs leave out. On machines it can't run on, the same rules run in Python.
+5. **Chooses, where it has earned it.** You get one of three answers: `ASK` (it's yours to decide), `SHADOW` (it's yours, and here is what it would have picked) or `GO` (it may go ahead). The five rules behind that are [proved, with a note on what the proofs leave out](core/README.md).
 
 <table>
 <tr>
@@ -50,16 +48,17 @@ Honest answer: it knows when it is sure, but it is not yet a stand-in for you. O
 
 | Decisions | The Eye | Always saying yes | Same model, no history |
 |---|---|---|---|
-| All 1,209 | 751 (62%) | 725 (60%) | |
-| The newest fifth, kept aside: 242 | 159 (66%, likely 60 to 71) | 138 (57%, likely 51 to 63) | |
-| Every other one of those: 121 | 80 (66%) | | 80 (66%) |
+| All 1,209 | 751 (62%) | 725 (60%) | not run |
+| The newest fifth, kept aside: 242 | 159 (66%, likely 60 to 71) | 138 (57%, likely 51 to 63) | not run |
+| Every other one of those: 121 | 80 (66%) | 69 (57%) | 80 (66%) |
 
 - **Your history hardly helps yet.** The same model without it did just as well.
 - **We tried to fix that and could not.** Six ideas, tested on the same 240 decisions, where today's version gets 130 and always saying yes 133: fewer past answers 126, only the same kind of question 131, leaving out lines that programs typed 129, writing the likely reply first 132, adding their latest messages 129, a bigger model 134. An idea needed a clear lead to stay, so none did. (The bar was set at 6 more right after the first three.)
 - When it named an answer, it tied with always saying yes: 674 against 677 of 1,052.
 - **When it was sure, it was right.** On the decisions kept aside, at 87% sure or more it got 33 of 34.
-- As a judge of finished work it called 16 of 20 pieces right. Always guessing "push back" would have got 17.
+- As a judge of finished work it called 14 of 20 pieces right. Always guessing "push back" would have got 16. Its first comment made the person's main point in 5 of the 20 and came near it in 8.
 - No kind of decision has earned the right to act for anyone.
+- All of this is one person, and 33 of 34 and 14 of 20 are small samples.
 
 ![Learning curve on the first real user](docs/img/first-user-curve.svg)
 ![Right answers by kind of decision on the first real user](docs/img/first-user-types.svg)

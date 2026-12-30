@@ -432,8 +432,8 @@ function sees() {
   if (!picks.some(p => p[0] === filter)) filter = 'all'
   const list = filter === 'dropped' ? dropped : filter === 'all' ? kept : kept.filter(o => o.part === filter)
   const rank = {strong: 3, 'you confirmed it': 3, fair: 2, weak: 1}, all = filter === 'all'
-  const best = all ? kept.filter(o => o.part !== 'change' && o.said !== 'wrong').sort((a, b) => rank[b.strength] - rank[a.strength] || b.count - a.count).slice(0, 3) : []
-  if (openOb === undefined) openOb = best[0]?.id          // the best supported one starts open, to show the buttons
+  const best = all ? kept.filter(o => o.part !== 'change' && o.said !== 'wrong').sort((a, b) => b.updated.localeCompare(a.updated) || rank[b.strength] - rank[a.strength] || b.count - a.count).slice(0, 3) : []
+  if (openOb === undefined) openOb = best[0]?.id          // the first one starts open, to show the buttons
   const change = all ? kept.filter(o => o.part === 'change') : [], rest = list.filter(o => !best.includes(o) && !change.includes(o))
   const long = all && rest.length + dropped.length > 5 && !open.has('all-obs'), shown = long ? rest.slice(0, 3) : rest
   const group = (title, items, full) => items.length > 0 && [h('h3', {class: 'day'}, title), h('ul', {class: full ? 'full' : 'rows'}, items.map(o => observation(o, full)))]
@@ -444,8 +444,8 @@ function sees() {
       h('div', {class: 'seen'},
         h('div', {class: 'rail', role: 'group', 'aria-label': 'Show one part'}, picks.map(([k, name, n]) => h('button', {type: 'button', 'aria-pressed': String(k === filter), 'data-k': 'rail-' + k, onclick: () => { filter = k; render() }}, name, h('span', null, n)))),
         h('div', null,
-          group('Best supported', best, true), group('What to change', change),
-          group(all ? 'Also noticed, newest first' : 'Newest first', shown),
+          group('Newest, best supported first', best, true), group('What to change', change),
+          group(all ? 'More, newest first' : 'Newest first', shown),
           long && h('p', {class: 'acts'}, h('button', {class: 'b say1 all', type: 'button', 'data-k': 'all-obs', onclick: () => { open.add('all-obs'); render(); focusKey('more-' + [...rest, ...dropped][shown.length].id) }}, `Show ${rest.length + dropped.length - shown.length} more`)),
           all && !long && group('No longer believed', dropped)))])
 }
