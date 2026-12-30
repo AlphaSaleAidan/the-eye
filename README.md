@@ -54,7 +54,8 @@ Honest answer: it knows when it is sure, but it is not yet a stand-in for you. O
 | The newest fifth, kept aside: 242 | 159 (66%, likely 60 to 71) | 138 (57%, likely 51 to 63) | |
 | Every other one of those: 121 | 80 (66%) | | 80 (66%) |
 
-- **Your history hardly helps yet.** The same model without it did just as well. That is the next thing to fix.
+- **Your history hardly helps yet.** The same model without it did just as well.
+- **We tried to fix that and could not.** Six ideas, tested on the same 240 decisions, where today's version gets 130 and always saying yes 133: fewer past answers 126, only the same kind of question 131, leaving out lines that programs typed 129, writing the likely reply first 132, adding their latest messages 129, a bigger model 134. An idea needed a clear lead to stay, so none did. (The bar was set at 6 more right after the first three.)
 - When it named an answer, it tied with always saying yes: 674 against 677 of 1,052.
 - **When it was sure, it was right.** On the decisions kept aside, at 87% sure or more it got 33 of 34.
 - As a judge of finished work it called 16 of 20 pieces right. Always guessing "push back" would have got 17.
