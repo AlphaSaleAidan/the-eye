@@ -124,11 +124,12 @@ def _ask(q, options, suggest, context, by, ty, guess, stop):
     if not ty:
         sort_types([row])
     if not guess:
-        u, near, _ = predict.prompt(row, predict.Memory(record), diagnose.picture(home.load('observations.json', [])))
+        u, near, late = predict.prompt(row, predict.Memory(record), diagnose.picture(home.load('observations.json', [])))
         with ThreadPoolExecutor(2) as ex:
             safe = ex.submit(gate.touches, row) if stop is None else None
             guess = predict.ask_guess(row, u, near)
             stop = safe.result() if safe else stop
+        guess['saw'] = [x['id'] for x in near + late]
         guess['sure'] = loop.sure(guess['raw'], home.load('sureness.json', []))
     elif stop is None:
         stop = gate.touches(row)
@@ -141,7 +142,7 @@ def _ask(q, options, suggest, context, by, ty, guess, stop):
         act, why = ('GO', f'{ty} choices earned it and {owner()} switched them on') if on and earned else ('SHADOW', f'{ty} choices ' + ('earned it but are not switched on' if earned else 'have not earned it yet'))
     past = {r['id']: r for r in record}
     out = deep({**out, 'type': row['type'], 'never': stop, 'pick': predict.WORDS.get(guess['pick'], guess['pick']), 'code': guess['pick'], 'sure': guess['sure'], 'reason': guess['reason'],
-                'past': [{k: past[i][k] for k in ('id', 't', 'q', 'answer')} for i in guess['past'] if i in past], 'act': act, 'why': why})
+                'past': [{k: past[i][k] for k in ('id', 't', 'q', 'answer')} for i in guess['past'] if i in past], 'saw': guess.get('saw', []), 'act': act, 'why': why})
     home.append('answers.jsonl', out)
     return out
 

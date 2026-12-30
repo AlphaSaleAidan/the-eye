@@ -502,6 +502,45 @@ class Forget(unittest.TestCase):
                 break
         self.assertTrue(done and n > 6)
 
+    def test_forgotten_in_the_middle_of_a_run(self):
+        """the run finishes, is switched off, is stopped by hand, or dies on the spot: nothing of it is left, and it is sent to nobody"""
+        whole, root, model = home.HOME, home.HOME.parent, llm._claude
+        more = [fake.chat(i, f'no, too pushy number{i:03}' if i % 3 == 0 else f'yes small step{i:03}') for i in range(120, 260)]
+        (root / 'chats' / 'two.jsonl').write_text(''.join(json.dumps(x) + '\n' for c in more for x in c))
+        for end in ('finished', 'switched off', 'stopped', 'killed'):
+            home.HOME, calls, sent = root / end.replace(' ', '-'), [0], []
+            shutil.copytree(whole, home.HOME)
+
+            def answer(system, user, schema, name):
+                if system == predict.SYSTEM:
+                    calls[0] += 1
+                    if calls[0] == 5:
+                        diagnose.answer_back(self.o['id'], 'forget')
+                        if end == 'switched off':
+                            choose.off_switch(True)
+                        elif end != 'finished':
+                            raise KeyboardInterrupt
+                    got = model(system, user, schema, name)
+                    if calls[0] > 60:
+                        sent.append(user)
+                    return (dict(got[0], reason='Quotes: ' + ' '.join(s for s in self.said if s in user), past=[]), *got[1:])      # quoted, but not named as a source
+                return model(system, user, schema, name)
+            llm._claude, purge = answer, diagnose.purge
+            if end == 'killed':                           # a hard kill never reaches the last clean-up
+                diagnose.purge = lambda no_run=False: None if no_run and calls[0] else purge(no_run)
+            try:
+                run.learn(quiet)
+            except KeyboardInterrupt:
+                pass
+            finally:
+                llm._claude, diagnose.purge = model, purge
+            if end == 'killed':
+                run.learn(quiet)
+            self.assertGreaterEqual(calls[0], 5)
+            self.assertFalse([s for s in self.said if s in fake.everything_kept()], end)
+            self.assertFalse([s for s in self.said if any(s in u for u in sent)], end)
+            self.assertFalse(home.load('forgotten.json')['again'])
+
     def test_said_while_it_was_learning(self):
         other = next(o for o in home.load('observations.json') if o['part'] == 'approves' and o['state'] == 'kept')
         stale = home.load('observations.json')

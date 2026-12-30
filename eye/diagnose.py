@@ -51,8 +51,8 @@ CHECK_SHAPE = {'type': 'object', 'required': ['m', 'clearest'], 'properties': {'
 
 
 def messages(chats):
-    """everything the person said, typed or picked in a form, as one list; lines a program typed are left out"""
-    out, programs = [], set(home.load('programs.json', []))
+    """everything the person said, typed or picked in a form, as one list; lines a program typed, and forgotten ones, are left out"""
+    out, programs = [], {*home.load('programs.json', []), *home.load('forgotten.json', {}).get('messages', [])}
     for c in chats:
         if c['id'] in programs:
             continue
@@ -141,10 +141,10 @@ def build(chats, old, since, when, checked=True):
     with ThreadPoolExecutor(home.config()['at_once']) as ex:
         read = list(ex.map(_notes, [(k, fresh[i:i + STRETCH]) for k, i in enumerate(range(0, len(fresh), STRETCH))]))
         notes = [n for _, ns in read for n in ns if n['shows']]
-        home.save('programs.json', sorted({*home.load('programs.json', []), *(i for program, _ in read for i in program)}))
         obs = fold([dict(o) for o in old], notes, when)
         if checked:
             obs = list(ex.map(lambda o: check(o, by), obs))
+    home.save('programs.json', sorted({*home.load('programs.json', []), *(i for program, _ in read for i in program)}))      # last: saved earlier, a killed run would cut other stretches and pay twice
     for o in obs:
         o.pop('by', None)
     alive = {o['id'] for o in obs if o['state'] == 'kept' and (o['shows'] or o['said'] == 'right')}
@@ -224,7 +224,7 @@ def answer_back(oid, word):
             home.save('observations.json', obs)
             return
         f = home.load('forgotten.json', {'messages': [], 'observations': []})      # written first: from here on a crash can't bring it back
-        home.save('forgotten.json', dict(messages=sorted({*f['messages'], *o['shows'], *o['against']}), observations=sorted({*f['observations'], oid})))
+        home.save('forgotten.json', {**f, 'messages': sorted({*f['messages'], *o['shows'], *o['against']}), 'observations': sorted({*f['observations'], oid}), 'again': True})
     purge()
 
 
@@ -244,21 +244,28 @@ def copies():
         (home.HOME / name).unlink(missing_ok=True)
 
 
-def purge(all_of_it=False):
-    """take everything forgotten out of every file. Safe to run again at any time; a run does it when it starts and ends."""
+def purge(no_run=False):
+    """take everything forgotten out of every file. Safe to run again at any time. A run that was going on may write some of it
+    again, so `again` stays set until a pass is finished with no run at work: every run does one when it starts and when it ends."""
     f = home.load('forgotten.json')
     if not f:
         return
     gone, dead = set(f['messages']), set(f['observations'])
-    lost = {r['id'] for r in home.rows('record.jsonl') if r['reply'] in gone} | {x['id'] for x in home.rows('loop.jsonl') if x.get('reply') in gone and x.get('pick') != '(forgotten)' and x['reason']}
-    found = bool(lost) or any(c['id'] in gone for c in home.rows('chats.jsonl')) or any(o['id'] in dead for o in home.load('observations.json', []))
-    if not found and not all_of_it:
-        return                                                  # nothing of it is left: don't throw away answers a run still needs
-    copies()
-    home.edit('answers.jsonl', lambda rows: [{**x, 'reason': '', 'past': []} if lost & {p['id'] for p in x.get('past', [])} else x for x in rows])
-    # its hits and misses still count, so forgetting can't make a score look better; the words go
+    recorded = {r['id'] for r in home.rows('record.jsonl') if r['reply'] in gone}
+    lost = {*f.get('decisions', []), *recorded, *(x['id'] for x in home.rows('loop.jsonl') if x.get('reply') in gone)}
     word = lambda v: v if v in ('YES', 'NO', 'OWN') else '(forgotten)'
-    home.edit('loop.jsonl', lambda rows: [{**x, **{k: word(x[k]) for k in ('pick', 'truth') if k in x and x['id'] in lost}, **({'reason': '', 'past': []} if 'reason' in x and (x['id'] in lost or lost & set(x['past'])) else {})} for x in rows])
+
+    def wipe(x):
+        """its hits and misses still count, so forgetting can't make a score look better; the words go"""
+        return {**x, **{k: word(x[k]) for k in ('pick', 'truth') if k in x and x['id'] in lost}, **({'reason': '', 'past': []} if 'reason' in x and (x['id'] in lost or lost & {*x['past'], *x.get('saw', [])}) else {})}      # it may quote what it saw without saying so
+    found = recorded or any(wipe(x) != x for x in home.rows('loop.jsonl')) or any(c['id'] in gone for c in home.rows('chats.jsonl')) or any(o['id'] in dead for o in home.load('observations.json', []))
+    if not found and not (no_run and f.get('again', True)):
+        return                                                  # nothing of it is left: don't throw away answers a run still needs
+    with home.locked('observations'):
+        home.save('forgotten.json', {**home.load('forgotten.json'), 'decisions': sorted(lost)})      # a run may still log guesses on them
+    copies()
+    home.edit('answers.jsonl', lambda rows: [{**x, 'reason': '', 'past': []} if lost & {*(p['id'] for p in x.get('past', [])), *x.get('saw', [])} else x for x in rows])
+    home.edit('loop.jsonl', lambda rows: [wipe(x) for x in rows])
     with home.locked('observations'):
         left = []
         for x in home.load('observations.json', []):
@@ -271,8 +278,13 @@ def purge(all_of_it=False):
                 left.append(x)
         home.save('observations.json', left)
     home.edit('chats.jsonl', lambda rows: [c for c in rows if c['id'] not in gone])
-    home.edit('record.jsonl', lambda rows: [r for r in rows if r['id'] not in lost])     # last: `lost` is worked out from it, so a crash before here starts over
+    home.edit('record.jsonl', lambda rows: [r for r in rows if r['id'] not in lost])
     copies()
     for left_over in home.HOME.glob('*.new'):                    # from a run that was killed; newer ones are being written right now
         if left_over.stat().st_mtime < time.time() - 3600:
             left_over.unlink(missing_ok=True)
+    if no_run:
+        with home.locked('observations'):
+            now = home.load('forgotten.json')
+            if now['messages'] == f['messages']:                 # else something was forgotten during this pass
+                home.save('forgotten.json', {**now, 'again': False})

@@ -80,7 +80,7 @@ def leaks(r, u, shown):
 
 def _one(r, arm, u, near, shown, table):
     g = predict.ask_guess(r, u, near)
-    lock = dict(id=r['id'], reply=r['reply'], arm=arm, t=r['t'], type=r['type'], pick=g['pick'], raw=g['raw'], sure=sure(g['raw'], table), reason=g['reason'], past=g['past'],
+    lock = dict(id=r['id'], reply=r['reply'], arm=arm, t=r['t'], type=r['type'], pick=g['pick'], raw=g['raw'], sure=sure(g['raw'], table), reason=g['reason'], past=g['past'], saw=[x['id'] for x in shown],
                 locked=home.now(), prompt=hashlib.sha256(u.encode()).hexdigest()[:16], newest_seen=max((x['t'] for x in shown), default=''), leaks=leaks(r, u, shown))
     home.append('loop.jsonl', lock)
     truth, ok = predict.truth(r), predict.right(g['pick'], r)          # opened only after the guess is on disk
@@ -114,11 +114,12 @@ def train(chats, record, compare=True, say=print):
         say(f'Only {len(choices)} real choices found. It needs {MIN_CHOICES} before it starts guessing: {MIN_CHOICES - len(choices)} more.')
         return False
     s, had = split(choices), log()
-    marks, times, learned = [m for m in REFRESH if m < len(choices)], [r['t'] for r in choices], diagnose.picture(home.load('observations.json', []))
+    marks, times = [m for m in REFRESH if m < len(choices)], [r['t'] for r in choices]
     seen_to = home.load('observed.json', {}).get('to', '')
     for b in range(0, len(choices), BATCH):
         batch = choices[b:b + BATCH]
-        todo = [(r, arm) for i, r in enumerate(batch) for arm in (['eye', 'blank'] if compare and (b + i) % 2 == 0 else ['eye']) if 'ok' not in had.get((arm, r['id']), {})]
+        gone, learned = set(home.load('forgotten.json', {}).get('messages', [])), diagnose.picture(home.load('observations.json', []))      # they can forget something while this runs
+        todo = [(r, arm) for i, r in enumerate(batch) for arm in (['eye', 'blank'] if compare and (b + i) % 2 == 0 else ['eye']) if r['reply'] not in gone and 'ok' not in had.get((arm, r['id']), {})]
         if not todo:
             continue
         # sureness only ever comes from earlier answers, and never from the held-back part
@@ -131,7 +132,8 @@ def train(chats, record, compare=True, say=print):
         with ThreadPoolExecutor(home.config()['at_once']) as ex:
             for r, arm in todo:
                 while at < len(record) and record[at]['t'] < r['t']:      # learn everything that was answered before this one
-                    memory.add(record[at])
+                    if record[at]['reply'] not in gone:
+                        memory.add(record[at])
                     at += 1
                 picture = old if r['t'] <= s['history_to'] else learned if seen_to < r['t'] else ''      # never notes made after this moment
                 u, near, late = predict.prompt(r, memory, picture) if arm == 'eye' else predict.prompt(r)

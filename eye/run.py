@@ -32,8 +32,7 @@ def learn(say=print, compare=False):
             clock[name] = round(time.time() - t0)
             say(f'[{clock[name]:>5}s, {llm.spent()["tokens"] - before["tokens"]:,} tokens] {name}', flush=True)
         try:
-            diagnose.purge()
-            forgotten = home.load('forgotten.json')
+            diagnose.purge(no_run=True)
             chats = collect.collect()
             lap(f'read {len(chats):,} of your messages')
             record = home.rows('record.jsonl')
@@ -45,13 +44,13 @@ def learn(say=print, compare=False):
             lap('blind guesses done' if trained else 'not enough decisions to guess yet')
             if chats:
                 observe(chats)
-            if home.load('forgotten.json') != forgotten:          # something was forgotten while this ran
-                diagnose.purge(True)
             lap('observations and diagnostic written')
             choose.refresh()
         except llm.CapReached as e:
             say(str(e))
             trained = False
+        finally:
+            diagnose.purge(no_run=True)          # what was forgotten while this ran, also when it was stopped
         after = llm.spent()
         clock.update(finished=home.now(), trained=trained, seconds=round(time.time() - t0), calls=after['calls'] - before['calls'], tokens=after['tokens'] - before['tokens'], dollars=round(after['dollars'] - before['dollars'], 2))
         home.append('runs.jsonl', clock)
